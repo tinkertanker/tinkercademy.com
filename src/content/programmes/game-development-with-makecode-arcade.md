@@ -26,7 +26,8 @@ If the player can score twice from the same piece of litter, students could chan
 
 ## Planning your workshop
 
-**School levels:** Primary and lower secondary · **Past formats:** About 4–10 hours in workshops and short lesson series
+**School levels:** Primary and lower secondary\
+**Past formats:** About 4–10 hours in workshops and short lesson series
 
 Arcade runs in a browser and doesn't use Minecraft. Beginners can start with a guided game. Tell us what devices your class uses and whether you'd like the game to connect to a topic you're teaching.
 

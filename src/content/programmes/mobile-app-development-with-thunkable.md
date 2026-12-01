@@ -26,7 +26,8 @@ For a school guide, students might build a home screen, a list of places and a p
 
 ## Planning your workshop
 
-**School levels:** Secondary · **Past formats:** Lesson series totalling 5½–7 hours
+**School levels:** Secondary\
+**Past formats:** Lesson series totalling 5½–7 hours
 
 Tell us what devices your students can use and whether your school restricts sign-ins. We'll discuss how the class can build and preview its prototypes.
 

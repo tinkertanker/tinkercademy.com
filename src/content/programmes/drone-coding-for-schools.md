@@ -24,7 +24,8 @@ Students check where the flight went off course and change one instruction befor
 
 ## Planning your workshop
 
-**School levels:** Secondary · **Past formats:** 4–5 hours in one day or split across two days
+**School levels:** Secondary\
+**Past formats:** 4–5 hours in one day or split across two days
 
 Tell us about the space your class can use and its coding experience. We'll confirm the equipment and supervised flying arrangements with you before you book, and discuss whether blocks or Python makes the better starting point.
 

@@ -24,7 +24,8 @@ In a beginner lesson with Python's Turtle drawing tool, students might trace how
 
 ## Planning your workshop
 
-**School levels:** Secondary, including Secondary 2 · **Past formats:** 10½–18 hours in beginner and intermediate lesson series
+**School levels:** Secondary, including Secondary 2\
+**Past formats:** 10½–18 hours in beginner and intermediate lesson series
 
 Tell us what your students can already code and how long each lesson slot is. If you're moving a class on from blocks, we can build on familiar ideas like loops. If your school limits software installs, let us know so we can discuss the setup.
 
