@@ -1,24 +1,26 @@
 ---
 title: "Python Programming for Schools"
-subtitle: "Text-based coding and computational thinking for school groups"
+subtitle: "Learn to write, test and debug text-based code"
 heroImage: "/images/banners/python-programming-for-schools.webp"
 heroAlt: "T Krobot gives a thumbs-up beside a laptop showing Python code."
 audienceIds: ["students", "teachers"]
 domainIds: ["cs"]
 platformIds: ["python"]
-cardBlurb: "Students use Python to break problems into steps, write short programs and debug them with test inputs."
+cardBlurb: "Students learn Python by making simple drawings or quizzes, then use the same coding concepts to tackle bigger problems."
 weight: 83
 signUpLabel: "Enquire for your school"
 seoDescription: "A hands-on Python programming and computational thinking workshop for Singapore school groups."
 fit:
   question: "Is this suitable for students moving on from block coding?"
-  answer: "Yes. A beginner format introduces text-based code through short, guided problems. If your students already write Python, tell us which topics they've covered so we can discuss a more challenging set of tasks."
+  answer: "Yes. We start with short programs students can read and change, then have them write their own. If students already know Python, tell us which topics they've covered so we can start at the right level."
 updatedAt: 2026-12-01
 ---
 
 ## Course overview
 
-Students use Python to solve small problems, such as checking an answer in a quiz or calculating a score. They plan the steps first, write code and use test inputs to find where the program behaves differently from what they expected.
+Python is a text-based programming language. Students type instructions instead of dragging blocks, and can see what each line does by running and editing a short program.
+
+A beginner class might use Python's Turtle module to draw shapes, then use a loop to turn a few lines of code into a repeating pattern. Students go on to write short programs that take input, make decisions and handle different answers.
 
 ## Lesson outcomes
 
@@ -26,6 +28,6 @@ Students use Python to solve small problems, such as checking an answer in a qui
 - Use variables, conditions and loops to write a short program.
 - Test a program with different inputs, read error messages and debug the code.
 
-## Details
+## School levels and course length
 
-Share your students' level, coding experience and learning goals so we can discuss the right starting point, format and availability.
+We've taught beginner and intermediate Python to secondary school students, including Secondary 2 classes. Past lesson series ran for 10½–18 hours. We've also taught longer programmes; tell us how much time you have and what your students already know.

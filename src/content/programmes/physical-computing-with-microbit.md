@@ -1,24 +1,26 @@
 ---
 title: "Physical Computing with micro:bit"
-subtitle: "Digital making for school groups"
+subtitle: "Build and code a device that responds to the world around it"
 heroImage: "/images/banners/physical-computing-with-microbit.webp"
 heroAlt: "T Krobot points at a micro:bit connected to an electronic circuit."
 audienceIds: ["students", "teachers"]
 domainIds: ["making", "cs"]
 platformIds: ["bbc-micro-bit"]
-cardBlurb: "Students turn code into something they can test in their hands, using a micro:bit to read inputs and control lights or other outputs."
+cardBlurb: "Students code a pocket-sized micro:bit and use its sensors, buttons and lights to build a device that reacts to what they do."
 weight: 89
 signUpLabel: "Enquire for your school"
 seoDescription: "A school digital making workshop in Singapore: code a micro:bit, work with sensors and outputs, and build a physical prototype."
 fit:
   question: "Do our students need to have coded before?"
-  answer: "Beginners can start with MakeCode blocks. If students already have coding experience, tell us what they know so we can suggest a project with more demanding inputs, outputs or code."
+  answer: "No. Beginners can drag blocks together in Microsoft MakeCode. Students who've coded before can work with more sensors and components, or try text-based code where it suits the class."
 updatedAt: 2026-12-01
 ---
 
 ## Course overview
 
-Students use the micro:bit, a programmable board, to build a device that reacts to the world around it. They start with inputs and outputs, then combine them in a project such as a light monitor or a simple alarm.
+The BBC micro:bit is a pocket-sized computer with buttons, sensors and a grid of lights built in. In Microsoft MakeCode, students snap blocks together and load their programs onto the board to see what happens straight away.
+
+They might make a light monitor or a reaction-timer game. Either way, they'll use a sensor or button as the input, then write code that decides when to light up the display or sound a buzzer.
 
 ## Lesson outcomes
 
@@ -26,8 +28,8 @@ Students use the micro:bit, a programmable board, to build a device that reacts 
 - Read an input from a button or sensor and use it to control an output.
 - Build a prototype, try it out, and improve it based on what happens.
 
-## Details
+## School levels and course length
 
-Tell us your students' level, prior coding experience and any project theme. We'll discuss the format, equipment and availability with your school.
+We've taught micro:bit to upper primary, secondary and junior college groups. Past formats include a 2-hour taster and lesson series totalling 6–14 hours. Tell us what your students have tried and what equipment you have, and we'll work out where to start.
 
-See our [2025 primary-school micro:bit programme](/programmes/imda-microbit-2025/) for an example of a past format.
+For a longer example, see how we taught electronics and coding in our [2025 primary school programme](/programmes/imda-microbit-2025/).
