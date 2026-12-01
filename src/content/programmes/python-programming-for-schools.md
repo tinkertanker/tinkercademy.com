@@ -6,7 +6,7 @@ heroAlt: "T Krobot gives a thumbs-up beside a laptop showing Python code."
 audienceIds: ["students", "teachers"]
 domainIds: ["cs"]
 platformIds: ["python"]
-cardBlurb: "Students read, write and debug short Python programs, from drawing a pattern to checking answers in a quiz."
+cardBlurb: "Students write and debug short Python programs, from a drawing loop that repeats too often to a quiz that rejects a correct answer."
 weight: 83
 signUpLabel: "Enquire for your school"
 seoDescription: "A hands-on Python programming and computational thinking workshop for Singapore school groups."

@@ -6,7 +6,7 @@ heroAlt: "T Krobot points at a micro:bit connected to an electronic circuit."
 audienceIds: ["students", "teachers"]
 domainIds: ["making", "cs"]
 platformIds: ["bbc-micro-bit"]
-cardBlurb: "Build a light alarm or a reaction timer with the micro:bit. Students see how their code makes a real device respond."
+cardBlurb: "Students might make a light alarm or a reaction timer with the micro:bit, then test when it should respond."
 weight: 89
 signUpLabel: "Enquire for your school"
 seoDescription: "A school digital making workshop in Singapore: code a micro:bit, work with sensors and outputs, and build a physical prototype."
