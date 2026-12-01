@@ -54,11 +54,17 @@ const valueProps = [
 
 const corporateClientLogos = getCorporateClientLogoItems(site.externalLogos);
 
-/* Show every business/public programme; imported cards only override legacy display copy. */
+const featuredCourseRanks = new Map([
+	'vibe-coding-for-digital-builders',
+	'agentic-workflows-for-businesses',
+	'agentic-engineering-with-claude-code-or-codex',
+].map((slug, rank) => [slug, rank]));
+const courseRank = (slug: string) => featuredCourseRanks.get(slug) ?? featuredCourseRanks.size;
+
 const cardOverrides = buildProgrammeCardOverrides(page.course_cards ?? []);
-const cards = (await getProgrammesForSurface('professionals')).map((programme) =>
-	toProgrammeCardData(programme, cardOverrides.get(programme.slug)),
-);
+const cards = (await getProgrammesForSurface('professionals'))
+	.sort((left, right) => courseRank(left.slug) - courseRank(right.slug))
+	.map((programme) => toProgrammeCardData(programme, cardOverrides.get(programme.slug)));
 ---
 
 <ContentLayout

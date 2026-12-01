@@ -62,7 +62,7 @@ export const GET: APIRoute<Props> = async ({ props: { programme } }) => {
 		converter.turndown($.html()),
 		externalEnquiries
 			? `## Enquiries\n\n[View course at ${externalEnquiries.provider}](${externalEnquiries.url})\n\n[${externalEnquiries.email}](mailto:${externalEnquiries.email})`
-			: `## Enquiries\n\n[${programme.signUpLabel ?? 'Enquire now'}](${canonical}#enquire)`,
+			: `## Enquiries\n\n[${programme.signUpLabel ?? 'Enquire now'}](${new URL(programme.replacementEnquiryHref ?? '#enquire', canonical)})`,
 		programme.primaryCta && `[${programme.primaryCta.label}](${programme.primaryCta.url})`,
 	].filter(Boolean).join('\n\n');
 

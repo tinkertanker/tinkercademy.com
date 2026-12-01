@@ -18,6 +18,7 @@ const programmes = defineCollection({
 		heroImage: z.string().min(1),
 		// Describes the banner for screen readers and AI agents; falls back to "<title> programme banner".
 		heroAlt: z.string().min(1).optional(),
+		heroPresentation: z.literal('composite').optional(),
 		heroObjectPosition: z
 			.string()
 			.regex(/^\d{1,3}(?:\.\d+)?%\s+\d{1,3}(?:\.\d+)?%$/, 'Use a CSS object-position pair such as 50% 15%')
@@ -32,6 +33,7 @@ const programmes = defineCollection({
 		homeFeaturedRank: z.number().int().positive().optional(),
 		signUpLabel: z.string().min(1).optional(),
 		signUpUrl: z.string().min(1).optional(),
+		enquiryProgramme: reference('programmes').optional(),
 		externalEnquiries: z.object({
 			provider: z.string().min(1),
 			url: z.url().refine((value) => value.startsWith('https://'), 'Use an HTTPS URL'),

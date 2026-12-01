@@ -262,6 +262,51 @@ test('SMU course enquiries go directly to SMU without Tinkercademy lead collecti
 	assert.ok(control('a[href="mailto:hello@tk.sg"]').length > 0);
 });
 
+test('Arcade and Thunkable render and preload the composite as their programme hero', async () => {
+	for (const slug of ['game-development-with-makecode-arcade', 'mobile-app-development-with-thunkable']) {
+		const $ = load(await read(`programmes/${slug}/index.html`));
+		const hero = $('.prog-hero img');
+		const src = hero.attr('src');
+		const original = `/images/banners/${slug}.webp`;
+		const srcset = hero.attr('srcset');
+		assert.equal(hero.length, 1);
+		if (srcset) {
+			const candidates = srcset.split(',').map((candidate) => candidate.trim().split(/\s+/)[0]);
+			const variant = new RegExp(`^/images/responsive/banners-${slug}-\\d+\\.webp$`);
+			assert.ok(candidates.includes(original));
+			assert.ok(candidates.includes(src));
+			assert.ok(candidates.every((candidate) => candidate === original || variant.test(candidate)));
+		} else {
+			assert.equal(src, original);
+		}
+		assert.equal(hero.attr('decoding'), 'sync');
+		assert.equal($('.prog-hero .banner-layers').length, 0);
+		const preload = $(`link[rel="preload"][as="image"][href="${src}"]`);
+		assert.equal(preload.length, 1);
+		assert.equal(preload.attr('imagesrcset'), srcset);
+		assert.equal(preload.attr('imagesizes'), hero.attr('sizes'));
+	}
+});
+
+test('2025 school examples route course enquiries to their current workshop in HTML and Markdown', async () => {
+	for (const [example, current] of [
+		['imda-microbit-2025', 'physical-computing-with-microbit'],
+		['imda-minecraft-2025', 'game-development-with-makecode-arcade'],
+	]) {
+		const historical = load(await read(`programmes/${example}/index.html`));
+		const workshop = load(await read(`programmes/${current}/index.html`));
+		const href = `/programmes/${current}/#enquire`;
+		assert.equal(historical('.prog-hero__actions a').attr('href'), href);
+		assert.equal(historical('#enquire a').attr('href'), href);
+		assert.equal(historical('form.contact-form').length, 0);
+		assert.equal(workshop('#enquire input[name="q40_course"]').attr('value'), workshop('h1').text());
+
+		const markdown = await read(`programmes/${example}/index.md`);
+		assert.ok(markdown.includes(`https://tinkercademy.com${href}`));
+		assert.ok(!markdown.includes(`/programmes/${example}/#enquire`));
+	}
+});
+
 test('web/mobile are ordinary Tinkercademy courses with normal enquiries and no SMU or historical framing', async () => {
 	const unwantedCopy = /\bSMU\b|SkillsFuture|legacy|archiv|former|future interest|possible future|independent course|previous outline/i;
 	const searchIndex = JSON.parse(await read('programme-search-index.json'));

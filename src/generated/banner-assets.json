@@ -133,6 +133,14 @@
       "stampWidth": 896,
       "stampHeight": 896
     },
+    "/images/banners/drone-coding-for-schools.webp": {
+      "background": "/images/banners/drone-coding-for-schools-background.webp",
+      "foreground": "/images/banners/drone-coding-for-schools-foreground.webp",
+      "backgroundWidth": 1600,
+      "backgroundHeight": 900,
+      "foregroundWidth": 706,
+      "foregroundHeight": 505
+    },
     "/images/banners/flagship-code-for-fun.webp": {
       "background": "/images/banners/flagship-code-for-fun-background.webp",
       "foreground": "/images/banners/flagship-code-for-fun-foreground.webp",
@@ -156,6 +164,14 @@
       "backgroundHeight": 900,
       "foregroundWidth": 824,
       "foregroundHeight": 489
+    },
+    "/images/banners/game-development-with-makecode-arcade.webp": {
+      "background": "/images/banners/game-development-with-makecode-arcade-background.webp",
+      "foreground": "/images/banners/game-development-with-makecode-arcade-foreground.webp",
+      "backgroundWidth": 1600,
+      "backgroundHeight": 900,
+      "foregroundWidth": 872,
+      "foregroundHeight": 670
     },
     "/images/banners/home.webp": {
       "background": "/images/banners/home-background.webp",
@@ -345,6 +361,14 @@
       "stampWidth": 896,
       "stampHeight": 896
     },
+    "/images/banners/mobile-app-development-with-thunkable.webp": {
+      "background": "/images/banners/mobile-app-development-with-thunkable-background.webp",
+      "foreground": "/images/banners/mobile-app-development-with-thunkable-foreground.webp",
+      "backgroundWidth": 1600,
+      "backgroundHeight": 900,
+      "foregroundWidth": 864,
+      "foregroundHeight": 485
+    },
     "/images/banners/no-code-machine-learning.webp": {
       "background": "/images/banners/no-code-machine-learning-background.webp",
       "foreground": "/images/banners/no-code-machine-learning-foreground.webp",
@@ -363,6 +387,14 @@
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
+    },
+    "/images/banners/physical-computing-with-microbit.webp": {
+      "background": "/images/banners/physical-computing-with-microbit-background.webp",
+      "foreground": "/images/banners/physical-computing-with-microbit-foreground.webp",
+      "backgroundWidth": 1600,
+      "backgroundHeight": 900,
+      "foregroundWidth": 840,
+      "foregroundHeight": 520
     },
     "/images/banners/professional-certificate-in-mobile-application-development.webp": {
       "background": "/images/banners/professional-certificate-in-mobile-application-development-background.webp",
@@ -407,6 +439,14 @@
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
+    },
+    "/images/banners/python-programming-for-schools.webp": {
+      "background": "/images/banners/python-programming-for-schools-background.webp",
+      "foreground": "/images/banners/python-programming-for-schools-foreground.webp",
+      "backgroundWidth": 1600,
+      "backgroundHeight": 900,
+      "foregroundWidth": 888,
+      "foregroundHeight": 474
     },
     "/images/banners/ri-futurecreate-maker-programme-2025.webp": {
       "background": "/images/banners/ri-futurecreate-maker-programme-2025-background.webp",
