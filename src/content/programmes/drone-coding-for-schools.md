@@ -1,12 +1,12 @@
 ---
 title: "Drone Coding for Schools"
-subtitle: "Code and test a flight path with a classroom drone"
+subtitle: "Code a route, then see where the drone goes"
 heroImage: "/images/banners/drone-coding-for-schools.webp"
 heroAlt: "T Krobot watches a small quadcopter beside a laptop showing block code."
 audienceIds: ["students", "teachers"]
 domainIds: ["cs"]
 platformIds: []
-cardBlurb: "Students turn a flight plan into code, watch a classroom drone try it in a supervised space and debug what didn't go to plan."
+cardBlurb: "Students code a short route for a classroom drone, then use what they see in a supervised flight to debug their instructions."
 weight: 81
 signUpLabel: "Enquire for your school"
 seoDescription: "A supervised drone coding workshop for school groups in Singapore, covering sequencing, testing and debugging through short flight challenges."
@@ -18,16 +18,18 @@ updatedAt: 2026-12-01
 
 ## Course overview
 
-A classroom drone is a small quadcopter that can follow a program instead of being flown by hand. In past workshops we've used Scratch-style blocks to introduce flight commands and Python with students ready for typed code.
+A route can look right on paper until the drone turns too soon. Students write instructions for a small programmable drone, then compare its flight with the route they planned. The test flight is supervised.
 
-Students turn a simple route into a set of instructions, then watch the drone try it in a supervised space. When the flight doesn't match the plan, they compare the two and revise their code.
+Students check where the flight went off course and change one instruction before testing again. We've taught this with Scratch-style blocks for students new to drone coding and with Python for classes ready to type their code.
 
-## Lesson outcomes
+## Planning your workshop
 
-- Break a flight path into a sequence of instructions.
-- Use code to carry out a short, supervised flight challenge.
-- Compare the result with the plan and revise the program.
+**School levels:** Secondary · **Past formats:** 4–5 hours in one day or split across two days
 
-## School levels and course length
+Tell us about the space your class can use and its coding experience. We'll confirm the equipment and supervised flying arrangements with you before you book, and discuss whether blocks or Python makes the better starting point.
 
-We've taught this to secondary school students in 4–5-hour formats, either in one day or split across two days. We'll recommend the block-based or Python format based on what your students already know.
+## What students practise
+
+- Turn a route sketch into a sequence of flight commands.
+- Compare a supervised test flight with the route they planned.
+- Choose one instruction to change, then test whether it fixes the problem.

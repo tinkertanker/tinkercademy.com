@@ -1,6 +1,6 @@
 ---
 title: "Game Development with MakeCode Arcade"
-subtitle: "Draw, code and playtest a 2D game"
+subtitle: "Code a 2D game, then hand over the controls"
 heroImage: "/images/banners/game-development-with-makecode-arcade.webp"
 heroAlt: "T Krobot jumps beside a handheld game console and a trophy."
 heroPresentation: composite
@@ -8,7 +8,7 @@ heroObjectPosition: "90% 50%"
 audienceIds: ["students", "teachers"]
 domainIds: ["gamedev", "cs"]
 platformIds: ["makecode-arcade"]
-cardBlurb: "Students make a playable browser game by drawing characters, coding the rules and handing it to a classmate to test."
+cardBlurb: "Students draw their own pixel-art characters, code the rules and get a classmate to playtest their game."
 weight: 88
 signUpLabel: "Enquire for your school"
 seoDescription: "A Singapore school workshop where students use MakeCode Arcade to build and playtest their own 2D games."
@@ -20,18 +20,20 @@ updatedAt: 2026-12-01
 
 ## Course overview
 
-Microsoft MakeCode Arcade is a free browser tool for making 2D games. It has a pixel-art editor and a block-based coding workspace, so students can draw their characters and play the game in the same place.
+A game rule can seem obvious until someone else plays. In Microsoft MakeCode Arcade, students draw pixel-art characters, code the rules with blocks and play their game right in the browser.
 
-Students decide how a character moves, what happens when it hits something and how to score points. In a beach clean-up game, for instance, they can make the player earn a point for each piece of litter they pick up. Then they get a classmate to play it and see which rules need work.
+In a beach clean-up game, can a player score twice from the same piece of litter? Students could make the litter disappear when it's collected, then ask a classmate to test the new rule.
 
-## Lesson outcomes
+## Planning your workshop
 
-- Draw sprites and code how the player moves.
-- Use events, variables and conditions to handle collisions and keep score.
-- Playtest and refine the rules of a game.
+**School levels:** Primary and lower secondary · **Past formats:** About 4–10 hours in workshops and short lesson series
 
-## School levels and course length
+You don't need Minecraft or a separate app. Beginners can start with a guided game, while a longer run gives students time to design and revise their own. Tell us what devices your class uses and whether you'd like the game to connect to a topic you're teaching.
 
-We've run this with primary and lower secondary students. Past workshops and short series ran for about 4–10 hours, with longer programmes also possible. Tell us if you'd like the game to explore something your class is already studying.
+## What students practise
+
+- Draw game characters and use button events to control how they move.
+- Use a variable to keep score and write rules for what happens when objects touch.
+- Change a rule after watching someone else play and test whether it helped.
 
 Our [2025 game development programme](/programmes/imda-minecraft-2025/) combined Arcade and Minecraft. This workshop focuses on Arcade.

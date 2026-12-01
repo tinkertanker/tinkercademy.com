@@ -1,12 +1,12 @@
 ---
 title: "Physical Computing with micro:bit"
-subtitle: "Build and code a device that responds to the world around it"
+subtitle: "Make a device that reacts to light, movement or a button press"
 heroImage: "/images/banners/physical-computing-with-microbit.webp"
 heroAlt: "T Krobot points at a micro:bit connected to an electronic circuit."
 audienceIds: ["students", "teachers"]
 domainIds: ["making", "cs"]
 platformIds: ["bbc-micro-bit"]
-cardBlurb: "Students code a pocket-sized micro:bit and use its sensors, buttons and lights to build a device that reacts to what they do."
+cardBlurb: "Build a light alarm or a reaction timer with the micro:bit. Students see how their code makes a real device respond."
 weight: 89
 signUpLabel: "Enquire for your school"
 seoDescription: "A school digital making workshop in Singapore: code a micro:bit, work with sensors and outputs, and build a physical prototype."
@@ -18,18 +18,20 @@ updatedAt: 2026-12-01
 
 ## Course overview
 
-The BBC micro:bit is a pocket-sized computer with buttons, sensors and a grid of lights built in. In Microsoft MakeCode, students snap blocks together and load their programs onto the board to see what happens straight away.
+Shade a micro:bit with your hand. Can your code tell when it gets darker? The BBC micro:bit is a pocket-sized computer with sensors, buttons and a grid of lights. Students snap code blocks together in Microsoft MakeCode, then run their code on the board.
 
-They might make a light monitor or a reaction-timer game. Either way, they'll use a sensor or button as the input, then write code that decides when to light up the display or sound a buzzer.
+To make a light alarm, students could compare readings by a window and under a desk. They decide how dark it needs to get before the display switches on, then test whether the alarm goes off when they expected.
 
-## Lesson outcomes
+## Planning your workshop
 
-- Write and test a program on the micro:bit.
-- Read an input from a button or sensor and use it to control an output.
-- Build a prototype, try it out, and improve it based on what happens.
+**School levels:** Upper primary, secondary and junior college · **Past formats:** A 2-hour taster or a 6–14-hour lesson series
 
-## School levels and course length
+A short session can focus on the board's built-in sensors and lights. With more time, students can add components or develop their own prototype. If your school already uses micro:bit, tell us which kits you have and what students have made with them.
 
-We've taught micro:bit to upper primary, secondary and junior college groups. Past formats include a 2-hour taster and lesson series totalling 6–14 hours. Tell us what your students have tried and what equipment you have, and we'll work out where to start.
+## What students practise
+
+- Use a button or sensor as an input and lights or sound as an output.
+- Write a rule that changes what the device does when it gets a different reading.
+- Test the device in more than one situation and explain what they changed.
 
 For a longer example, see how we taught electronics and coding in our [2025 primary school programme](/programmes/imda-microbit-2025/).
