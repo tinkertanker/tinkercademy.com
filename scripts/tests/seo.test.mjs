@@ -267,6 +267,7 @@ test('Arcade and Thunkable render and preload the composite as their programme h
 		const $ = load(await read(`programmes/${slug}/index.html`));
 		const src = `/images/banners/${slug}.webp`;
 		assert.equal($('.prog-hero img').attr('src'), src);
+		assert.equal($('.prog-hero img').attr('decoding'), 'sync');
 		assert.equal($('.prog-hero .banner-layers').length, 0);
 		assert.equal($(`link[rel="preload"][as="image"][href="${src}"]`).length, 1);
 	}

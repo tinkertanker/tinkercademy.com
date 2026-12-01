@@ -243,7 +243,7 @@ const breadcrumbSchema = {
 				alt={heroAlt}
 				loading="eager"
 				fetchpriority="high"
-				decoding="async"
+				decoding={useCompositeHero ? 'sync' : 'async'}
 			/>
 		) : null}
 		<div class="prog-hero__overlay" />
