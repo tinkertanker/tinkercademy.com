@@ -17,10 +17,12 @@ fit:
   answer: "We ran this course in 2025 for primary schools under IMDA's LEARN Roadmaps, at beginner and intermediate levels of 24 hours each, delivered under our partner Zenitant Pte Ltd. Students made retro-style games in MakeCode Arcade and built 3D worlds with block-based code in Minecraft Education. This page describes that run. If you'd like a similar course for your school, write in. For students ready to type real code, see AI-Driven Game Development on Phaser."
   compare: ["imda-phaser-2025"]
 publishedAt: 2026-04-18
-updatedAt: 2026-10-22
+updatedAt: 2026-12-01
 ---
 
 ## Course overview
+
+This page describes the 2025 combined programme. For a workshop that doesn't use Minecraft, see [Game Development with MakeCode Arcade](/programmes/game-development-with-makecode-arcade/).
 
 <p>In this programme, students will learn computational thinking skills and develop their own games on two widely popular platforms. Using the MakeCode Arcade platform, a beginner-friendly game development platform from Microsoft, students will be exposed to basic coding concepts and challenged to use code to solve logic programming problems in order to create their own retro-style games. Using Minecraft: Education's integrated coding editor, students will apply block-based coding to create exciting virtual 3D world environments. We believe that as students see their code take effect in a virtual 3D world environment, they will be excited to understand, explore and exploit the full capabilities of coding constructs such as variables, iterations and conditionals to create complex interactions. In 2025, schools could take beginner- and intermediate-level courses, for a total of 2 × 24-hour programmes.</p>
 

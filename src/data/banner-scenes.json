@@ -1952,5 +1952,141 @@
    "#06282C",
    "#0E8A96"
   ]
+ },
+ {
+  "id": "physical-computing-with-microbit",
+  "note": "School micro:bit — a hands-on circuit.",
+  "mode": "dark",
+  "accent": "orange",
+  "headlineSide": "left",
+  "mascot": {
+   "pose": "point-left",
+   "x": 0.84,
+   "y": 0.54,
+   "h": 0.44
+  },
+  "props": [
+   {
+    "type": "microbit-circuit",
+    "x": 0.605,
+    "y": 0.6,
+    "w": 0.25
+   },
+   {
+    "type": "bubble",
+    "kind": "code",
+    "x": 0.7,
+    "y": 0.27,
+    "w": 0.075,
+    "tail": "right"
+   }
+  ]
+ },
+ {
+  "id": "game-development-with-makecode-arcade",
+  "note": "School Arcade — handheld game and trophy.",
+  "mode": "dark",
+  "accent": "orange",
+  "headlineSide": "left",
+  "mascot": {
+   "pose": "jumping-for-joy",
+   "x": 0.84,
+   "y": 0.51,
+   "h": 0.45
+  },
+  "props": [
+   {
+    "type": "handheld-console",
+    "x": 0.58,
+    "y": 0.56,
+    "w": 0.25
+   },
+   {
+    "type": "trophy",
+    "x": 0.72,
+    "y": 0.71,
+    "w": 0.055,
+    "layer": "front"
+   }
+  ]
+ },
+ {
+  "id": "python-programming-for-schools",
+  "note": "School Python — a laptop with the Python mark.",
+  "mode": "dark",
+  "accent": "orange",
+  "headlineSide": "left",
+  "mascot": {
+   "pose": "thumbsup",
+   "x": 0.85,
+   "y": 0.54,
+   "h": 0.44
+  },
+  "props": [
+   {
+    "type": "laptop",
+    "screen": "code",
+    "logo": "python",
+    "x": 0.57,
+    "y": 0.69,
+    "w": 0.24
+   },
+   {
+    "type": "books",
+    "x": 0.72,
+    "y": 0.73,
+    "w": 0.075,
+    "layer": "front"
+   }
+  ]
+ },
+ {
+  "id": "mobile-app-development-with-thunkable",
+  "note": "School mobile apps — phone and visual editor.",
+  "mode": "dark",
+  "accent": "orange",
+  "headlineSide": "left",
+  "mascot": {
+   "pose": "palm-open",
+   "x": 0.85,
+   "y": 0.535,
+   "h": 0.45
+  },
+  "props": [
+   {
+    "type": "laptop-phone",
+    "x": 0.59,
+    "y": 0.6,
+    "w": 0.26
+   }
+  ]
+ },
+ {
+  "id": "drone-coding-for-schools",
+  "note": "School drone coding — quadcopter in flight.",
+  "mode": "dark",
+  "accent": "orange",
+  "headlineSide": "left",
+  "mascot": {
+   "pose": "handraise",
+   "x": 0.85,
+   "y": 0.555,
+   "h": 0.42
+  },
+  "props": [
+   {
+    "type": "drone",
+    "x": 0.605,
+    "y": 0.35,
+    "w": 0.215
+   },
+   {
+    "type": "laptop",
+    "screen": "blocks",
+    "x": 0.63,
+    "y": 0.73,
+    "w": 0.165
+   }
+  ]
  }
 ]

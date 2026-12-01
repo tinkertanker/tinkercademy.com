@@ -3917,8 +3917,7 @@
     ],
     "course_cards": [
       {
-        "slug": "imda-apple-2027-tracka",
-        "audience_label": "Students"
+        "slug": "physical-computing-with-microbit"
       },
       {
         "slug": "imda-apple-2027-trackb",
@@ -3926,6 +3925,22 @@
       },
       {
         "slug": "imda-figma-2027",
+        "audience_label": "Students"
+      },
+      {
+        "slug": "game-development-with-makecode-arcade"
+      },
+      {
+        "slug": "python-programming-for-schools"
+      },
+      {
+        "slug": "mobile-app-development-with-thunkable"
+      },
+      {
+        "slug": "drone-coding-for-schools"
+      },
+      {
+        "slug": "imda-apple-2027-tracka",
         "audience_label": "Students"
       },
       {

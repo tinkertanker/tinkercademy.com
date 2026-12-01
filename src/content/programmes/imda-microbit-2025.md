@@ -5,7 +5,7 @@ duration: "24 hours"
 heroImage: "/images/banners/imda-microbit-2025.webp"
 audienceIds: ["students", "teachers"]
 domainIds: ["iot", "making"]
-platformIds: ["makecode-arcade", "bbc-micro-bit"]
+platformIds: ["bbc-micro-bit"]
 cardBlurb: "Run in 2025 for primary schools: students programmed the micro:bit in block-based MakeCode to control servos, LED strips, and buzzers."
 weight: 86
 signUpLabel: "Enquire now"
@@ -17,10 +17,12 @@ fit:
   answer: "We ran this 24-hour course in 2025 for primary schools under IMDA's LEARN Roadmaps, delivered under our partner Zenitant Pte Ltd. Students programmed the micro:bit in block-based MakeCode and used it to control servos, LED strips, and buzzers, on PCs, Macs, iPads, or Chromebooks. This page describes that run. If you'd like a similar course for your school, write in; you'll need your own micro:bit kits. For our current IMDA LEARN Roadmaps 2027 courses, see the Apple, Figma, and Canva tracks."
   compare: ["imda-apple-2027-tracka", "imda-apple-2027-trackb", "imda-figma-2027", "imda-canva-2027"]
 publishedAt: 2026-04-18
-updatedAt: 2026-10-22
+updatedAt: 2026-12-01
 ---
 
 ## Course overview
+
+This page describes the 2025 programme. For a workshop tailored to your school, see [Physical Computing with micro:bit](/programmes/physical-computing-with-microbit/).
 
 <p>Digital Making with micro:bit is a 24-hour course that introduces primary school students to coding and electronics with the micro:bit, a pocket-sized programmable microcontroller. Students program it in MakeCode, a block-based language, and practise computational thinking by wiring up components that move (servos), light up (LED strips), and make noise (buzzers).</p>
 
