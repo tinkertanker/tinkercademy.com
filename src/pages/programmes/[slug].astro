@@ -166,14 +166,17 @@ const seriesCourses = programme.series
 	: [];
 
 const heroResponsive = getResponsiveImage(programme.heroImage);
-const heroBanner = getBannerAsset(programme.heroImage);
+const useCompositeHero = programme.entry.data.heroPresentation === 'composite';
+const heroBanner = useCompositeHero ? null : getBannerAsset(programme.heroImage);
 const heroObjectPosition = programme.entry.data.heroObjectPosition;
 const heroAlt = programme.entry.data.heroAlt ?? `${programme.title} programme banner`;
 const heroPreload = heroBanner
 	? { src: heroBanner.background }
 	: heroResponsive
 		? { src: heroResponsive.src, srcset: heroResponsive.srcset, sizes: '100vw' }
-		: null;
+		: useCompositeHero && programme.heroImage
+			? { src: programme.heroImage }
+			: null;
 
 const fitCompare = fit?.compare?.length
 	? await Promise.all(

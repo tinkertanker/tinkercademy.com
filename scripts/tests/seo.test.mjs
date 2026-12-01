@@ -262,6 +262,16 @@ test('SMU course enquiries go directly to SMU without Tinkercademy lead collecti
 	assert.ok(control('a[href="mailto:hello@tk.sg"]').length > 0);
 });
 
+test('Arcade and Thunkable render and preload the composite as their programme hero', async () => {
+	for (const slug of ['game-development-with-makecode-arcade', 'mobile-app-development-with-thunkable']) {
+		const $ = load(await read(`programmes/${slug}/index.html`));
+		const src = `/images/banners/${slug}.webp`;
+		assert.equal($('.prog-hero img').attr('src'), src);
+		assert.equal($('.prog-hero .banner-layers').length, 0);
+		assert.equal($(`link[rel="preload"][as="image"][href="${src}"]`).length, 1);
+	}
+});
+
 test('2025 school examples route course enquiries to their current workshop in HTML and Markdown', async () => {
 	for (const [example, current] of [
 		['imda-microbit-2025', 'physical-computing-with-microbit'],

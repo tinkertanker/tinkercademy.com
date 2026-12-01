@@ -27,6 +27,9 @@ page `hero_image` at the composite path; `BannerLayers.astro` resolves the two
 independent render assets from that path. Run the generator with `--check` to
 verify that committed outputs reproduce byte-for-byte without writing files.
 
+If the layers do not render reliably, a programme can set `heroPresentation: composite`
+to use the generated composite directly, with `heroObjectPosition` to keep the art in view.
+
 ## Social-preview image and video
 
 `node scripts/banner/generate-social.mjs` composes the homepage share card

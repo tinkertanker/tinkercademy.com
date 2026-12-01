@@ -3,6 +3,8 @@ title: "Game Development with MakeCode Arcade"
 subtitle: "Block-based game development for school groups"
 heroImage: "/images/banners/game-development-with-makecode-arcade.webp"
 heroAlt: "T Krobot jumps beside a handheld game console and a trophy."
+heroPresentation: composite
+heroObjectPosition: "90% 50%"
 audienceIds: ["students", "teachers"]
 domainIds: ["gamedev", "cs"]
 platformIds: ["makecode-arcade"]

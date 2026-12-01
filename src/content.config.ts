@@ -18,6 +18,7 @@ const programmes = defineCollection({
 		heroImage: z.string().min(1),
 		// Describes the banner for screen readers and AI agents; falls back to "<title> programme banner".
 		heroAlt: z.string().min(1).optional(),
+		heroPresentation: z.literal('composite').optional(),
 		heroObjectPosition: z
 			.string()
 			.regex(/^\d{1,3}(?:\.\d+)?%\s+\d{1,3}(?:\.\d+)?%$/, 'Use a CSS object-position pair such as 50% 15%')

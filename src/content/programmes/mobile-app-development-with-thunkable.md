@@ -3,6 +3,8 @@ title: "Mobile App Development with Thunkable"
 subtitle: "Block-based app building for school groups"
 heroImage: "/images/banners/mobile-app-development-with-thunkable.webp"
 heroAlt: "T Krobot gestures towards a laptop and a phone showing an app interface."
+heroPresentation: composite
+heroObjectPosition: "90% 50%"
 audienceIds: ["students", "teachers"]
 domainIds: ["appdev", "cs"]
 platformIds: ["thunkable"]
