@@ -270,11 +270,12 @@ test('Arcade and Thunkable render and preload the composite as their programme h
 		const original = `/images/banners/${slug}.webp`;
 		const srcset = hero.attr('srcset');
 		assert.equal(hero.length, 1);
-		assert.ok(src);
 		if (srcset) {
 			const candidates = srcset.split(',').map((candidate) => candidate.trim().split(/\s+/)[0]);
+			const variant = new RegExp(`^/images/responsive/banners-${slug}-\\d+\\.webp$`);
 			assert.ok(candidates.includes(original));
 			assert.ok(candidates.includes(src));
+			assert.ok(candidates.every((candidate) => candidate === original || variant.test(candidate)));
 		} else {
 			assert.equal(src, original);
 		}
