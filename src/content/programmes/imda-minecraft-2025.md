@@ -8,8 +8,8 @@ domainIds: ["design-thinking", "gamedev"]
 platformIds: ["makecode-arcade", "minecraft"]
 cardBlurb: "Run in 2025 for primary schools: students made retro games in MakeCode Arcade and built 3D worlds in Minecraft Education, at beginner and intermediate levels."
 weight: 85
-signUpLabel: "Enquire now"
-signUpUrl: "mailto:hello@tk.sg"
+signUpLabel: "Enquire about a similar workshop"
+enquiryProgramme: game-development-with-makecode-arcade
 seoTitle: "Game Development in MakeCode Arcade & MineCraft - Tinkercademy: Coding and Making for Schools and Professionals"
 heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, beside stacked voxel blocks and a laptop showing a platform game, over a faded photo of a classroom."
 fit:

@@ -8,8 +8,8 @@ domainIds: ["iot", "making"]
 platformIds: ["bbc-micro-bit"]
 cardBlurb: "Run in 2025 for primary schools: students programmed the micro:bit in block-based MakeCode to control servos, LED strips, and buzzers."
 weight: 86
-signUpLabel: "Enquire now"
-signUpUrl: "mailto:hello@tk.sg"
+signUpLabel: "Enquire about a similar workshop"
+enquiryProgramme: physical-computing-with-microbit
 seoTitle: "Digital Making with micro:bit - Tinkercademy: Coding and Making for Schools and Professionals"
 heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, raising a hand beside a micro:bit and a small robot buggy, over a faded photo of a classroom."
 fit:

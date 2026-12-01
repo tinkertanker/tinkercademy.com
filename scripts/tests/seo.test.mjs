@@ -262,6 +262,25 @@ test('SMU course enquiries go directly to SMU without Tinkercademy lead collecti
 	assert.ok(control('a[href="mailto:hello@tk.sg"]').length > 0);
 });
 
+test('2025 school examples route course enquiries to their current workshop in HTML and Markdown', async () => {
+	for (const [example, current] of [
+		['imda-microbit-2025', 'physical-computing-with-microbit'],
+		['imda-minecraft-2025', 'game-development-with-makecode-arcade'],
+	]) {
+		const historical = load(await read(`programmes/${example}/index.html`));
+		const workshop = load(await read(`programmes/${current}/index.html`));
+		const href = `/programmes/${current}/#enquire`;
+		assert.equal(historical('.prog-hero__actions a').attr('href'), href);
+		assert.equal(historical('#enquire a').attr('href'), href);
+		assert.equal(historical('form.contact-form').length, 0);
+		assert.equal(workshop('#enquire input[name="q40_course"]').attr('value'), workshop('h1').text());
+
+		const markdown = await read(`programmes/${example}/index.md`);
+		assert.ok(markdown.includes(`https://tinkercademy.com${href}`));
+		assert.ok(!markdown.includes(`/programmes/${example}/#enquire`));
+	}
+});
+
 test('web/mobile are ordinary Tinkercademy courses with normal enquiries and no SMU or historical framing', async () => {
 	const unwantedCopy = /\bSMU\b|SkillsFuture|legacy|archiv|former|future interest|possible future|independent course|previous outline/i;
 	const searchIndex = JSON.parse(await read('programme-search-index.json'));

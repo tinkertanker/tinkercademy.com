@@ -32,6 +32,7 @@ const programmes = defineCollection({
 		homeFeaturedRank: z.number().int().positive().optional(),
 		signUpLabel: z.string().min(1).optional(),
 		signUpUrl: z.string().min(1).optional(),
+		enquiryProgramme: reference('programmes').optional(),
 		externalEnquiries: z.object({
 			provider: z.string().min(1),
 			url: z.url().refine((value) => value.startsWith('https://'), 'Use an HTTPS URL'),

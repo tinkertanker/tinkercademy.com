@@ -55,9 +55,10 @@ const platforms = programme.platforms ?? [];
 const duration = programme.duration ?? '';
 const primaryAudience = programme.primaryAudience;
 const { externalEnquiries } = programme.entry.data;
+const { replacementEnquiryHref } = programme;
 const enquiryLabel = programme.signUpLabel ?? 'Enquire now';
 const primaryCtaLabel = externalEnquiries ? `View course at ${externalEnquiries.provider}` : programme.primaryCta?.label ?? enquiryLabel;
-const primaryCtaUrl = externalEnquiries?.url ?? programme.primaryCta?.url ?? '#enquire';
+const primaryCtaUrl = externalEnquiries?.url ?? programme.primaryCta?.url ?? replacementEnquiryHref ?? '#enquire';
 const certificateEyebrow = 'Certificate in Technology Foundations';
 const certificateTitlePrefix = `${certificateEyebrow}:`;
 const isTechnologyFoundationsCertificate = programme.title.startsWith(certificateTitlePrefix);
@@ -256,10 +257,10 @@ const breadcrumbSchema = {
 						Email {externalEnquiries.provider}
 					</a>
 				) : programme.primaryCta ? (
-					<a class="prog-hero__cta prog-hero__cta--secondary" href="#enquire">
+					<a class="prog-hero__cta prog-hero__cta--secondary" href={replacementEnquiryHref ?? '#enquire'}>
 						{enquiryLabel}
 					</a>
-				) : (
+				) : !replacementEnquiryHref && (
 					<a
 						class="prog-hero__cta prog-hero__cta--secondary"
 						href="mailto:hello@tk.sg"
@@ -410,11 +411,17 @@ const breadcrumbSchema = {
 
 		<aside class="prog-aside">
 			{externalEnquiries ? (
-				<section class="prog-fit prog-external-enquiries" id="enquire" aria-label="Course enquiries">
+				<section class="prog-fit prog-enquiry-panel" id="enquire" aria-label="Course enquiries">
 					<h2>Enquiries and registration</h2>
 					<p>Enquiries and registration for this programme are handled directly by {externalEnquiries.provider}. Check their website for current availability, fees and eligibility.</p>
 					<p><a href={externalEnquiries.url}>View course at {externalEnquiries.provider}</a></p>
 					<p><a href={`mailto:${externalEnquiries.email}`}>{externalEnquiries.email}</a></p>
+				</section>
+			) : replacementEnquiryHref ? (
+				<section class="prog-fit prog-enquiry-panel" id="enquire" aria-label="Course enquiries">
+					<h2>School workshop enquiries</h2>
+					<p>This page describes a past programme.</p>
+					<p><a href={replacementEnquiryHref}>{enquiryLabel}</a></p>
 				</section>
 			) : (
 				<ContactForm
@@ -766,12 +773,12 @@ const breadcrumbSchema = {
 		min-width: 0;
 	}
 
-	.prog-external-enquiries {
+	.prog-enquiry-panel {
 		padding: 1.25rem;
 		overflow-wrap: anywhere;
 	}
 
-	.prog-external-enquiries h2 {
+	.prog-enquiry-panel h2 {
 		margin-top: 0;
 		font-size: 1.35rem;
 	}

@@ -62,6 +62,7 @@ export type ResolvedProgramme = {
 	homeFeaturedRank: number | null;
 	signUpLabel: string | null;
 	signUpUrl: string | null;
+	replacementEnquiryHref: string | null;
 	primaryCta: { label: string; url: string } | null;
 	seoTitle: string | null;
 	seoDescription: string | null;
@@ -185,6 +186,9 @@ function resolveProgramme(entry: ProgrammeEntry): ResolvedProgramme {
 		homeFeaturedRank: entry.data.homeFeaturedRank ?? null,
 		signUpLabel: entry.data.signUpLabel ?? null,
 		signUpUrl: entry.data.signUpUrl ?? null,
+		replacementEnquiryHref: entry.data.enquiryProgramme
+			? `/programmes/${entry.data.enquiryProgramme.id}/#enquire`
+			: null,
 		primaryCta: entry.data.primaryCta ?? null,
 		seoTitle: entry.data.seoTitle ?? null,
 		seoDescription: entry.data.seoDescription ?? null,
