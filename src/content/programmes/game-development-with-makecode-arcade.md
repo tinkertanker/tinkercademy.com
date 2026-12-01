@@ -22,8 +22,6 @@ updatedAt: 2026-12-01
 
 What should score a point in a beach clean-up game? In Microsoft MakeCode Arcade, students draw pixel-art characters, code rules with blocks and ask a classmate to play their game in the browser.
 
-If the player can score twice from the same piece of litter, students could change the rule so the litter disappears when it's collected. Then they play again to see if the fix worked.
-
 ## Planning your workshop
 
 **School levels:** Primary and lower secondary\
@@ -31,10 +29,14 @@ If the player can score twice from the same piece of litter, students could chan
 
 Arcade runs in a browser and doesn't use Minecraft. Beginners can start with a guided game. Tell us what devices your class uses and whether you'd like the game to connect to a topic you're teaching.
 
-## What students practise
+## Learning outcomes
 
-- Draw game characters and use button events to control how they move.
-- Use a variable to keep score and write rules for what happens when objects touch.
-- Change a rule after watching someone else play and test whether it helped.
+- Turn a game idea into a playable prototype.
+- Use code to control what happens when players act or characters interact.
+- Use feedback from a playtest to improve the game's rules.
+
+## Curriculum and hands-on
+
+Students draw sprites, code the controls and use a variable to keep score. If a player can score twice from the same piece of litter, students might make it disappear when collected, then replay the game to check the fix.
 
 Our [2025 game development programme](/programmes/imda-minecraft-2025/) combined Arcade and Minecraft. This workshop focuses on Arcade.

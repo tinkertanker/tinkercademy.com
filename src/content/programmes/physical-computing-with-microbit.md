@@ -20,8 +20,6 @@ updatedAt: 2026-12-01
 
 Shade a micro:bit with your hand. Can your code tell when it gets darker? The BBC micro:bit is a pocket-sized computer with sensors, buttons and a grid of lights. Students snap code blocks together in Microsoft MakeCode, then run their code on the board.
 
-To make a light alarm, students could compare readings by a window and under a desk. They decide how dark it needs to get before the display switches on, then test whether the alarm goes off when they expected.
-
 ## Planning your workshop
 
 **School levels:** Upper primary, secondary and junior college\
@@ -29,10 +27,14 @@ To make a light alarm, students could compare readings by a window and under a d
 
 The project can use just the board's built-in sensors and lights, or add components like a buzzer. Tell us whether you're planning a taster or a series, which kits your school has and what students have already made.
 
-## What students practise
+## Learning outcomes
 
-- Use a button or sensor as an input and lights or sound as an output.
-- Write a rule that changes what the device does when it gets a different reading.
-- Test the device in more than one situation and explain what they changed.
+- Explain how a physical input can trigger a device to respond.
+- Write code that makes a device respond differently when conditions change.
+- Test a prototype in different situations and explain what they'd change.
+
+## Curriculum and hands-on
+
+Students use MakeCode blocks to connect inputs, such as buttons and sensors, to outputs like light or sound. For a light alarm, they might compare readings by a window and under a desk, set a threshold and check when the display lights up.
 
 For a longer example, see how we taught electronics and coding in our [2025 primary school programme](/programmes/imda-microbit-2025/).

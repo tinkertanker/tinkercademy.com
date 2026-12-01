@@ -22,8 +22,6 @@ updatedAt: 2026-12-01
 
 Could a new student find their way around school using an app your class designed? Thunkable is a browser-based tool for making mobile apps. Students arrange buttons and screens, then use code blocks to decide what happens when someone taps or types.
 
-For a school guide, students might build a home screen, a list of places and a page that gives directions. They hand the prototype to a classmate with one task, such as finding the library, and see where the design needs changing.
-
 ## Planning your workshop
 
 **School levels:** Secondary\
@@ -31,8 +29,12 @@ For a school guide, students might build a home screen, a list of places and a p
 
 Tell us what devices your students can use and whether your school restricts sign-ins. We'll discuss how the class can build and preview its prototypes.
 
-## What students practise
+## Learning outcomes
 
-- Sketch an app around a task its user needs to do.
-- Use code blocks to make buttons work and link one screen to the next.
-- Watch someone try the app and revise a screen or interaction they found confusing.
+- Design an app around a task its user needs to do.
+- Build a working prototype that responds to what a user does.
+- Use feedback from a usability test to improve the design.
+
+## Curriculum and hands-on
+
+Students sketch a route through the app, build the screens and connect them with code blocks. For a school guide, they might ask a classmate to find directions to the library without hints, then revise a button or screen that caused confusion.

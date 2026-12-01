@@ -20,8 +20,6 @@ updatedAt: 2026-12-01
 
 A route can look right on paper until the drone turns too soon. Students write instructions for a small programmable drone, then compare a supervised test flight with the route they planned.
 
-Students check where the flight went off course and change one instruction before testing again. We've taught this with Scratch-style blocks for students new to drone coding and with Python for classes ready to type their code.
-
 ## Planning your workshop
 
 **School levels:** Secondary\
@@ -29,8 +27,12 @@ Students check where the flight went off course and change one instruction befor
 
 Tell us about the space your class can use and its coding experience. We'll confirm the equipment and supervised flying arrangements with you before you book, and discuss whether blocks or Python makes the better starting point.
 
-## What students practise
+## Learning outcomes
 
-- Turn a route sketch into a sequence of flight commands.
-- Compare a supervised test flight with the route they planned.
-- Choose one instruction to change, then test whether it fixes the problem.
+- Translate a route into a sequence of instructions.
+- Use observations from a test flight to explain how the code affects the drone's movement.
+- Debug a program by changing one instruction at a time and testing the result.
+
+## Curriculum and hands-on
+
+Students code movements and turns with Scratch-style blocks or Python, depending on the class's experience. In a supervised flight, they might spot a turn that comes too early, adjust the command and fly the route again to check the change.
