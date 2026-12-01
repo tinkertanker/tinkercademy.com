@@ -265,11 +265,25 @@ test('SMU course enquiries go directly to SMU without Tinkercademy lead collecti
 test('Arcade and Thunkable render and preload the composite as their programme hero', async () => {
 	for (const slug of ['game-development-with-makecode-arcade', 'mobile-app-development-with-thunkable']) {
 		const $ = load(await read(`programmes/${slug}/index.html`));
-		const src = `/images/banners/${slug}.webp`;
-		assert.equal($('.prog-hero img').attr('src'), src);
-		assert.equal($('.prog-hero img').attr('decoding'), 'sync');
+		const hero = $('.prog-hero img');
+		const src = hero.attr('src');
+		const original = `/images/banners/${slug}.webp`;
+		const srcset = hero.attr('srcset');
+		assert.equal(hero.length, 1);
+		assert.ok(src);
+		if (srcset) {
+			const candidates = srcset.split(',').map((candidate) => candidate.trim().split(/\s+/)[0]);
+			assert.ok(candidates.includes(original));
+			assert.ok(candidates.includes(src));
+		} else {
+			assert.equal(src, original);
+		}
+		assert.equal(hero.attr('decoding'), 'sync');
 		assert.equal($('.prog-hero .banner-layers').length, 0);
-		assert.equal($(`link[rel="preload"][as="image"][href="${src}"]`).length, 1);
+		const preload = $(`link[rel="preload"][as="image"][href="${src}"]`);
+		assert.equal(preload.length, 1);
+		assert.equal(preload.attr('imagesrcset'), srcset);
+		assert.equal(preload.attr('imagesizes'), hero.attr('sizes'));
 	}
 });
 
