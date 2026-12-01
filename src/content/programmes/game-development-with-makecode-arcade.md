@@ -20,15 +20,15 @@ updatedAt: 2026-12-01
 
 ## Course overview
 
-A game rule can seem obvious until someone else plays. In Microsoft MakeCode Arcade, students draw pixel-art characters, code the rules with blocks and play their game right in the browser.
+What should score a point in a beach clean-up game? In Microsoft MakeCode Arcade, students draw pixel-art characters, code rules with blocks and ask a classmate to play their game in the browser.
 
-In a beach clean-up game, can a player score twice from the same piece of litter? Students could make the litter disappear when it's collected, then ask a classmate to test the new rule.
+If the player can score twice from the same piece of litter, students could change the rule so the litter disappears when it's collected. Then they play again to see if the fix worked.
 
 ## Planning your workshop
 
 **School levels:** Primary and lower secondary · **Past formats:** About 4–10 hours in workshops and short lesson series
 
-You don't need Minecraft or a separate app. Beginners can start with a guided game, while a longer run gives students time to design and revise their own. Tell us what devices your class uses and whether you'd like the game to connect to a topic you're teaching.
+Arcade runs in a browser and doesn't use Minecraft. Beginners can start with a guided game. Tell us what devices your class uses and whether you'd like the game to connect to a topic you're teaching.
 
 ## What students practise
 

@@ -6,7 +6,7 @@ heroAlt: "T Krobot gives a thumbs-up beside a laptop showing Python code."
 audienceIds: ["students", "teachers"]
 domainIds: ["cs"]
 platformIds: ["python"]
-cardBlurb: "Students move from short Python drawings to programs that respond to input, with practice reading and fixing their own code."
+cardBlurb: "Students read, write and debug short Python programs, from drawing a pattern to checking answers in a quiz."
 weight: 83
 signUpLabel: "Enquire for your school"
 seoDescription: "A hands-on Python programming and computational thinking workshop for Singapore school groups."
@@ -18,15 +18,15 @@ updatedAt: 2026-12-01
 
 ## Course overview
 
-A few lines of Python can draw a repeating pattern. Change one number and the picture changes with it. Python is a text-based language, so students type the instructions instead of dragging blocks together.
+A few lines of Python can draw a repeating pattern. But what if it draws one shape too many? Students read, run and debug short programs in Python, a language where they type the instructions instead of dragging blocks together.
 
-In Python's Turtle drawing tool, beginners might change the turn angle in a loop, predict what the pattern will look like and run their code to check. Once they can follow what the program is doing, they can try writing one that takes an answer from the user and decides what to do next.
+In a beginner lesson with Python's Turtle drawing tool, students might trace how many times a loop repeats, change the number and run the program again. For students who already write Python, a task might be to fix a quiz that scores the right answer but marks a capitalised version wrong.
 
 ## Planning your workshop
 
 **School levels:** Secondary, including Secondary 2 · **Past formats:** 10½–18 hours in beginner and intermediate lesson series
 
-If your students are new to typed code, we'll start with short programs they can read and change. If they already write Python, tell us what they've covered. Let us know if your school limits software installs so we can discuss the setup.
+Tell us what your students can already code and how long each lesson slot is. If you're moving a class on from blocks, we can build on familiar ideas like loops. If your school limits software installs, let us know so we can discuss the setup.
 
 ## What students practise
 

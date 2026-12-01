@@ -26,7 +26,7 @@ To make a light alarm, students could compare readings by a window and under a d
 
 **School levels:** Upper primary, secondary and junior college · **Past formats:** A 2-hour taster or a 6–14-hour lesson series
 
-A short session can focus on the board's built-in sensors and lights. With more time, students can add components or develop their own prototype. If your school already uses micro:bit, tell us which kits you have and what students have made with them.
+The project can use just the board's built-in sensors and lights, or add components like a buzzer. Tell us whether you're planning a taster or a series, which kits your school has and what students have already made.
 
 ## What students practise
 

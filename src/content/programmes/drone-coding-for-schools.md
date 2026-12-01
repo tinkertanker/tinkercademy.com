@@ -18,7 +18,7 @@ updatedAt: 2026-12-01
 
 ## Course overview
 
-A route can look right on paper until the drone turns too soon. Students write instructions for a small programmable drone, then compare its flight with the route they planned. The test flight is supervised.
+A route can look right on paper until the drone turns too soon. Students write instructions for a small programmable drone, then compare a supervised test flight with the route they planned.
 
 Students check where the flight went off course and change one instruction before testing again. We've taught this with Scratch-style blocks for students new to drone coding and with Python for classes ready to type their code.
 
