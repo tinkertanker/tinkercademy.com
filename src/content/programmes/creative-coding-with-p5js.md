@@ -3,6 +3,8 @@ title: "Creative Coding with p5.js"
 subtitle: "Make interactive sketches inspired by The Nature of Code"
 heroImage: "/images/banners/creative-coding-with-p5js.webp"
 heroAlt: "T Krobot gestures towards a laptop displaying a drawing canvas."
+heroPresentation: composite
+heroObjectPosition: "90% 50%"
 audienceIds: ["students", "teachers"]
 domainIds: ["cs"]
 platformIds: ["p5js", "javascript"]
