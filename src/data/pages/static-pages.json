@@ -3997,11 +3997,7 @@
         "blurb": "An IMDA-Supported Course: Fully Subsidized for Successful Applicants"
       },
       {
-        "slug": "code-exp-2025",
-        "title": "BrainHack CODE_EXP",
-        "audience_label": "Students",
-        "duration": "4 days",
-        "blurb": "Run in May–June 2025"
+        "slug": "code-exp"
       }
     ]
   },
@@ -5818,11 +5814,7 @@
         "blurb": "An IMDA Infocom LEARN Roadmap course with Apple Singapore."
       },
       {
-        "slug": "code-exp-2025",
-        "title": "BrainHack CODE_EXP",
-        "audience_label": "Students",
-        "duration": "4 days",
-        "blurb": "Run in May–June 2025"
+        "slug": "code-exp"
       },
       {
         "slug": "iotmaker",
@@ -6857,11 +6849,7 @@
         "blurb": "An IMDA Infocom LEARN Roadmap course with Apple Singapore."
       },
       {
-        "slug": "code-exp-2025",
-        "title": "BrainHack CODE_EXP",
-        "audience_label": "Students",
-        "duration": "4 days",
-        "blurb": "Run in May–June 2025"
+        "slug": "code-exp"
       },
       {
         "slug": "code-for-fun-ai-workshop",
