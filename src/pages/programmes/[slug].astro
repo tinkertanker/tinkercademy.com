@@ -76,11 +76,13 @@ const professionalMobileContentTop: Record<string, string> = {
 	'vibe-coding-for-digital-builders-lovable-replit': '255px',
 };
 const typeLabel =
-	programme.courseType === 'public'
-		? 'Public'
-		: primaryAudience?.id === 'businesses' || primaryAudience?.id === 'public'
-			? 'Corporate training'
-			: domainLabels[0] ?? primaryAudience?.label ?? '';
+	programme.entry.data.typeLabel ?? (
+		programme.courseType === 'public'
+			? 'Public'
+			: primaryAudience?.id === 'businesses' || primaryAudience?.id === 'public'
+				? 'Corporate training'
+				: domainLabels[0] ?? primaryAudience?.label ?? ''
+	);
 
 /* Structured data: Course + Breadcrumb */
 const SITE_BASE = 'https://tinkercademy.com';

@@ -317,6 +317,7 @@ test('BrainHack CODE_EXP has one canonical series page and Schools card', async 
 		['2026', '2025', '2024', '2023', '2022', '2021'],
 	);
 	assert.match(await read('programmes/code-exp/index.md'), /^## Editions$/m);
+	assert.equal($('.prog-meta dt').filter((_, el) => $(el).text() === 'Type:').next().text(), 'Hackathon');
 	assert.equal($('.prog-hero__actions a').first().attr('href'), '#enquire');
 	assert.equal($('#enquire input[name="q40_course"]').attr('value'), 'BrainHack CODE_EXP');
 
