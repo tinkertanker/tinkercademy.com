@@ -17,17 +17,17 @@ updatedAt: 2026-12-02
 
 We’ve run six editions of CODE_EXP, the app-building hackathon at DSTA’s BrainHack. In 2026, teams used AI tools to build web apps. The first five editions focused on mobile apps.
 
-The tools changed, but the format stayed recognisable: give teams a problem to solve, teach them the tools, and have them build and pitch a working prototype. Your organisation can adapt that format around its own challenge and participants.
+We’ve run the hackathon for roughly 500–800 participants per edition. The format is simple: give teams a problem to solve, teach them the tools, and have them build and pitch a working prototype. Your organisation can adapt that format around its own challenge and participants.
 
 ## Editions
 
 ### 2026 · AI-assisted web apps
 
-Teams used AI tools to build web apps for real-world challenges. The Open category winners built ORCA, a prototype to help communities coordinate during public health emergencies. [Read the NUS Computing recap.](https://www.comp.nus.edu.sg/news/nus-computing-team-takes-champion-at-code_exp-open-with-health-emergency-platform/)
+Teams used AI tools to build web apps for real-world challenges. The Open category winners built ORCA, a prototype to help communities coordinate during public health emergencies. [Read DSTA’s 2026 recap.](https://www.dsta.gov.sg/highlights/beyond-the-edge--challenging-limits--unlocking-potential) [See how the winning team built ORCA.](https://www.comp.nus.edu.sg/news/nus-computing-team-takes-champion-at-code_exp-open-with-health-emergency-platform/)
 
 ### 2025 · Generative AI in mobile apps
 
-Teams learnt React Native and explored how to add generative AI to mobile apps, including language models that run on the device. Forty teams qualified to build and pitch live at the finals at Marina Bay Sands.
+Teams learnt React Native and explored how to add generative AI to mobile apps, including language models that run on the device. Forty teams qualified to build and pitch live at the finals at Marina Bay Sands. [Read DSTA’s 2025 recap.](https://www.dsta.gov.sg/highlights/inspiring-tomorrow%27s-defence-technologists)
 
 ### 2024 · Mobile apps for climate challenges
 
