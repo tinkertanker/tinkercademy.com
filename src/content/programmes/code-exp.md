@@ -15,9 +15,9 @@ publishedAt: 2026-04-18
 updatedAt: 2026-12-02
 ---
 
-We’ve run six editions of CODE_EXP, the app-building hackathon at DSTA’s BrainHack. In 2026, teams used AI tools to build web apps. The first five editions focused on mobile apps.
+We’ve run six editions of CODE_EXP, the app-building hackathon at DSTA’s annual BrainHack technology challenge for students. In 2026, teams used AI tools to build web apps. The first five editions focused on mobile apps.
 
-We’ve run the hackathon for roughly 500–800 participants per edition. The format is simple: give teams a problem to solve, teach them the tools, and have them build and pitch a working prototype. Your organisation can adapt that format around its own challenge and participants.
+We’ve run the hackathon for roughly 500–800 participants per edition. Teams learn the development tools in workshops, then build and pitch a working prototype in response to a brief.
 
 ## Editions
 
@@ -45,7 +45,7 @@ Teams learnt the basics of mobile app development and applied them to real-world
 
 After a 12-hour React Native crash course, 800 participants formed 185 teams and built apps to help people cope during the COVID-19 pandemic. [Read our recap of the first edition.](/blog/2023/war-for-talent-could-this-super-weapon-be-the-answer-to-your-woes/)
 
-## How CODE_EXP works
+## Hackathon structure
 
 1. **Learn the tools.** Start with hands-on training so participants can put the development tools to work before the hackathon.
 2. **Design and build.** Teams narrow the brief to a problem they can solve, sketch how the app will work and build a prototype. If there’s a qualifying round, a wireframe and a short pitch let teams show what they plan to build and why.
