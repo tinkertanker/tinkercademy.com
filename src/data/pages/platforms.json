@@ -324,6 +324,16 @@
     "source_id": "FnLszeKAj"
   },
   {
+    "id": "p5js",
+    "label": "p5.js",
+    "icon": "/images/SCbZqPZak9L4pDz7y9XT1mDI.svg",
+    "domain_ids": [
+      "cs"
+    ],
+    "content_html": null,
+    "content_text": ""
+  },
+  {
     "id": "pandas",
     "label": "pandas",
     "icon": "/images/SCbZqPZak9L4pDz7y9XT1mDI.svg",
