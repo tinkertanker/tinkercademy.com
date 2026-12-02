@@ -2088,5 +2088,27 @@
     "w": 0.165
    }
   ]
+ },
+ {
+  "id": "creative-coding-with-p5js",
+  "note": "School creative coding — T Krobot presents a browser sketch canvas.",
+  "mode": "dark",
+  "accent": "orange",
+  "headlineSide": "left",
+  "mascot": {
+   "pose": "palm-open",
+   "x": 0.85,
+   "y": 0.535,
+   "h": 0.45
+  },
+  "props": [
+   {
+    "type": "laptop",
+    "screen": "canvas",
+    "x": 0.592,
+    "y": 0.65,
+    "w": 0.265
+   }
+  ]
  }
 ]

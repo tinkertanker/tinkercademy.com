@@ -122,6 +122,14 @@
       "foregroundWidth": 896,
       "foregroundHeight": 474
     },
+    "/images/banners/creative-coding-with-p5js.webp": {
+      "background": "/images/banners/creative-coding-with-p5js-background.webp",
+      "foreground": "/images/banners/creative-coding-with-p5js-foreground.webp",
+      "backgroundWidth": 1600,
+      "backgroundHeight": 900,
+      "foregroundWidth": 874,
+      "foregroundHeight": 485
+    },
     "/images/banners/digital-making-with-micro-bit-iot.webp": {
       "background": "/images/banners/digital-making-with-micro-bit-iot-background.webp",
       "foreground": "/images/banners/digital-making-with-micro-bit-iot-foreground.webp",
