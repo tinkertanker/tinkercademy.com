@@ -52,7 +52,7 @@ export default defineConfig({
 				const path = new URL(page).pathname;
 				if (path.startsWith('/blog/')) return false;
 				if (/\/courses\/?$/.test(path)) return false;
-				if (/\/programmes\/advanced-agentic-coding-with-claude-code-or-codex\/?$/.test(path)) return false;
+				if (/\/programmes\/(advanced-agentic-coding-with-claude-code-or-codex|code-exp-2025)\/?$/.test(path)) return false;
 				if (path.startsWith('/review/')) return false;
 				return true;
 			},

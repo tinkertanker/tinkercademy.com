@@ -27,6 +27,7 @@ const programmes = defineCollection({
 		domainIds: z.array(z.enum(domainIds)).min(1),
 		platformIds: z.array(z.enum(platformIds)),
 		courseType: z.enum(['public']).optional(),
+		typeLabel: z.string().min(1).optional(),
 		cardBlurb: z.string().min(1),
 		weight: z.number().int(),
 		archived: z.boolean().optional(),

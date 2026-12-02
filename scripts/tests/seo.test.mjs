@@ -119,7 +119,7 @@ test('programme Markdown alternatives preserve content and are discoverable', as
 			assert.ok(markdown.includes(`## ${data.fit.question}`), slug);
 			assert.ok(markdown.includes(data.fit.answer), slug);
 		}
-		assert.match(markdown, /## Course overview/);
+		assert.match(markdown.split('\n## Enquiries')[0], /^## .+/m, slug);
 		assert.doesNotMatch(markdown, /<(?:p|ul|li|table|div)\b|heroImage:|audienceIds:/);
 		assert.equal($('head link[rel="alternate"][type="text/markdown"]').attr('href'), `${canonical}index.md`);
 		assert.equal($('head link[rel="describedby"]').attr('href'), 'https://tinkercademy.com/llms.txt');
@@ -305,6 +305,36 @@ test('2025 school examples route course enquiries to their current workshop in H
 		assert.ok(markdown.includes(`https://tinkercademy.com${href}`));
 		assert.ok(!markdown.includes(`/programmes/${example}/#enquire`));
 	}
+});
+
+test('BrainHack CODE_EXP has one canonical series page and Schools card', async () => {
+	const series = '/programmes/code-exp/';
+	const legacy = '/programmes/code-exp-2025';
+	const $ = load(await read('programmes/code-exp/index.html'));
+	assert.equal($('link[rel="canonical"]').attr('href'), `https://tinkercademy.com${series}`);
+	assert.deepEqual(
+		$('.prog-body h3').toArray().map((heading) => $(heading).text().slice(0, 4)),
+		['2026', '2025', '2024', '2023', '2022', '2021'],
+	);
+	assert.match(await read('programmes/code-exp/index.md'), /^## Editions$/m);
+	assert.equal($('.prog-meta dt').filter((_, el) => $(el).text() === 'Type:').next().text(), 'Hackathon');
+	assert.equal($('.prog-hero__actions a').first().attr('href'), '#enquire');
+	assert.equal($('#enquire input[name="q40_course"]').attr('value'), 'BrainHack CODE_EXP');
+
+	const schools = load(await read('schools/index.html'));
+	const card = schools(`[data-programme-card]:has(a[href="${series}"])`);
+	assert.equal(card.length, 1);
+	assert.match(card.text(), /6 editions · 2021–2026/);
+	assert.equal(schools(`[data-programme-card] a[href="${legacy}/"]`).length, 0);
+
+	const fallback = load(await read('programmes/code-exp-2025/index.html'));
+	assert.equal(fallback('meta[http-equiv="refresh"]').attr('content'), `0;url=${series}`);
+	const redirects = (await read('_redirects')).split('\n');
+	assert.ok(redirects.includes(`${legacy} ${series} 301`));
+	assert.ok(redirects.includes(`${legacy}/ ${series} 301`));
+	const sitemap = await read('sitemap-0.xml');
+	assert.ok(sitemap.includes(`<loc>https://tinkercademy.com${series}</loc>`));
+	assert.ok(!sitemap.includes(legacy));
 });
 
 test('web/mobile are ordinary Tinkercademy courses with normal enquiries and no SMU or historical framing', async () => {
