@@ -71,7 +71,7 @@ weight: 100
 homeFeaturedRank: 1
 signUpLabel: Sign up now
 signUpUrl: https://example.com/signup
-seoTitle: Example Programme | Tinkercademy
+seoTitle: Example Programme — Tinkercademy
 seoDescription: Short search description.
 ---
 ```

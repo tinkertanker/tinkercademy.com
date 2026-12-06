@@ -27,18 +27,12 @@ if (!programme) return Astro.redirect('/404');
 const { Content } = await render(programme.entry);
 const canonical = new URL(`/programmes/${programme.slug}/`, 'https://tinkercademy.com').toString();
 
-/* ─── Page title ────────────────────────────────────────────────────
-   Programme markdown files ship a long `seoTitle` of the form:
-     "<Programme name> - Tinkercademy: Coding and Making for …"
-   which is longer than Google's SERP cutoff. Normalise to our convention
-   (<Programme> — Tinkercademy) and clip long programme names so the full
-   string stays under Google's ~60-char title cutoff. */
-const TITLE_SUFFIX = ' — Tinkercademy';
-const TITLE_MAX_BASE = 60 - TITLE_SUFFIX.length;
-const titleBase = programme.title.length > TITLE_MAX_BASE
-	? `${programme.title.slice(0, TITLE_MAX_BASE - 1).trimEnd()}…`
-	: programme.title;
-const pageTitle = `${titleBase}${TITLE_SUFFIX}`;
+/* Prefer concise authored SEO titles. Legacy imported titles contain
+   " - Tinkercademy" boilerplate; keep using the visible name for those,
+   but never remove the topic by slicing it to a character ceiling. */
+const pageTitle = programme.seoTitle && !programme.seoTitle.includes(' - Tinkercademy')
+	? programme.seoTitle
+	: `${programme.title} — Tinkercademy`;
 
 /* ─── Meta description ──────────────────────────────────────────────
    Authored `seoDescription` wins; otherwise we derive a short summary

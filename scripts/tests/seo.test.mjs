@@ -7,6 +7,63 @@ import { parse } from 'yaml';
 const read = (path) => readFile(new URL(`../../dist/${path}`, import.meta.url), 'utf8');
 const schemas = ($) => $('script[type="application/ld+json"]').toArray().map((el) => JSON.parse($(el).text()));
 
+test('search titles preserve authored topics instead of clipping them to a character ceiling', async () => {
+	const titles = {
+		'programmes/build-for-mobile-with-react-native': 'React Native App Development — Tinkercademy',
+		'programmes/certificate-in-technology-foundations-harnessing-the-power-of-internet-of-things-and-creative-digital-making': 'IoT and Creative Digital Making (SMU Academy) — Tinkercademy',
+		'programmes/certificate-in-technology-foundations-unleash-the-potential-of-blockchain-technology': 'Blockchain Foundations (SMU Academy) — Tinkercademy',
+		'programmes/imda-apple-2027-tracka': 'App Design and Prototyping (Apple Track A) — Tinkercademy',
+		'programmes/imda-apple-2027-trackb': 'Swift App Development (Apple Track B) — Tinkercademy',
+		'programmes/imda-canva-2027': 'AI Product Design with Canva Code — Tinkercademy',
+		'programmes/imda-figma-2027': 'UI/UX Design with Figma — Tinkercademy',
+		'programmes/imda-minecraft-2025': 'MakeCode Arcade and Minecraft Game Development — Tinkercademy',
+		'programmes/iotmaker': '3D Printing and IoT: Digital Maker — Tinkercademy',
+		'programmes/mastering-the-web': 'Full-Stack Web Development — Tinkercademy',
+		'programmes/unityarvr': 'Unity for AR/VR: Enter the Metaverse — Tinkercademy',
+		'tutorials/access-denied-a-door-entry-tutorial': 'micro:bit Door Entry Alarm — Tinkercademy tutorials',
+		'tutorials/build-your-own-micro-bit-security-door': 'micro:bit Keypad Security Door — Tinkercademy tutorials',
+		'tutorials/micropython': 'MicroPython Projects for micro:bit — Tinkercademy tutorials',
+		'tutorials/micropythoncomponents': 'MicroPython: Tinker Kit Components — Tinkercademy tutorials',
+		'articles/create-a-landing-page-that-performs-great': 'GenAI Productivity & Training in Singapore — Tinkercademy',
+		'articles/space-launch-system-strategies-corporate-learning': 'Corporate Learning: Lessons from Space Launch — Tinkercademy',
+	};
+	for (const [path, title] of Object.entries(titles)) {
+		const $ = load(await read(`${path}/index.html`));
+		assert.equal($('title').text(), title, path);
+		assert.equal($('meta[property="og:title"]').attr('content'), title, path);
+		assert.equal($('meta[name="twitter:title"]').attr('content'), title, path);
+		assert.equal($('link[rel="canonical"]').attr('href'), `https://tinkercademy.com/${path}/`);
+	}
+	const dist = new URL('../../dist/', import.meta.url);
+	for (const section of ['programmes', 'tutorials', 'articles']) {
+		for (const slug of await readdir(new URL(`${section}/`, dist))) {
+			const html = await read(`${section}/${slug}/index.html`).catch(() => null);
+			if (html) assert.ok(!load(html)('title').text().includes('…'), `${section}/${slug}: clipped title`);
+		}
+	}
+});
+
+test('tutorials link to the current school workshop that matches their project', async () => {
+	const tutorials = JSON.parse(await readFile(new URL('../../src/data/pages/tutorials.json', import.meta.url), 'utf8'));
+	const python = new Set(['micro-bit-flappy-bird-game', 'micro-bit-snake-game']);
+	assert.equal(tutorials.length, 24);
+	for (const tutorial of tutorials) {
+		const $ = load(await read(`tutorials/${tutorial.slug}/index.html`));
+		const links = $('main a[href^="/programmes/"]');
+		assert.equal($('h1').text(), tutorial.title, 'visible tutorial name stays intact');
+		if (tutorial.slug === 'µ-remorse') {
+			assert.equal(links.length, 0, 'no school workshop continues a C/C++ command-line project');
+			continue;
+		}
+		const slug = python.has(tutorial.slug) ? 'python-programming-for-schools' : 'physical-computing-with-microbit';
+		assert.equal(links.length, 1, tutorial.slug);
+		assert.equal(links.attr('href'), `/programmes/${slug}/`, tutorial.slug);
+		const destination = load(await read(`programmes/${slug}/index.html`));
+		assert.equal(links.text(), destination('h1').text(), tutorial.slug);
+		assert.ok($('[aria-labelledby="related-programme-heading"]').text().includes(tutorial.related_programme.context), tutorial.slug);
+	}
+});
+
 test('mascot social previews retain a static fallback and limit video to the homepage', async () => {
 	const image = 'https://tinkercademy.com/images/social/tinkercademy-v1.jpg';
 	const video = 'https://tinkercademy.com/videos/tinkercademy-v1.mp4';

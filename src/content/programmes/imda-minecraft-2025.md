@@ -10,7 +10,7 @@ cardBlurb: "Run in 2025 for primary schools: students made retro games in MakeCo
 weight: 85
 signUpLabel: "Enquire about a similar workshop"
 enquiryProgramme: game-development-with-makecode-arcade
-seoTitle: "Game Development in MakeCode Arcade & MineCraft - Tinkercademy: Coding and Making for Schools and Professionals"
+seoTitle: "MakeCode Arcade and Minecraft Game Development — Tinkercademy"
 heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, beside stacked voxel blocks and a laptop showing a platform game, over a faded photo of a classroom."
 fit:
   question: "Could our school run Game Development in MakeCode Arcade and Minecraft?"

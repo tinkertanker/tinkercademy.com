@@ -14,7 +14,7 @@ signUpUrl: "mailto:learn@tinkertanker.com?subject=LEARN+Roadmaps+2027+-+Canva+AI
 primaryCta:
   label: "Apply via IMDA LEARN Roadmaps"
   url: "https://www.imda.gov.sg/how-we-can-help/infocomm-media-clubs/learn-roadmaps"
-seoTitle: "AI Product Design with Canva Code (Secondary/JC) - Tinkercademy"
+seoTitle: "AI Product Design with Canva Code — Tinkercademy"
 seoDescription: "An IMDA LEARN Roadmaps 2027 course for secondary and JC Infocomm Clubs. Students build a working digital product with AI-assisted design in Canva Code."
 heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, raising a hand beside a wireframe design canvas and an app-builder screen, over a faded photo of students at work."
 location: "At your school in Singapore"

@@ -4,6 +4,7 @@ import HeroMedia from '../../components/HeroMedia.astro';
 import TutorialStory from '../../components/TutorialStory.astro';
 import ContentLayout from '../../layouts/ContentLayout.astro';
 import { getSiteData } from '../../lib/data.js';
+import { getProgrammeBySlug } from '../../lib/programmes.ts';
 import { completeDescription } from '../../lib/seo.ts';
 
 export function getStaticPaths() {
@@ -16,18 +17,13 @@ export function getStaticPaths() {
 const { tutorial } = Astro.props as { tutorial: any };
 const canonical = new URL(`/tutorials/${tutorial.slug}/`, 'https://tinkercademy.com').toString();
 
-/* Page title: "<tutorial name> — Tinkercademy tutorials", clipped to a
-   SERP-safe length. Disambiguate tutorials that share a `title` (e.g.
-   two "MicroPython" entries) by folding in the tutorial's description. */
-const SUFFIX = ' — Tinkercademy tutorials';
-const sharedTutorialTitles = new Set(['MicroPython']);
-const titleBase = sharedTutorialTitles.has(tutorial.title)
-	? `${tutorial.title} · ${tutorial.description ?? tutorial.subtitle ?? tutorial.slug}`
-	: tutorial.title;
-const maxBaseLen = 60 - SUFFIX.length;
-const clippedBase =
-	titleBase.length > maxBaseLen ? `${titleBase.slice(0, maxBaseLen - 1).trimEnd()}…` : titleBase;
-const pageTitle = `${clippedBase}${SUFFIX}`;
+const pageTitle = `${tutorial.seo?.title ?? tutorial.title} — Tinkercademy tutorials`;
+const relatedProgramme = tutorial.related_programme
+	? await getProgrammeBySlug(tutorial.related_programme.slug)
+	: null;
+if (tutorial.related_programme && !relatedProgramme) {
+	throw new Error(`Unknown or archived related programme for tutorial ${tutorial.slug}`);
+}
 
 /* Meta description: prefer authored SEO description, else subtitle +
    description, clipped just under the SERP cutoff. */
@@ -79,6 +75,17 @@ const contentItems =
 	</section>
 	<HeroMedia src={heroImage} video={tutorial.hero_video} alt={tutorial.title} compact />
 	<TutorialStory items={contentItems} imageAltFallback={tutorial.title} />
+	{relatedProgramme && (
+		<section class="shell prose" aria-labelledby="related-programme-heading">
+			<h2 id="related-programme-heading">Bring this into the classroom</h2>
+			<p>{tutorial.related_programme.context}</p>
+			<p>
+				For a class, see our school workshop{' '}
+				<a href={`/programmes/${relatedProgramme.slug}/`}>{relatedProgramme.title}</a>.
+				{' '}{relatedProgramme.cardBlurb}
+			</p>
+		</section>
+	)}
 	<CtaBanner />
 </ContentLayout>
 

@@ -10,7 +10,7 @@ cardBlurb: "A 1 to 2 day course: program microcontrollers to sense sound, touch,
 weight: 30
 signUpLabel: "Enquire now"
 signUpUrl: "https://form.jotform.com/232050520776450"
-seoTitle: "Digital Maker: Create with 3D Printing and IOT - Tinkercademy: Coding and Making for Schools and Professionals"
+seoTitle: "3D Printing and IoT: Digital Maker — Tinkercademy"
 heroAlt: "Illustration of a micro:bit wired to a breadboard, over a faded photo of a maker workshop."
 fee:
   amount: 1600
