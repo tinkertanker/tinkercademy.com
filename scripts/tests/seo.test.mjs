@@ -183,8 +183,8 @@ test('programme Markdown alternatives preserve content and are discoverable', as
 		assert.ok(llms.includes(`${canonical}index.md`), slug);
 	}
 	const workflows = await read('programmes/agentic-workflows-for-businesses/index.md');
-	assert.match(workflows, /### Day 2: Build a reusable agent toolkit/);
-	assert.match(workflows, /\*\*Fees\*\*: \$1,380/);
+	assert.match(workflows, /#### Day 2: Redesign, build, and test/);
+	assert.match(workflows, /\| Agentic workflows with business process consultations \| 2 days \/ 3 days \| \$1,120 \/ \$1,380 \|/);
 	assert.doesNotMatch(workflows, /S\$500|S\$960/);
 	assert.match(workflows, /\(https:\/\/tinkercademy.com\/programmes\/vibe-coding-for-digital-builders\/\)/);
 	const microbit = await read('programmes/imda-microbit-2025/index.md');
