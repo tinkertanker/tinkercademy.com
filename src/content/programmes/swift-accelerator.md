@@ -35,4 +35,4 @@ updatedAt: 2026-10-20
 
 ## Details
 
-<p><strong>Location:</strong> Apple Singapore Office </p><p><strong>Fees:</strong> Fully subsidised by the Infocomm Media Development Authority (IMDA) for eligible participants, as of October 2026.</p>
+<p><strong>Location:</strong> Apple Singapore Office </p><p><strong>Fees:</strong> Fully subsidised by the Infocomm Media Development Authority (IMDA) for eligible participants.</p>

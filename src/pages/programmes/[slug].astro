@@ -884,6 +884,8 @@ const breadcrumbSchema = {
 		margin: 0 0 1rem;
 		overflow-x: auto;
 		max-width: 100%;
+		border: 1px solid var(--theme-border, rgba(0, 0, 0, 0.08));
+		border-radius: 10px;
 	}
 
 	.prog-body :global(table) {
@@ -903,8 +905,36 @@ const breadcrumbSchema = {
 		vertical-align: top;
 	}
 
+	/* Cell text arrives wrapped in <p>; let it follow the cell instead of body copy. */
+	.prog-body :global(th p),
+	.prog-body :global(td p) {
+		margin: 0;
+		color: inherit;
+		font-size: inherit;
+	}
+
+	.prog-body :global(td) {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.prog-body :global(tr:last-child > *) {
+		border-bottom: 0;
+	}
+
 	.prog-body :global(th) {
 		font-weight: 600;
+	}
+
+	/* Light accent on the header row so fee and schedule tables stand out from prose. */
+	.prog-body :global(tr:first-child > th) {
+		background: var(--theme-tint, rgba(240, 93, 87, 0.1));
+		color: var(--theme-link, var(--accent-dark));
+		border-bottom-color: var(--accent);
+	}
+
+	/* Zebra rows keep wide price grids easy to scan; the first data row stays plain. */
+	.prog-body :global(tr:nth-child(odd):not(:first-child)) {
+		background: var(--theme-surface-muted, rgb(250, 248, 245));
 	}
 
 	/* Keep row-header cells visually distinct without a strong fill. */
@@ -930,6 +960,11 @@ const breadcrumbSchema = {
 		.prog-meta__inner {
 			flex-direction: column;
 			gap: 12px;
+		}
+
+		/* Let row headers wrap so every price column fits on a phone. */
+		.prog-body :global(tr > th:first-child) {
+			white-space: normal;
 		}
 	}
 </style>
