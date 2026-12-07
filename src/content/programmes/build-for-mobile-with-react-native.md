@@ -10,7 +10,7 @@ cardBlurb: "A two-day React Native course: build three iOS and Android apps with
 weight: 93
 signUpLabel: "Enquire now"
 signUpUrl: "https://form.jotform.com/232050520776450"
-seoTitle: "Build for Mobile: App Development with React Native - Tinkercademy: Coding and Making for Schools and Professionals"
+seoTitle: "React Native App Development — Tinkercademy"
 heroAlt: "Illustration of a laptop running code, wired to a phone showing an app, over a faded photo of a React Native class."
 fee:
   amount: 1600

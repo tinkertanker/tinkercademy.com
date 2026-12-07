@@ -10,7 +10,7 @@ cardBlurb: "A two-day Unity course: the editor, C# scripting, and interactive 3D
 weight: 30
 signUpLabel: "Enquire now"
 signUpUrl: "https://form.jotform.com/232050520776450"
-seoTitle: "Enter the Metaverse: Get started with Unity for AR/VR - Tinkercademy: Coding and Making for Schools and Professionals"
+seoTitle: "Unity for AR/VR: Enter the Metaverse — Tinkercademy"
 heroAlt: "Illustration of a VR headset beside a monitor showing a 3D scene, over a faded photo of a class trying VR."
 fee:
   amount: 1600

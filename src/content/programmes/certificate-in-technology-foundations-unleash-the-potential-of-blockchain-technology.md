@@ -7,6 +7,7 @@ audienceIds: ["businesses", "public"]
 domainIds: ["cryptography"]
 platformIds: ["stellar"]
 cardBlurb: "An SMU Academy course on how blockchains work: cryptography and signatures, Bitcoin, Ethereum, and Stellar compared, and a simple decentralised app built on Stellar."
+seoTitle: "Blockchain Foundations (SMU Academy) — Tinkercademy"
 weight: 80
 externalEnquiries:
   provider: "SMU Academy"

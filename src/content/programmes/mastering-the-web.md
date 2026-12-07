@@ -10,7 +10,7 @@ cardBlurb: "A 1 to 2 day course on how web apps work: HTML, CSS, and JavaScript 
 weight: 93
 signUpLabel: "Enquire now"
 signUpUrl: "https://form.jotform.com/232050520776450"
-seoTitle: "Mastering the Web: Understand Full-Stack Development - Tinkercademy: Coding and Making for Schools and Professionals"
+seoTitle: "Full-Stack Web Development — Tinkercademy"
 heroAlt: "Illustration of a web page window above a laptop showing JavaScript code, over a faded photo of developers at work."
 fee:
   amount: 1600

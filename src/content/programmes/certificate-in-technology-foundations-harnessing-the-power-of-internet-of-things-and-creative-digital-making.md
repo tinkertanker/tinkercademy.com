@@ -8,6 +8,7 @@ domainIds: ["iot"]
 platformIds: ["esp32"]
 courseType: "public"
 cardBlurb: "An SMU Academy module where participants program ESP32 microcontrollers in blocks and Python, and build connected prototypes that respond to sound, touch, and light."
+seoTitle: "IoT and Creative Digital Making (SMU Academy) — Tinkercademy"
 weight: 81
 externalEnquiries:
   provider: "SMU Academy"
