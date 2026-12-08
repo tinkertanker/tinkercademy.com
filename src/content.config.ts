@@ -73,6 +73,9 @@ const programmes = defineCollection({
 		sessions: z.array(z.object({ start: z.coerce.date(), end: z.coerce.date() })).optional(),
 		seoTitle: z.string().min(1).optional(),
 		seoDescription: z.string().min(1).optional(),
+		// Quotes about this programme only, shown instead of the shared set in
+		// src/data/testimonials.json. Same conventions; `source` is never rendered.
+		quotes: z.array(z.object({ quote: z.string().min(1), source: z.string().min(1) })).min(1).optional(),
 	}),
 });
 

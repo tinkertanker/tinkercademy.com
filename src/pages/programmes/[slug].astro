@@ -405,7 +405,13 @@ const breadcrumbSchema = {
 				<HeadingOutline><Content /></HeadingOutline>
 			</article>
 
-			{!externalEnquiries && <TestimonialCarousel set={quoteSet} />}
+			{!externalEnquiries && (
+				<TestimonialCarousel
+					set={quoteSet}
+					quotes={programme.entry.data.quotes}
+					heading={programme.entry.data.quotes ? `What students say about ${programme.title}` : undefined}
+				/>
+			)}
 		</div>
 
 		<aside class="prog-aside">
