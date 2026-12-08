@@ -248,7 +248,9 @@ const breadcrumbSchema = {
 				<p class="prog-hero__eyebrow">{certificateEyebrow}</p>
 			)}
 			<h1 class="prog-hero__title">{heroTitle}</h1>
-			{duration && <p class="prog-hero__duration">{duration}</p>}
+			{(programme.entry.data.heroLead || duration) && (
+				<p class="prog-hero__duration">{programme.entry.data.heroLead ?? duration}</p>
+			)}
 			<div class="prog-hero__actions">
 				<a class="prog-hero__cta" href={primaryCtaUrl}>{primaryCtaLabel}</a>
 				{externalEnquiries ? (
@@ -510,6 +512,7 @@ const breadcrumbSchema = {
 		font-size: 1rem;
 		font-weight: 400;
 		color: rgba(255, 255, 255, 0.88);
+		max-width: 30rem;
 	}
 
 	.prog-hero__actions {

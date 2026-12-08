@@ -18,6 +18,8 @@ const programmes = defineCollection({
 		heroImage: z.string().min(1),
 		// Describes the banner for screen readers and AI agents; falls back to "<title> programme banner".
 		heroAlt: z.string().min(1).optional(),
+		// One line under the hero title, shown instead of the duration.
+		heroLead: z.string().min(1).optional(),
 		heroPresentation: z.literal('composite').optional(),
 		heroObjectPosition: z
 			.string()

@@ -44,7 +44,7 @@ const flagshipItems: Array<{ title: string; description: string; image?: string 
 
 /* Map flagship titles → external "Read More" CTA */
 const flagshipCtaByTitle: Record<string, { label: string; url: string }> = {
-	'Swift Accelerator': { label: 'Read more', url: 'https://swiftinsg.org/' },
+	'Swift Accelerator': { label: 'Read more', url: '/programmes/swift-accelerator/' },
 	'IMDA LEARN Roadmap': {
 		label: 'Read more',
 		url: '/infocomm-club/',
@@ -231,7 +231,12 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 					return (
 						<article class="flagship-card">
 							{cta ? (
-								<a class="flagship-card__link" href={cta.url} target="_blank" rel="noopener">
+								<a
+									class="flagship-card__link"
+									href={cta.url}
+									target={cta.url.startsWith('http') ? '_blank' : undefined}
+									rel={cta.url.startsWith('http') ? 'noopener' : undefined}
+								>
 									{image && (
 										<div class="flagship-card__image">
 											<img src={image} alt={item.title} loading="lazy" />
