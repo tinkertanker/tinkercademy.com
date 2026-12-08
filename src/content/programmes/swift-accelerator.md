@@ -14,7 +14,7 @@ primaryCta:
   label: "Visit swiftinsg.org"
   url: "https://swiftinsg.org/"
 seoTitle: "Swift Accelerator — Tinkercademy"
-seoDescription: "Swift Accelerator is a free iOS app development programme for Singapore secondary school and JC students, taught by Apple-certified trainers and supported by IMDA."
+seoDescription: "Swift Accelerator is a free iOS app development programme for Singapore secondary and JC students, taught by Apple-certified trainers and supported by IMDA."
 heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, beside a rocket and a laptop with Swift code, over a faded photo of a large group of students."
 fee:
   amount: 0
