@@ -1,6 +1,7 @@
 ---
 title: "Physical Computing with micro:bit"
 subtitle: "Make a device that reacts to light, movement or a button press"
+duration: "2–14 hours"
 heroImage: "/images/banners/physical-computing-with-microbit.webp"
 heroAlt: "T Krobot points at a micro:bit connected to an electronic circuit."
 audienceIds: ["students", "teachers"]
@@ -13,7 +14,7 @@ seoDescription: "A school digital making workshop in Singapore: code a micro:bit
 fit:
   question: "Do our students need to have coded before?"
   answer: "No. Beginners can drag blocks together in Microsoft MakeCode. Students who've coded before can work with more sensors and components, or try text-based code where it suits the class."
-updatedAt: 2026-12-01
+updatedAt: 2026-12-09
 ---
 
 ## Course overview

@@ -15,13 +15,16 @@ heroAlt: "Illustration of a micro:bit with a battery pack, over a faded photo of
 fee:
   amount: 1600
   basis: "Per participant for an individual sign-up, before 9% GST"
+  label: "$1,600 per participant, before GST"
+location: "At your office, or at our campus at CT Hub 2, 114 Lavender Street"
+locationShort: "Your office or our campus"
 courseMode: onsite
 fit:
   question: "Do I need coding experience for Digital Making with micro:bit and IoT?"
   answer: "No. It's an introductory course for adults and teams who want to learn coding and electronics hands-on. You'll program a micro:bit, learn how Internet of Things devices collect and share data, and build a small IoT project such as a remote-controlled device or a sensor-triggered automation. It runs over 1 to 2 days and starts with 5 sign-ups. If you also want to design and 3D print your own parts, take Digital Maker: Create with 3D Printing and IoT instead."
   compare: ["iotmaker"]
 publishedAt: 2026-04-18
-updatedAt: 2026-10-20
+updatedAt: 2026-12-09
 ---
 
 ## Course overview
@@ -34,4 +37,4 @@ updatedAt: 2026-10-20
 
 ## Details
 
-<p><strong>Dates and Times:</strong> 1-2 days; can be configured over multiple sessions. Please write in to enquire. We start a class with a minimum of 5 sign-ups. </p><p><strong>Location:</strong> TBC </p><p><strong>Requirements:</strong> Bring your own laptop! Modern Windows or Mac laptops are supported. (iPads and Chromebooks are supported, though not for all applications.) </p><p><strong>Fees:</strong></p><figure><table><tbody><tr><th><p><strong>Sign-up</strong></p></th><th><p><strong>Fee</strong></p></th></tr><tr><th><p>Individual (per participant)</p></th><td><p>$1,600</p></td></tr><tr><th><p>Group of up to 7 (flat fee)</p></th><td><p>$11,200</p></td></tr><tr><th><p>Group of 8 to 15 (flat fee)</p></th><td><p>$12,400</p></td></tr></tbody></table></figure><p>Groups of 16 or more can write in for a quote. All prices are in SGD before 9% GST, and invoicing terms are available.</p>
+<p><strong>Dates and Times:</strong> 1-2 days; can be configured over multiple sessions. Please write in to enquire. We start a class with a minimum of 5 sign-ups. </p><p><strong>Location:</strong> At your office, or at our campus at CT Hub 2, 114 Lavender Street.</p><p><strong>Requirements:</strong> Bring your own laptop! Modern Windows or Mac laptops are supported. (iPads and Chromebooks are supported, though not for all applications.) </p><p><strong>Fees:</strong></p><figure><table><tbody><tr><th><p><strong>Sign-up</strong></p></th><th><p><strong>Fee</strong></p></th></tr><tr><th><p>Individual (per participant)</p></th><td><p>$1,600</p></td></tr><tr><th><p>Group of up to 7 (flat fee)</p></th><td><p>$11,200</p></td></tr><tr><th><p>Group of 8 to 15 (flat fee)</p></th><td><p>$12,400</p></td></tr></tbody></table></figure><p>Groups of 16 or more can write in for a quote. All prices are in SGD before 9% GST, and invoicing terms are available.</p>

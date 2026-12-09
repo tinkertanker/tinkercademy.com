@@ -15,14 +15,16 @@ heroAlt: "Illustration of a web page window above a laptop showing JavaScript co
 fee:
   amount: 1600
   basis: "Per participant for an individual sign-up, before 9% GST"
-location: "CT Hub 2, 114 Lavender Street, Singapore"
+  label: "$1,600 per participant, before GST"
+location: "At your office, or at our campus at CT Hub 2, 114 Lavender Street"
+locationShort: "Your office or our campus"
 courseMode: onsite
 fit:
   question: "Do I need to know how to code to take Mastering the Web?"
   answer: "No. It's for people who work with developers, or want to start building, and need to understand how web apps actually work. Day 1 covers HTML, CSS, and JavaScript in the browser; day 2 covers servers, databases, and APIs with Python and Flask. You can take one day or both. If you'd rather build a working app quickly with AI tools than learn the underlying technologies, Vibe Coding for Digital Builders is the better fit."
   compare: ["vibe-coding-for-digital-builders"]
 publishedAt: 2026-04-18
-updatedAt: 2026-10-20
+updatedAt: 2026-12-09
 ---
 
 ## Course overview
@@ -35,4 +37,4 @@ updatedAt: 2026-10-20
 
 ## Details
 
-<p><strong>Dates and Times</strong>: 1-2 days; can be configured over multiple sessions. Please write in to enquire. We start a class with a minimum of 5 sign-ups.</p><p><strong>Location</strong>: CT HUB 2, 114 Lavender Street.</p><p><strong>Requirements</strong>: Bring your own laptop! Modern Windows, Mac or Linux laptops are supported, as development will take place in the browser. (iPads and Chromebooks provide suboptimal experiences, and are discouraged.)</p><p><strong>Fees</strong>:</p><figure><table><tbody><tr><th><p><strong>Sign-up</strong></p></th><th><p><strong>Fee</strong></p></th></tr><tr><th><p>Individual (per participant)</p></th><td><p>$1,600</p></td></tr><tr><th><p>Group of up to 7 (flat fee)</p></th><td><p>$11,200</p></td></tr><tr><th><p>Group of 8 to 15 (flat fee)</p></th><td><p>$12,400</p></td></tr></tbody></table></figure><p>Groups of 16 or more can write in for a quote. All prices are in SGD before 9% GST, and invoicing terms are available.</p>
+<p><strong>Dates and Times</strong>: 1-2 days; can be configured over multiple sessions. Please write in to enquire. We start a class with a minimum of 5 sign-ups.</p><p><strong>Location</strong>: At your office, or at our campus at CT Hub 2, 114 Lavender Street.</p><p><strong>Requirements</strong>: Bring your own laptop! Modern Windows, Mac or Linux laptops are supported, as development will take place in the browser. (iPads and Chromebooks provide suboptimal experiences, and are discouraged.)</p><p><strong>Fees</strong>:</p><figure><table><tbody><tr><th><p><strong>Sign-up</strong></p></th><th><p><strong>Fee</strong></p></th></tr><tr><th><p>Individual (per participant)</p></th><td><p>$1,600</p></td></tr><tr><th><p>Group of up to 7 (flat fee)</p></th><td><p>$11,200</p></td></tr><tr><th><p>Group of 8 to 15 (flat fee)</p></th><td><p>$12,400</p></td></tr></tbody></table></figure><p>Groups of 16 or more can write in for a quote. All prices are in SGD before 9% GST, and invoicing terms are available.</p>
