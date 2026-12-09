@@ -15,14 +15,16 @@ heroAlt: "Illustration of an AI chat on a laptop beside a stack of documents, ov
 fee:
   amount: 1980
   basis: "Flat fee for a half-day session with up to 9 participants, before 9% GST"
-location: "CT Hub 2, 114 Lavender Street, Singapore, or your preferred venue"
+  label: "$1,980 per half-day session (up to 9), before GST"
+location: "At your office, or at our campus at CT Hub 2, 114 Lavender Street"
+locationShort: "Your office or our campus"
 courseMode: onsite
 fit:
   question: "Is Knowledge-Powered AI with ChatGPT right for our leadership team?"
   answer: "It suits senior leaders, innovation teams, and decision-makers who need a practical feel for what ChatGPT can do with their organisation's own knowledge. You'll cover how large language models work and where they fail, prompting, Deep Research, data analysis, Projects, and retrieval-augmented generation (RAG), and build a prototype web app powered by generative AI. It runs as a half-day, 1-day, or 2-day session tailored to your team. If your staff want to automate their own recurring work, Agentic Workflows for Businesses goes further into building agents."
   compare: ["agentic-workflows-for-businesses"]
 publishedAt: 2026-04-18
-updatedAt: 2026-10-20
+updatedAt: 2026-12-09
 ---
 
 ## Course overview
@@ -35,4 +37,4 @@ updatedAt: 2026-10-20
 
 ## Details
 
-<p><strong>Dates and Times</strong>: ½, 1, or 2 days; can be configured over multiple sessions. Please write in to enquire. </p><p><strong>Location</strong>: CT HUB 2, 114 Lavender Street, or your preferred venue. </p><p><strong>Requirements</strong>: Bring your own laptop! Modern Windows, Mac or Linux laptops are supported. Participants should have a ChatGPT account (free tier sufficient; Plus or Business tier recommended) — or we can provide ChatGPT Business access during the workshop. Chats in that workspace aren't kept after access ends.</p><p><strong>Fees</strong>:</p><figure><table><tbody><tr><th><p><strong>Participants</strong></p></th><th><p><strong>½ day</strong></p></th><th><p><strong>1 day</strong></p></th><th><p><strong>2 days</strong></p></th></tr><tr><th><p>1 to 9 (flat fee)</p></th><td><p>$1,980</p></td><td><p>$3,630</p></td><td><p>$6,600</p></td></tr><tr><th><p>10 to 19 (per participant)</p></th><td><p>$210</p></td><td><p>$380</p></td><td><p>$690</p></td></tr><tr><th><p>20 or more (per participant)</p></th><td><p>$160</p></td><td><p>$330</p></td><td><p>$600</p></td></tr></tbody></table></figure><p>Groups of 10 to 19 never pay more in total than a group of 20. Optional ChatGPT Business access is $50 per participant. All prices are in SGD before 9% GST, and invoicing terms are available.</p>
+<p><strong>Dates and Times</strong>: ½, 1, or 2 days; can be configured over multiple sessions. Please write in to enquire. </p><p><strong>Location</strong>: At your office, or at our campus at CT Hub 2, 114 Lavender Street.</p><p><strong>Requirements</strong>: Bring your own laptop! Modern Windows, Mac or Linux laptops are supported. Participants should have a ChatGPT account (free tier sufficient; Plus or Business tier recommended) — or we can provide ChatGPT Business access during the workshop. Chats in that workspace aren't kept after access ends.</p><p><strong>Fees</strong>:</p><figure><table><tbody><tr><th><p><strong>Participants</strong></p></th><th><p><strong>½ day</strong></p></th><th><p><strong>1 day</strong></p></th><th><p><strong>2 days</strong></p></th></tr><tr><th><p>1 to 9 (flat fee)</p></th><td><p>$1,980</p></td><td><p>$3,630</p></td><td><p>$6,600</p></td></tr><tr><th><p>10 to 19 (per participant)</p></th><td><p>$210</p></td><td><p>$380</p></td><td><p>$690</p></td></tr><tr><th><p>20 or more (per participant)</p></th><td><p>$160</p></td><td><p>$330</p></td><td><p>$600</p></td></tr></tbody></table></figure><p>Groups of 10 to 19 never pay more in total than a group of 20. Optional ChatGPT Business access is $50 per participant. All prices are in SGD before 9% GST, and invoicing terms are available.</p>

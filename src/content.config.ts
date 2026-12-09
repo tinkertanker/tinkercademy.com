@@ -68,9 +68,15 @@ const programmes = defineCollection({
 			.object({
 				amount: z.number().nonnegative(),
 				basis: z.string().min(1),
+				// Short one-line fee for the meta bar, always carrying its unit
+				// (e.g. "$1,120 per participant, before GST"). Never parsed from
+				// `basis`; the full tiers, rates and invoicing stay in Details.
+				label: z.string().min(1).optional(),
 			})
 			.optional(),
 		location: z.string().min(1).optional(),
+		// Short one-line location for the meta bar (e.g. "Your office or our campus").
+		locationShort: z.string().min(1).optional(),
 		courseMode: z.enum(['onsite', 'online', 'blended']).optional(),
 		sessions: z.array(z.object({ start: z.coerce.date(), end: z.coerce.date() })).optional(),
 		seoTitle: z.string().min(1).optional(),

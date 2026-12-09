@@ -17,14 +17,16 @@ heroAlt: "Illustration of an AI chat on a laptop next to an agent terminal windo
 fee:
   amount: 1120
   basis: "Per participant (2-day course), before 9% GST. 3-day course: $1,380. Group rates on request."
-location: "CT Hub, Singapore, or on request"
+  label: "$1,120 per participant, before GST"
+location: "At your office, or at our campus at CT Hub 2, 114 Lavender Street"
+locationShort: "Your office or our campus"
 courseMode: onsite
 fit:
   question: "Should my team take Agentic Workflows for Businesses, Working with Your First AI Agent, or Vibe Coding for Digital Builders?"
   answer: "Choose Agentic Workflows for Businesses if your team wants to redesign recurring work (reviewing submissions, pulling figures, drafting documents, updating trackers) with governed AI agents. The 2-day course ends with a tested prototype and pilot plan; the 3-day course adds a capstone on your own workflow. Start with Working with Your First AI Agent if your team is new to agents and wants a half- or one-day sandbox intro. If you want to build a web app or software tool instead, choose Vibe Coding for Digital Builders."
   compare: ["working-with-your-first-ai-agent", "vibe-coding-for-digital-builders"]
 publishedAt: 2026-04-23
-updatedAt: 2026-12-07
+updatedAt: 2026-12-09
 ---
 
 ## Course overview
@@ -93,4 +95,4 @@ The 2-day course covers Days 1 and 2; the 3-day course adds Day 3.
 
 ## Details
 
-<p><strong>Dates and Times</strong>: Write in to enquire.</p><p><strong>Location</strong>: CT Hub, or on request.</p><p><strong>Requirements</strong>: Bring your own laptop (modern Windows, Mac, or Linux). We confirm access to your organisation's AI tools and any needed app connectors before the course.</p><p><strong>Recommended</strong>: Hands-on experience with generative AI tools helps. No coding is needed. Want a shorter, half- or one-day introduction to AI agents? Try <a href="/programmes/working-with-your-first-ai-agent/"><em>Working with Your First AI Agent</em></a>. For building apps instead, see <a href="/programmes/vibe-coding-for-digital-builders/"><em>Vibe Coding for Digital Builders</em></a>.</p><p><strong>Fees</strong>:</p><figure><table><tbody><tr><th><p><strong>Format</strong></p></th><th><p><strong>Duration</strong></p></th><th><p><strong>Fee per participant</strong></p></th></tr><tr><th><p>2-day course (with business process consultations)</p></th><td><p>2 days</p></td><td><p>$1,120</p></td></tr><tr><th><p>3-day course (with business process consultations and capstone)</p></th><td><p>3 days</p></td><td><p>$1,380</p></td></tr></tbody></table></figure><p>Group rates are available on request. All prices are in SGD before 9% GST, and invoicing terms are available.</p>
+<p><strong>Dates and Times</strong>: Write in to enquire.</p><p><strong>Location</strong>: At your office, or at our campus at CT Hub 2, 114 Lavender Street.</p><p><strong>Requirements</strong>: Bring your own laptop (modern Windows, Mac, or Linux). We confirm access to your organisation's AI tools and any needed app connectors before the course.</p><p><strong>Recommended</strong>: Hands-on experience with generative AI tools helps. No coding is needed. Want a shorter, half- or one-day introduction to AI agents? Try <a href="/programmes/working-with-your-first-ai-agent/"><em>Working with Your First AI Agent</em></a>. For building apps instead, see <a href="/programmes/vibe-coding-for-digital-builders/"><em>Vibe Coding for Digital Builders</em></a>.</p><p><strong>Fees</strong>:</p><figure><table><tbody><tr><th><p><strong>Format</strong></p></th><th><p><strong>Duration</strong></p></th><th><p><strong>Fee per participant</strong></p></th></tr><tr><th><p>2-day course (with business process consultations)</p></th><td><p>2 days</p></td><td><p>$1,120</p></td></tr><tr><th><p>3-day course (with business process consultations and capstone)</p></th><td><p>3 days</p></td><td><p>$1,380</p></td></tr></tbody></table></figure><p>Group rates are available on request. All prices are in SGD before 9% GST, and invoicing terms are available.</p>

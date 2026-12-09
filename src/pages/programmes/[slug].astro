@@ -113,13 +113,12 @@ if (audienceTypeName && primaryAudience?.label) {
 if (domainLabels.length > 0) {
 	courseSchema.about = domainLabels;
 }
-const { fee, location, courseMode, sessions, fit, publishedAt, updatedAt } = programme.entry.data;
+const { fee, location, locationShort, courseMode, sessions, fit, publishedAt, updatedAt } = programme.entry.data;
+const feeLabel = fee?.label ?? '';
 // Courses only for students or teachers get the schools quotes; anything
 // open to businesses or the public gets the adult quotes.
 const quoteSet = programme.audienceIds.every((id) => id === 'students' || id === 'teachers') ? 'schools' : 'adults';
 const toIsoDate = (date: Date) => date.toISOString().slice(0, 10);
-const formatDate = (date: Date) =>
-	date.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 if (publishedAt) courseSchema.datePublished = toIsoDate(publishedAt);
 if (updatedAt) courseSchema.dateModified = toIsoDate(updatedAt);
 if (fee) {
@@ -311,26 +310,24 @@ const breadcrumbSchema = {
 					<dd class="prog-meta__value">{duration}</dd>
 				</div>
 			)}
+			{feeLabel && (
+				<div class="prog-meta__group">
+					<dt class="prog-meta__label">Fee:</dt>
+					<dd class="prog-meta__value">
+						<a class="prog-meta__fee" href="#details">{feeLabel}</a>
+					</dd>
+				</div>
+			)}
+			{locationShort && (
+				<div class="prog-meta__group">
+					<dt class="prog-meta__label">Location:</dt>
+					<dd class="prog-meta__value">{locationShort}</dd>
+				</div>
+			)}
 			{typeLabel && (
 				<div class="prog-meta__group">
 					<dt class="prog-meta__label">Type:</dt>
 					<dd class="prog-meta__value">{typeLabel}</dd>
-				</div>
-			)}
-			{publishedAt && (
-				<div class="prog-meta__group">
-					<dt class="prog-meta__label">Published:</dt>
-					<dd class="prog-meta__value">
-						<time datetime={toIsoDate(publishedAt)}>{formatDate(publishedAt)}</time>
-					</dd>
-				</div>
-			)}
-			{updatedAt && (
-				<div class="prog-meta__group">
-					<dt class="prog-meta__label">Updated:</dt>
-					<dd class="prog-meta__value">
-						<time datetime={toIsoDate(updatedAt)}>{formatDate(updatedAt)}</time>
-					</dd>
 				</div>
 			)}
 		</dl>
@@ -620,6 +617,16 @@ const breadcrumbSchema = {
 		font-size: 13px;
 		font-weight: 500;
 		color: var(--theme-text, rgb(51, 51, 51));
+	}
+
+	/* Fee links to the Details table; accent colour signals it is actionable. */
+	.prog-meta__fee {
+		color: var(--theme-link, var(--accent-dark));
+		text-decoration: none;
+	}
+
+	.prog-meta__fee:hover {
+		text-decoration: underline;
 	}
 
 	/* ─── Reader question: collapsed box, the first H2 under the title ── */
