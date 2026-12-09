@@ -29,6 +29,15 @@ fit:
   compare: ["prompt-to-production"]
 publishedAt: 2026-08-13
 updatedAt: 2026-10-22
+quotes:
+  - quote: "(Would you recommend this course?) For anyone new to agentic coding definitely. I was quite a extensive user of claude and the deep explanation on claude usage still gave me lots of valuable info."
+    source: "Jotform Agentic Engineering Post-Course Survey 261890306631052, submission 6720987914503373931, Dec 2026 (recommend question; question prefix added per YJ; form has no consent field, approved by YJ)"
+  - quote: "(Would you recommend this course?) Absolutely. Agentic engineering is something new that more people should be aware of."
+    source: "Jotform Agentic Engineering Post-Course Survey 261890306631052, submission 6593924774952402775, Jul 2026 (recommend question; question prefix added per YJ; form has no consent field, approved by YJ)"
+  - quote: "Thank you for the course, I learnt a lot and enjoyed myself thoroughly! The facilitators are all very friendly and open to teaching new stuff!"
+    source: "Jotform Agentic Engineering Post-Course Survey 261890306631052, submission 6649239551346401876, Sep 2026 (final comments; also in the shared adults set)"
+  - quote: "The course will really transform the way we solve and look at problems."
+    source: "Jotform Agentic Engineering Post-Course Survey 261890306631052, submission 6667402375319257136, Oct 2026 (recommend question; 'Yes. As it' -> 'The course', per YJ; also in the shared adults set)"
 ---
 
 ## Course overview
