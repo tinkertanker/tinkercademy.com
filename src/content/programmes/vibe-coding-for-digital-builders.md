@@ -16,7 +16,7 @@ heroAlt: "Illustration of an app-builder window with a chat on one side and the 
 fee:
   amount: 650
   basis: "Per participant for groups of 16 or more, before 9% GST"
-  label: "$650 per participant, before GST"
+  label: "From $650 per participant (16 or more), before GST"
 location: "At your office, or at our campus at CT Hub 2, 114 Lavender Street"
 locationShort: "Your office or our campus"
 courseMode: onsite

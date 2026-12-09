@@ -17,7 +17,7 @@ heroAlt: "Illustration of an AI chat on a laptop next to an agent terminal windo
 fee:
   amount: 1120
   basis: "Per participant (2-day course), before 9% GST. 3-day course: $1,380. Group rates on request."
-  label: "$1,120 per participant, before GST"
+  label: "$1,120 per participant (2-day course), before GST"
 location: "At your office, or at our campus at CT Hub 2, 114 Lavender Street"
 locationShort: "Your office or our campus"
 courseMode: onsite

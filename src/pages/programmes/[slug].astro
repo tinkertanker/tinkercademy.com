@@ -973,9 +973,17 @@ const breadcrumbSchema = {
 			padding-bottom: 28px;
 		}
 
+		/* Phones: a two-column key/value list, so labels and values line up
+		   instead of each row centring on its own width. */
 		.prog-meta__inner {
-			flex-direction: column;
-			gap: 12px;
+			display: grid;
+			grid-template-columns: max-content minmax(0, 1fr);
+			gap: 10px 14px;
+			align-items: baseline;
+		}
+
+		.prog-meta__group {
+			display: contents;
 		}
 
 		/* Let row headers wrap so every price column fits on a phone. */
