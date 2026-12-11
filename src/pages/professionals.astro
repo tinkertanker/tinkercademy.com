@@ -34,8 +34,9 @@ const canonical = 'https://tinkercademy.com/professionals/';
 
 const heroImage = localiseFramerImage(page.hero_image ?? '');
 const heroBanner = getBannerAsset(heroImage);
-const heroTitle = page.hero_title ?? 'Data, coding, IoT tinkering, and tech productivity training';
-const heroLead = page.hero_lead ?? 'Real skills for real impact.';
+const heroTitle = page.hero_title ?? 'AI agents, vibe coding, software, and tech productivity';
+const heroLead = page.hero_lead ??
+	'From your first AI agent to agentic engineering with Claude Code or Codex, plus web, mobile, and IoT courses.';
 
 const valueProps = [
 	{
@@ -68,8 +69,8 @@ const cards = (await getProgrammesForSurface('professionals'))
 ---
 
 <ContentLayout
-	title="Courses for professionals — Tinkercademy"
-	description="Expert-led technical training for working professionals in Singapore. Upskill in AI, web and mobile development, data, and digital making."
+	title="AI and coding courses for professionals — Tinkercademy"
+	description="AI and tech training for working professionals in Singapore: AI agents, vibe coding, Claude Code and Codex, plus web, mobile, and IoT courses."
 	canonical={canonical}
 	image={heroImage}
 	preloadHero={heroBanner ? { src: heroBanner.background } : null}

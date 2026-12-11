@@ -906,10 +906,10 @@
   {
     "path": "/professionals",
     "slug": "professionals",
-    "title": "Data, coding, IoT tinkering, and tech productivity training",
-    "description": "Real skills for real impact.",
-    "hero_title": "Data, coding, IoT tinkering, and tech productivity training",
-    "hero_lead": "Real skills for real impact.",
+    "title": "AI agents, vibe coding, software, and tech productivity",
+    "description": "From your first AI agent to agentic engineering with Claude Code or Codex, plus web, mobile, and IoT courses.",
+    "hero_title": "AI agents, vibe coding, software, and tech productivity",
+    "hero_lead": "From your first AI agent to agentic engineering with Claude Code or Codex, plus web, mobile, and IoT courses.",
     "hero_image": "/images/banners/professionals.webp",
     "seo": {
       "title": "Tinkercademy at Work: Expert-Led Tech Upskilling",
@@ -5863,10 +5863,10 @@
   {
     "path": "/individuals",
     "slug": "individuals",
-    "title": "Self-directed learning opportunities",
-    "description": "Stay ahead of disruptive technologies and drive digital transformation with our expert-led technical training courses",
-    "hero_title": "Self-directed learning opportunities",
-    "hero_lead": "Stay ahead of disruptive technologies and drive digital transformation with our expert-led technical training courses",
+    "title": "Learn to build with AI, code, and electronics",
+    "description": "Join a public course in AI agents or vibe coding, work through free micro:bit tutorials, or drop in to Tinker X on a Saturday.",
+    "hero_title": "Learn to build with AI, code, and electronics",
+    "hero_lead": "Join a public course in AI agents or vibe coding, work through free micro:bit tutorials, or drop in to Tinker X on a Saturday.",
     "hero_image": "/images/banners/individuals.webp",
     "seo": {
       "title": "Tinkercademy: Coding and Making for Schools and Professionals",
