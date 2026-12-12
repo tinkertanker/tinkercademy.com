@@ -7,6 +7,31 @@ import { parse } from 'yaml';
 const read = (path) => readFile(new URL(`../../dist/${path}`, import.meta.url), 'utf8');
 const schemas = ($) => $('script[type="application/ld+json"]').toArray().map((el) => JSON.parse($(el).text()));
 
+test('corporate examples use the applicable workshop rates for 15 people', async () => {
+	const $ = load(await read('professionals/index.html'));
+	const examples = $('.comparison tbody tr').toArray().map((row) => $(row).find('td').toArray().map((cell) => $(cell).text()));
+	assert.deepEqual(examples, [
+		['½ day', 'Flat fee', '$3,500'],
+		['1 day', 'Flat fee', '$6,000'],
+		['2 days', '$1,120 per person', '$16,800'],
+		['3 days', '$1,380 per person', '$20,700'],
+		['2 days', '$750 per person', '$11,250'],
+		['2 days', '$1,780 per person', '$26,700'],
+	]);
+	const [agent, workflows, vibe, engineering] = await Promise.all(
+		$('.comparison tbody a').toArray().map((link) => read(`${$(link).attr('href').slice(1)}index.md`)),
+	);
+	assert.match(agent, /\| \*\*½ day\*\* \| \*\*1 day\*\* \|/);
+	assert.ok(agent.includes('| Up to 25 | $3,500 | $6,000 |'));
+	assert.ok(workflows.includes('| 2 days | $1,120 |'));
+	assert.ok(workflows.includes('| 3 days | $1,380 |'));
+	assert.ok(vibe.includes('Duration: 2 days'));
+	assert.ok(vibe.includes('| 12 to 15 | $750 |'));
+	assert.ok(vibe.includes('| 16 or more | $650 |'));
+	assert.ok(engineering.includes('Duration: 2 days'));
+	assert.ok(engineering.includes('$1,780 per participant (minimum 10 to start)'));
+});
+
 test('search titles preserve authored topics instead of clipping them to a character ceiling', async () => {
 	const titles = {
 		'programmes/build-for-mobile-with-react-native': 'React Native App Development — Tinkercademy',

@@ -1,20 +1,10 @@
 ---
-/**
- * /professionals — Astro-native rebuild of the live tinkercademy.com professionals page.
- *
- * Sections:
- *   1. Hero
- *   2. Our value proposition (3-up cards)
- *   3. Our corporate clients (logo strip)
- *   4. Let's work together! (pivot pills)
- *   5. Professional courses (programme cards)
- *   6. Closing CTA banner
- */
 import CtaBanner from '../components/CtaBanner.astro';
 import BannerLayers from '../components/BannerLayers.astro';
 import HeroEmailAction from '../components/HeroEmailAction.astro';
 import LogoCarouselSection from '../components/LogoCarouselSection.astro';
 import ProgrammeCard from '../components/ProgrammeCard.astro';
+import TestimonialCarousel from '../components/TestimonialCarousel.astro';
 import ContentLayout from '../layouts/ContentLayout.astro';
 import { getBannerAsset } from '../lib/banner-assets';
 import { getSiteData, getStaticPage } from '../lib/data.js';
@@ -38,39 +28,66 @@ const heroTitle = page.hero_title ?? 'AI agents, vibe coding, software, and tech
 const heroLead = page.hero_lead ??
 	'From your first AI agent to agentic engineering with Claude Code or Codex, plus web, mobile, and IoT courses.';
 
-const valueProps = [
+const proposalBody = `Hello Tinkercademy,
+
+Could you suggest a workshop and send us a proposal?
+
+Organisation:
+Number of participants:
+What we'd like to do:
+Tools we use:
+Preferred dates and venue:`;
+const proposalHref = `mailto:hello@tinkercademy.com?subject=Corporate%20training%20proposal&body=${encodeURIComponent(proposalBody.replaceAll('\n', '\r\n'))}`;
+
+const programmes = await getProgrammesForSurface('professionals');
+const teamSize = 15;
+const money = (amount: number) => `$${amount.toLocaleString('en-SG')}`;
+const workshops = [
 	{
-		title: 'Customised tech upskilling',
-		body: 'Your business goals are unique. So is our training. We design learning experiences (GenAI, vibe coding, tech training) precisely for your team and your objectives in Singapore. They get the skills to make a real impact.',
+		slug: 'working-with-your-first-ai-agent',
+		flatFee: true,
+		formats: [{ duration: '½ day' }, { duration: '1 day', amount: 6000 }],
+		outcome: 'Build a personal AI agent in our sandbox and test when it needs a human check.',
 	},
 	{
-		title: 'Expert instructors',
-		body: "Your team will be guided by experts from the world's top universities and leading tech companies. They bring powerful insights to inspire innovation within your office.",
+		slug: 'agentic-workflows-for-businesses',
+		formats: [{ duration: '2 days' }, { duration: '3 days', amount: 1380 }],
+		outcome: 'Redesign a recurring task in your department, test a prototype and plan a pilot.',
 	},
 	{
-		title: 'Track record',
-		body: 'Singapore companies trust us. Consistently rated 5 stars. Client partnerships over 8 years strong. We ensure learning turns into action, helping your team meet your business objectives.',
+		slug: 'vibe-coding-for-digital-builders',
+		formats: [{ duration: '2 days', amount: 750 }],
+		outcome: 'Design an app in Figma and publish a working version with Lovable, without writing code.',
 	},
-];
+	{
+		slug: 'agentic-engineering-with-claude-code-or-codex',
+		outcome: 'Use a coding agent to build, review and deploy a shared app with your engineering team.',
+		formats: [{ duration: '2 days' }],
+	},
+].map(({ slug, outcome, flatFee, formats }) => {
+	const programme = programmes.find((item) => item.slug === slug);
+	const fee = programme?.entry.data.fee;
+	if (!programme || !fee) throw new Error(`Missing workshop or fee for ${slug}`);
+	const rates = formats.map(({ duration, amount = fee.amount }) => ({
+		duration,
+		rate: flatFee ? 'Flat fee' : `${money(amount)} per person`,
+		total: money(flatFee ? amount : amount * teamSize),
+	}));
+	const card = toProgrammeCardData(programme, { slug, audience_label: 'Businesses', blurb: outcome });
+	return { card, rates };
+});
 
 const corporateClientLogos = getCorporateClientLogoItems(site.externalLogos);
 
-const featuredCourseRanks = new Map([
-	'vibe-coding-for-digital-builders',
-	'agentic-workflows-for-businesses',
-	'agentic-engineering-with-claude-code-or-codex',
-].map((slug, rank) => [slug, rank]));
-const courseRank = (slug: string) => featuredCourseRanks.get(slug) ?? featuredCourseRanks.size;
-
 const cardOverrides = buildProgrammeCardOverrides(page.course_cards ?? []);
-const cards = (await getProgrammesForSurface('professionals'))
-	.sort((left, right) => courseRank(left.slug) - courseRank(right.slug))
+const cards = programmes
+	.filter(({ slug }) => !workshops.some(({ card }) => card.slug === slug))
 	.map((programme) => toProgrammeCardData(programme, cardOverrides.get(programme.slug)));
 ---
 
 <ContentLayout
 	title="AI and coding courses for professionals — Tinkercademy"
-	description="AI and tech training for working professionals in Singapore: AI agents, vibe coding, Claude Code and Codex, plus web, mobile, and IoT courses."
+	description="Compare corporate AI training in Singapore by duration and fee. Try AI agents, redesign workflows or build apps with Lovable, Claude Code or Codex."
 	canonical={canonical}
 	image={heroImage}
 	preloadHero={heroBanner ? { src: heroBanner.background } : null}
@@ -83,21 +100,7 @@ const cards = (await getProgrammesForSurface('professionals'))
 		<div class="aud-hero__content shell">
 			<h1 class="aud-hero__title">{heroTitle}</h1>
 			<p class="aud-hero__lead">{heroLead}</p>
-			<HeroEmailAction />
-		</div>
-	</section>
-
-	<section class="aud-section aud-section--muted">
-		<div class="shell">
-			<h2 class="aud-section__heading">Our value proposition</h2>
-			<div class="aud-value-grid">
-				{valueProps.map((v) => (
-					<article class="aud-value-card">
-						<h3 class="aud-value-card__title">{v.title}</h3>
-						<p class="aud-value-card__body">{v.body}</p>
-					</article>
-				))}
-			</div>
+			<HeroEmailAction href={proposalHref} label="Get a training proposal" />
 		</div>
 	</section>
 
@@ -108,12 +111,65 @@ const cards = (await getProgrammesForSurface('professionals'))
 		secondsPerLogo={4}
 	/>
 
+	<section class="aud-section aud-section--muted">
+		<div class="shell">
+			<h2 class="aud-section__heading">What your team will build</h2>
+			<div class="aud-courses__grid">
+				{workshops.map(({ card }) => <ProgrammeCard {...card} />)}
+			</div>
+			<TestimonialCarousel set="adults" heading="What participants say" />
+		</div>
+	</section>
+
+	<section class="aud-section">
+		<div class="shell">
+			<h2 class="aud-section__heading" id="fees">Training fees for a team of {teamSize}</h2>
+			<p class="fee-note">These examples are in SGD before 9% GST. Select a workshop for other group sizes.</p>
+			<div class="comparison">
+				<table aria-labelledby="fees">
+					<thead>
+						<tr><th>Workshop</th><th>Duration</th><th>Rate</th><th class="fee">Total for {teamSize}</th></tr>
+					</thead>
+					{workshops.map(({ card, rates }) => (
+						<tbody>
+							{rates.map(({ duration, rate, total }, index) => (
+								<tr>
+									{index === 0 && <th scope="rowgroup" rowspan={rates.length}><a href={`/programmes/${card.slug}/`}>{card.title}</a></th>}
+									<td class="duration">{duration}</td>
+									<td class="rate">{rate}</td>
+									<td class="fee">{total}</td>
+								</tr>
+							))}
+						</tbody>
+					))}
+				</table>
+			</div>
+		</div>
+	</section>
+
 	<section class="aud-pivot">
 		<div class="shell">
-			<h2 class="aud-pivot__heading">Let's work together!</h2>
+			<h2 class="aud-section__heading">Planning a workshop in Singapore</h2>
+			<dl class="questions">
+				<div>
+					<dt>How many people can take part?</dt>
+					<dd>15 is an example, not a minimum. First AI Agent has a flat fee for up to 25 people and tiers up to 100. Vibe Coding drops to $650 per person from 16 people. Agentic Engineering starts at 10.</dd>
+				</div>
+				<div>
+					<dt>Does everyone need to know how to code?</dt>
+					<dd>Only Agentic Engineering requires coding experience. If your team is new to AI agents, start with the half-day workshop.</dd>
+				</div>
+				<div>
+					<dt>Do we need laptops or paid AI accounts?</dt>
+					<dd>Bring a Windows, Mac or Linux laptop. We provide AI access for the first agent workshop and ChatGPT Business and Lovable for vibe coding. For Agentic Workflows, we check access to your tools with you beforehand. Developers should already use Claude Code or a similar tool.</dd>
+				</div>
+				<div>
+					<dt>Can you run the workshop at our office?</dt>
+					<dd>Yes. We can come to your office or host your team at our campus at CT Hub 2, 114 Lavender Street.</dd>
+				</div>
+			</dl>
 			<div class="aud-pivot__pills">
-				<a class="aud-pivot__pill" href="/schools/">Schools</a>
-				<a class="aud-pivot__pill" href="/individuals/">Individuals</a>
+				<a class="aud-pivot__pill" href={proposalHref}>Get a training proposal</a>
 				<a class="aud-pivot__pill" href="/courses-professionals/">Browse Courses</a>
 			</div>
 		</div>
@@ -122,24 +178,9 @@ const cards = (await getProgrammesForSurface('professionals'))
 	{cards.length > 0 && (
 		<section class="aud-courses">
 			<div class="shell">
-				<h2 class="aud-courses__heading">Professional courses</h2>
+				<h2 class="aud-courses__heading">More professional courses</h2>
 				<div class="aud-courses__grid">
-					{cards.map((card: any) => (
-						<ProgrammeCard
-							slug={card.slug}
-							title={card.title}
-							heroImage={card.heroImage}
-							audienceLabel={card.audienceLabel}
-							audienceId={card.audienceId}
-							audienceIds={card.audienceIds}
-							domainIds={card.domainIds}
-							platformIds={card.platformIds}
-							duration={card.duration}
-							shortDescription={card.shortDescription}
-							searchText={card.searchText}
-							badgeHref={card.badgeHref}
-						/>
-					))}
+					{cards.map((card) => <ProgrammeCard {...card} />)}
 				</div>
 			</div>
 		</section>
@@ -225,53 +266,71 @@ const cards = (await getProgrammesForSurface('professionals'))
 		margin: 0 0 1.5rem;
 	}
 
-	.aud-value-grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1.25rem;
-	}
+	.fee-note { margin: -0.75rem 0 1.5rem; }
 
-	.aud-value-card {
+	.comparison {
+		overflow: hidden;
 		background: var(--theme-surface, #fff);
-		border: 1px solid var(--theme-border, rgb(229, 229, 229));
+		border: 1px solid var(--theme-border, #e5e5e5);
 		border-radius: 18px;
-		padding: 1.5rem;
 	}
 
-	.aud-value-card__title {
-		font-family: 'Rubik', sans-serif;
-		font-size: 0.78rem;
-		letter-spacing: 0.03em;
-		color: var(--theme-link, var(--accent-dark));
-		margin: 0 0 0.75rem;
-	}
-
-	.aud-value-card__body {
-		font-family: 'Rubik', sans-serif;
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		text-align: left;
 		font-size: 0.95rem;
-		line-height: var(--body-line-height);
-		color: var(--theme-text, rgb(51, 51, 51));
-		margin: 0;
+		line-height: 1.5;
+	}
+
+	th, td { padding: 1rem 1.25rem; }
+	th, dt, .rate { font-weight: 500; }
+	.duration { white-space: nowrap; }
+	.rate, .fee { font-variant-numeric: tabular-nums; }
+	.fee { text-align: right; }
+	td.fee { color: var(--theme-muted, #595959); }
+	tbody tr { border-top: 1px solid var(--theme-border, #e5e5e5); }
+	th a {
+		color: var(--theme-link, var(--accent-dark));
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 
 	@media (max-width: 899px) {
-		.aud-value-grid {
-			grid-template-columns: 1fr;
+		thead {
+			position: absolute;
+			clip-path: inset(50%);
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
 		}
+		table, tbody, th, td { display: block; }
+		tbody { padding: 1rem; border-top: 1px solid var(--theme-border, #e5e5e5); }
+		tbody:first-of-type, tbody tr { border: 0; }
+		tbody tr { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto auto; align-items: center; }
+		th, td { padding: 0; }
+		th { grid-column: 1 / -1; margin-bottom: 0.5rem; }
+		.duration { grid-area: 2 / 1; }
+		.rate { grid-area: 3 / 1; }
+		tr + tr { margin-top: 0.75rem; }
+		td.fee { grid-area: 3 / 2; }
+		td.fee::before { content: 'Total '; }
 	}
 
 	.aud-pivot {
-		padding: 3rem 0;
+		padding-bottom: 3rem;
 	}
 
-	.aud-pivot__heading {
-		font-family: 'IBM Plex Serif', Georgia, serif;
-		letter-spacing: -0.03em;
-		font-size: 1.6rem;
-		font-weight: 500;
-		color: var(--theme-heading, rgb(51, 51, 51));
-		text-align: center;
-		margin: 0 0 1.25rem;
+	.questions {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+		gap: 1.5rem 3rem;
+		margin: 0 0 2rem;
+	}
+
+	dd {
+		margin: 0.5rem 0 0;
+		line-height: var(--body-line-height);
 	}
 
 	.aud-pivot__pills {
