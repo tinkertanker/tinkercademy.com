@@ -11,7 +11,7 @@ weight: 93
 signUpLabel: "Enquire now"
 signUpUrl: "https://form.jotform.com/232050520776450"
 seoTitle: "Full-Stack Web Development — Tinkercademy"
-heroAlt: "Illustration of a web page window above a laptop showing JavaScript code, over a faded photo of developers at work."
+heroAlt: "Illustration of a web page window above a laptop showing JavaScript code."
 fee:
   amount: 1600
   basis: "Per participant for an individual sign-up, before 9% GST"

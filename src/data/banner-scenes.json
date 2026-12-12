@@ -547,12 +547,11 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/advanced-agentic-coding-with-claude-code-or-codex/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "terminal",
+  "ground": [
+   "#161636",
+   "#41408e"
+  ]
  },
  {
   "id": "agentic-ai-for-digital-builders",
@@ -564,15 +563,15 @@
    {
     "type": "laptop",
     "screen": "chat",
-    "x": 0.53,
-    "y": 0.74,
-    "w": 0.2
+    "x": 0.58,
+    "y": 0.67,
+    "w": 0.265
    },
    {
     "type": "agent-cli",
-    "x": 0.7,
-    "y": 0.3,
-    "w": 0.15
+    "x": 0.8,
+    "y": 0.49,
+    "w": 0.178
    }
   ],
   "stamp": {
@@ -581,12 +580,51 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/agentic-ai-for-digital-builders/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "workflow",
+  "ground": [
+   "#082c33",
+   "#0a585c"
+  ]
+ },
+ {
+  "id": "working-with-your-first-ai-agent",
+  "note": "A personal agent prepares a morning briefing.",
+  "mode": "dark",
+  "accent": "red",
+  "headlineSide": "left",
+  "props": [
+   {
+    "type": "laptop",
+    "screen": "chat",
+    "x": 0.64,
+    "y": 0.69,
+    "w": 0.31
+   },
+   {
+    "type": "mug",
+    "x": 0.835,
+    "y": 0.64,
+    "w": 0.075
+   },
+   {
+    "type": "bubble",
+    "kind": "agent",
+    "x": 0.81,
+    "y": 0.245,
+    "w": 0.135
+   }
+  ],
+  "stamp": {
+   "src": "public/images/logos/tinkertanker-primary-icon-dark.png",
+   "x": 0.91,
+   "y": 0.68,
+   "w": 0.075
+  },
+  "motif": "sunrise",
+  "ground": [
+   "#101e38",
+   "#6f3b57"
+  ]
  },
  {
   "id": "build-for-mobile-with-react-native",
@@ -609,12 +647,11 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/build-for-mobile-with-react-native/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "orbit",
+  "ground": [
+   "#092438",
+   "#15507e"
+  ]
  },
  {
   "id": "certificate-in-technology-foundations-harnessing-the-power-of-internet-of-things-and-creative-digital-making",
@@ -636,12 +673,11 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/certificate-iot-creative-digital-making/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "signal",
+  "ground": [
+   "#11273f",
+   "#136c7e"
+  ]
  },
  {
   "id": "certificate-in-technology-foundations-unleash-the-potential-of-blockchain-technology",
@@ -670,12 +706,11 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/certificate-blockchain-technology/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "chain",
+  "ground": [
+   "#151837",
+   "#513485"
+  ]
  },
  {
   "id": "code-exp-2025",
@@ -712,12 +747,11 @@
     "w": 0.1
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/code-exp-2025/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "city",
+  "ground": [
+   "#151942",
+   "#74357c"
+  ]
  },
  {
   "id": "code-for-fun-ai-workshop",
@@ -747,12 +781,11 @@
     "ground": true
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/code-for-fun-ai-workshop/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "vision",
+  "ground": [
+   "#142759",
+   "#006580"
+  ]
  },
  {
   "id": "code-for-fun-baseline-workshop",
@@ -782,12 +815,11 @@
     "ground": true
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/code-for-fun-flagship/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "blocks",
+  "ground": [
+   "#212056",
+   "#4432a8"
+  ]
  },
  {
   "id": "digital-making-with-micro-bit-iot",
@@ -817,12 +849,11 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/digital-making-with-micro-bit-iot/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "radio",
+  "ground": [
+   "#052237",
+   "#15536b"
+  ]
  },
  {
   "id": "prompt-to-production",
@@ -851,12 +882,17 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/from-prompting-to-pull-request/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "branches",
+  "ground": [
+   "#141232",
+   "#483189"
+  ],
+  "frame": [
+   137,
+   119,
+   366,
+   245
+  ]
  },
  {
   "id": "imda-apple-2025-a",
@@ -887,12 +923,11 @@
     "w": 0.11
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/imda-apple-2025-a/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "wireframes",
+  "ground": [
+   "#092438",
+   "#15507e"
+  ]
  },
  {
   "id": "imda-apple-2025-c",
@@ -922,12 +957,11 @@
     "w": 0.06
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/imda-apple-2025-c/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "devices",
+  "ground": [
+   "#212056",
+   "#4432a8"
+  ]
  },
  {
   "id": "imda-figma-2025",
@@ -958,12 +992,11 @@
     "tail": "right"
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/imda-figma-2025/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "bezier",
+  "ground": [
+   "#123349",
+   "#2e6872"
+  ]
  },
  {
   "id": "imda-microbit-2025",
@@ -1002,12 +1035,11 @@
     "accent": "orange"
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/imda-microbit-2025/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "signal",
+  "ground": [
+   "#221b55",
+   "#5142a8"
+  ]
  },
  {
   "id": "imda-minecraft-2025",
@@ -1037,12 +1069,11 @@
     "w": 0.18
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/imda-minecraft-2025/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "voxels",
+  "ground": [
+   "#0a2e36",
+   "#206966"
+  ]
  },
  {
   "id": "imda-phaser-2025",
@@ -1073,12 +1104,11 @@
     "ground": true
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/imda-phaser-2025/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "platforms",
+  "ground": [
+   "#151942",
+   "#74357c"
+  ]
  },
  {
   "id": "imda-unity-2025",
@@ -1109,12 +1139,11 @@
     "ground": true
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/imda-unity-2025/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "city",
+  "ground": [
+   "#212056",
+   "#4432a8"
+  ]
  },
  {
   "id": "iotmaker",
@@ -1152,12 +1181,17 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/iotmaker/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "printing",
+  "ground": [
+   "#071e40",
+   "#135888"
+  ],
+  "frame": [
+   44,
+   288,
+   309,
+   130
+  ]
  },
  {
   "id": "knowledge-powered-ai-with-chatgpt",
@@ -1187,12 +1221,17 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/knowledge-powered-ai-with-chatgpt/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "library",
+  "ground": [
+   "#092335",
+   "#10675f"
+  ],
+  "frame": [
+   116,
+   159,
+   418,
+   205
+  ]
  },
  {
   "id": "mastering-the-web",
@@ -1223,12 +1262,11 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/mastering-the-web/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "world",
+  "ground": [
+   "#09233a",
+   "#155680"
+  ]
  },
  {
   "id": "microsoft-copilot",
@@ -1258,12 +1296,11 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/microsoft-copilot/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "charts",
+  "ground": [
+   "#082739",
+   "#08635a"
+  ]
  },
  {
   "id": "no-code-machine-learning",
@@ -1285,12 +1322,11 @@
     "w": 0.3
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/no-code-machine-learning/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "model",
+  "ground": [
+   "#23154a",
+   "#70368a"
+  ]
  },
  {
   "id": "no-code-web-design-framer",
@@ -1319,12 +1355,11 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/no-code-web-design-framer/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "wireframes",
+  "ground": [
+   "#171940",
+   "#325497"
+  ]
  },
  {
   "id": "professional-certificate-in-mobile-application-development",
@@ -1353,12 +1388,11 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/professional-certificate-in-mobile-application-development/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "devices",
+  "ground": [
+   "#072339",
+   "#166765"
+  ]
  },
  {
   "id": "professional-certificate-in-web-application-development",
@@ -1387,12 +1421,11 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/professional-certificate-in-web-application-development/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "servers",
+  "ground": [
+   "#171a36",
+   "#275488"
+  ]
  },
  {
   "id": "ri-futurecreate-maker-programme-2025",
@@ -1422,12 +1455,17 @@
     "ground": true
    }
   ],
-  "photo": {
-   "src": "/images/wqyxF3zF22qYEH16VE70ko2CEak.jpg",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "mechanics",
+  "ground": [
+   "#2a133e",
+   "#953459"
+  ],
+  "frame": [
+   107,
+   110,
+   460,
+   275
+  ]
  },
  {
   "id": "swift-accelerator",
@@ -1458,12 +1496,11 @@
     "logo": "swift"
    }
   ],
-  "photo": {
-   "src": "/images/HcdNlviMb6etFvqiKcJkxSLAtHQ.jpeg",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "launch",
+  "ground": [
+   "#1b1444",
+   "#843565"
+  ]
  },
  {
   "id": "unityarvr",
@@ -1494,12 +1531,11 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/unityarvr/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "space",
+  "ground": [
+   "#151737",
+   "#47438f"
+  ]
  },
  {
   "id": "vibe-coding-for-digital-builders",
@@ -1521,12 +1557,11 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/vibe-coding-for-digital-builders/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "studio",
+  "ground": [
+   "#241537",
+   "#794167"
+  ]
  },
  {
   "id": "vibe-coding-for-digital-builders-lovable-replit",
@@ -1555,12 +1590,11 @@
    "y": 0.68,
    "w": 0.075
   },
-  "photo": {
-   "src": "/images/generated/hero-review/vibe-coding-for-digital-builders-lovable-replit/cdx_001.webp",
-   "darken": 0.4,
-   "sat": 0.25,
-   "tint": 0.78
-  }
+  "motif": "studio",
+  "ground": [
+   "#152336",
+   "#16656c"
+  ]
  },
  {
   "id": "flagship-swift-accelerator",
@@ -1747,16 +1781,11 @@
     "w": 0.11
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/imda-apple-2025-a/cdx_001.webp",
-   "darken": 0.55,
-   "sat": 0.6,
-   "tint": 0.55
-  },
   "ground": [
-   "#36130A",
-   "#C74A20"
-  ]
+   "#221742",
+   "#764381"
+  ],
+  "motif": "wireframes"
  },
  {
   "id": "imda-apple-2027-trackb-pri",
@@ -1825,16 +1854,11 @@
     "w": 0.06
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/imda-apple-2025-c/cdx_001.webp",
-   "darken": 0.55,
-   "sat": 0.6,
-   "tint": 0.55
-  },
   "ground": [
-   "#2E1806",
-   "#C67E10"
-  ]
+   "#291639",
+   "#9e414d"
+  ],
+  "motif": "swift"
  },
  {
   "id": "imda-figma-2027-pri",
@@ -1904,16 +1928,11 @@
     "tail": "right"
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/imda-figma-2025/cdx_001.webp",
-   "darken": 0.55,
-   "sat": 0.6,
-   "tint": 0.55
-  },
   "ground": [
-   "#141236",
-   "#4B3AD0"
-  ]
+   "#11204d",
+   "#4432a8"
+  ],
+  "motif": "bezier"
  },
  {
   "id": "imda-canva-2027-sec",
@@ -1942,16 +1961,11 @@
     "ground": true
    }
   ],
-  "photo": {
-   "src": "/images/generated/hero-review/imda-figma-2025/cdx_001.webp",
-   "darken": 0.55,
-   "sat": 0.6,
-   "tint": 0.55
-  },
   "ground": [
-   "#06282C",
-   "#0E8A96"
-  ]
+   "#12284a",
+   "#116982"
+  ],
+  "motif": "palette"
  },
  {
   "id": "physical-computing-with-microbit",
@@ -1980,6 +1994,11 @@
     "w": 0.075,
     "tail": "right"
    }
+  ],
+  "motif": "circuit",
+  "ground": [
+   "#131942",
+   "#165cb2"
   ]
  },
  {
@@ -2008,6 +2027,11 @@
     "w": 0.055,
     "layer": "front"
    }
+  ],
+  "motif": "arcade",
+  "ground": [
+   "#201645",
+   "#512680"
   ]
  },
  {
@@ -2038,6 +2062,11 @@
     "w": 0.075,
     "layer": "front"
    }
+  ],
+  "motif": "code",
+  "ground": [
+   "#0b2343",
+   "#154d81"
   ]
  },
  {
@@ -2059,6 +2088,11 @@
     "y": 0.6,
     "w": 0.26
    }
+  ],
+  "motif": "navigation",
+  "ground": [
+   "#21184c",
+   "#513685"
   ]
  },
  {
@@ -2087,6 +2121,11 @@
     "y": 0.73,
     "w": 0.165
    }
+  ],
+  "motif": "flight",
+  "ground": [
+   "#112352",
+   "#136597"
   ]
  },
  {
@@ -2109,6 +2148,11 @@
     "y": 0.65,
     "w": 0.265
    }
+  ],
+  "motif": "canvas",
+  "ground": [
+   "#321743",
+   "#92235d"
   ]
  }
 ]

@@ -2,7 +2,7 @@
 title: "Working with Your First AI Agent"
 subtitle: "Corporate training"
 duration: "½ to 1 day"
-heroImage: "/images/banners/agentic-ai-for-digital-builders.webp"
+heroImage: "/images/banners/working-with-your-first-ai-agent.webp"
 audienceIds: ["businesses", "public"]
 domainIds: ["ai-engineering"]
 platformIds: []
@@ -12,7 +12,7 @@ signUpLabel: "Enquire now"
 signUpUrl: "https://form.jotform.com/232050520776450"
 seoTitle: "Working with Your First AI Agent - Tinkercademy: Coding and Making for Schools and Professionals"
 seoDescription: "Hands-on half- or one-day introduction to AI agents. Set up and run personal agents on everyday work tasks in a sandbox we provide."
-heroAlt: "Illustration of an AI chat on a laptop next to an agent terminal window, over a faded photo of a team workshop."
+heroAlt: "A laptop showing a chat with a personal AI agent beside a coffee mug at sunrise."
 fee:
   amount: 3500
   basis: "Flat fee per half-day session for up to 25 participants, before 9% GST. One day: $6,000. Tiers up to 100 participants."

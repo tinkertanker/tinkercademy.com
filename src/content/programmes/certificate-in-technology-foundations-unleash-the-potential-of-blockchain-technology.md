@@ -13,7 +13,7 @@ externalEnquiries:
   provider: "SMU Academy"
   url: "https://academy.smu.edu.sg/courses/certificate-technology-foundations-unleash-potential-blockchain-technology"
   email: "enquiries.academy@smu.edu.sg"
-heroAlt: "Illustration of three linked blocks above a spreadsheet on a laptop, over a faded photo of a classroom."
+heroAlt: "Illustration of three linked blocks above a spreadsheet on a laptop."
 fit:
   question: "Is this blockchain course right for me?"
   answer: "SMU Academy currently offers this module only to participants taking its Industry Practice Master of Digital Economy. It covers blockchain fundamentals, prototype decentralised apps and industry applications. Enquiries and enrolment are handled directly by SMU Academy. Please check its course page for current availability, fees and eligibility."

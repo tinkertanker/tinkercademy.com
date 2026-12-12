@@ -13,7 +13,7 @@ signUpLabel: "Enquire now"
 signUpUrl: "https://form.jotform.com/232050520776450"
 seoTitle: "Agentic Workflows for Businesses - Tinkercademy: Coding and Making for Schools and Professionals"
 seoDescription: "Map and redesign recurring work with governed AI agents. Choose a 2- or 3-day course with agentic business process consultations."
-heroAlt: "Illustration of an AI chat on a laptop next to an agent terminal window, over a faded photo of a team workshop."
+heroAlt: "Illustration of an AI chat on a laptop next to an agent terminal window."
 fee:
   amount: 1120
   basis: "Per participant (2-day course), before 9% GST. 3-day course: $1,380. Group rates on request."

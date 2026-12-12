@@ -15,7 +15,7 @@ primaryCta:
   url: "https://www.imda.gov.sg/how-we-can-help/infocomm-media-clubs/learn-roadmaps"
 seoTitle: "Swift App Development (Apple Track B) — Tinkercademy"
 seoDescription: "An IMDA LEARN Roadmaps 2027 course for primary, secondary, and JC Infocomm Clubs. Students build working Swift apps with SwiftUI in Swift Playgrounds."
-heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, saluting beside a laptop with Swift code and a phone running the app, over a faded photo of students using iPads."
+heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, saluting beside a laptop with Swift code and a phone running the app."
 location: "At your school in Singapore"
 courseMode: onsite
 fit:

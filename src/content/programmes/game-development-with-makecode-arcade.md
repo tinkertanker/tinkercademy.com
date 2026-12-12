@@ -4,8 +4,6 @@ subtitle: "Code a 2D game, then hand over the controls"
 duration: "4–10 hours"
 heroImage: "/images/banners/game-development-with-makecode-arcade.webp"
 heroAlt: "T Krobot jumps beside a handheld game console and a trophy."
-heroPresentation: composite
-heroObjectPosition: "90% 50%"
 audienceIds: ["students", "teachers"]
 domainIds: ["gamedev", "cs"]
 platformIds: ["makecode-arcade"]
