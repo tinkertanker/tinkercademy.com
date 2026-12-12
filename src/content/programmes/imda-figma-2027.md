@@ -14,9 +14,9 @@ signUpUrl: "mailto:learn@tinkertanker.com?subject=LEARN+Roadmaps+2027+-+Figma+UI
 primaryCta:
   label: "Apply via IMDA LEARN Roadmaps"
   url: "https://www.imda.gov.sg/how-we-can-help/infocomm-media-clubs/learn-roadmaps"
-seoTitle: "UI/UX Design with Figma - Tinkercademy"
+seoTitle: "UI/UX Design with Figma — Tinkercademy"
 seoDescription: "An IMDA LEARN Roadmaps 2027 course for primary, secondary, and JC Infocomm Clubs. Students design and test Figma prototypes; sec/JC adds Figma Make."
-heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, pointing at a Figma-style wireframe canvas with a speech bubble, over a faded photo of students at work."
+heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, pointing at a Figma-style wireframe canvas with a speech bubble."
 location: "At your school in Singapore"
 courseMode: onsite
 fit:

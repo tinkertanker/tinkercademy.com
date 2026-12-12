@@ -8,7 +8,7 @@ platformIds: ["android-studio", "javascript", "sql"]
 cardBlurb: "Design, prototype and build mobile apps for iOS and Android, with databases, APIs and web back-ends. For people with programming experience."
 weight: 88
 signUpLabel: "Enquire now"
-heroAlt: "Illustration of a laptop wired to a phone, beside a code editor, over a faded photo of a classroom."
+heroAlt: "Illustration of a laptop wired to a phone, beside a code editor."
 fit:
   question: "Do I need programming experience?"
   answer: "Yes. This course is for people who already code and want to build full-stack mobile apps. You'll work on app interfaces, databases, APIs and web back-ends. If you'd prefer a shorter course focused on building iOS and Android apps with JavaScript and Expo, try Build for Mobile with React Native."

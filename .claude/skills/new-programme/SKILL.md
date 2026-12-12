@@ -108,7 +108,7 @@ cat src/data/pages/platforms.json  | python3 -c "import json,sys; [print(p['id']
 
 18. **`weight`** (default `99` — alongside everything else). To guarantee this programme sorts **first** in any listing, use **200** (current max across all programme files is 100). Tell the user this is the knob for "make this stand out in the full programme list".
 19. **`homeFeaturedRank`** (optional, 1+). Adding this makes the card appear in the Popular Courses rail on the homepage. Lower number = earlier; the current range in use is 3–7 for the normal rail, so 1–2 are "jump the queue" slots. Skip if the user doesn't want home-page placement.
-20. **SEO overrides.** By convention `seoTitle` follows `"<Programme> - Tinkercademy: Coding and Making for Schools and Professionals"`. `seoDescription` is optional — if omitted, the programme page derives from `cardBlurb`.
+20. **SEO overrides.** Omit `seoTitle` unless the programme name is long; the page title then defaults to `"<Programme> — Tinkercademy"`. If you set it, write a concise, topic-first full title ending in ` — Tinkercademy` (for example `"Full-Stack Web Development — Tinkercademy"`). Titles are never clipped, so keep them short yourself. `seoDescription` is optional — if omitted, the programme page derives from `cardBlurb`.
 
 ### Batch 8 — CTA
 

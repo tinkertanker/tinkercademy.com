@@ -8,19 +8,22 @@ import testimonials from '../data/testimonials.json';
 
 interface Props {
 	set: 'schools' | 'adults';
+	/** Programme-specific quotes, used instead of the shared set. */
+	quotes?: { quote: string }[];
+	heading?: string;
 }
 
-const { set } = Astro.props;
-const quotes = testimonials[set];
+const { set, heading = 'What people say about our courses' } = Astro.props;
+const quotes = Astro.props.quotes ?? testimonials[set];
 const PER_PAGE = 2;
 const pageCount = Math.ceil(quotes.length / PER_PAGE);
 const pages = Array.from({ length: pageCount }, (_, index) => quotes.slice(index * PER_PAGE, (index + 1) * PER_PAGE));
 ---
 
 {quotes.length > 0 && (
-	<section class="quotes" data-quotes aria-roledescription="carousel" aria-label="What people say about our courses">
+	<section class="quotes" data-quotes aria-roledescription="carousel" aria-label={heading}>
 		<div class="quotes__header">
-			<h2 class="quotes__heading">What people say about our courses</h2>
+			<h2 class="quotes__heading">{heading}</h2>
 			{pageCount > 1 && (
 				<div class="quotes__controls" hidden data-quotes-controls>
 					<button type="button" class="quotes__button" data-quotes-prev aria-label="Previous quotes">

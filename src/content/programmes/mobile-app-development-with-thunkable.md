@@ -1,10 +1,9 @@
 ---
 title: "Mobile App Development with Thunkable"
 subtitle: "Design a mobile app someone else can try"
+duration: "4–8 hours"
 heroImage: "/images/banners/mobile-app-development-with-thunkable.webp"
 heroAlt: "T Krobot gestures towards a laptop and a phone showing an app interface."
-heroPresentation: composite
-heroObjectPosition: "90% 50%"
 audienceIds: ["students", "teachers"]
 domainIds: ["appdev", "cs"]
 platformIds: ["thunkable"]
@@ -15,7 +14,7 @@ seoDescription: "A school app development workshop in Singapore: design, build a
 fit:
   question: "Will students write code or publish to an app store?"
   answer: "Students use code blocks rather than typing a language like Swift. The workshop focuses on prototyping and testing, not app-store publishing."
-updatedAt: 2026-12-01
+updatedAt: 2026-12-09
 ---
 
 ## Course overview
@@ -25,7 +24,7 @@ Could a new student find their way around school using an app your class designe
 ## Planning your workshop
 
 **School levels:** Secondary\
-**Past formats:** Lesson series totalling 5½–7 hours
+**Past formats:** Lesson series totalling 4–8 hours
 
 Tell us what devices your students can use and whether your school restricts sign-ins. We'll discuss how the class can build and preview its prototypes.
 

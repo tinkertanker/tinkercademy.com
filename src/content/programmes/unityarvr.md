@@ -10,18 +10,20 @@ cardBlurb: "A two-day Unity course: the editor, C# scripting, and interactive 3D
 weight: 30
 signUpLabel: "Enquire now"
 signUpUrl: "https://form.jotform.com/232050520776450"
-seoTitle: "Enter the Metaverse: Get started with Unity for AR/VR - Tinkercademy: Coding and Making for Schools and Professionals"
-heroAlt: "Illustration of a VR headset beside a monitor showing a 3D scene, over a faded photo of a class trying VR."
+seoTitle: "Unity for AR/VR: Enter the Metaverse — Tinkercademy"
+heroAlt: "Illustration of a VR headset beside a monitor showing a 3D scene."
 fee:
   amount: 1600
   basis: "Per participant for an individual sign-up, before 9% GST"
-location: "CT Hub 2, 114 Lavender Street, Singapore"
+  label: "$1,600 per participant, before GST"
+location: "At your office, or at our campus at CT Hub 2, 114 Lavender Street"
+locationShort: "Your office or our campus"
 courseMode: onsite
 fit:
   question: "Do I need game development experience for the Unity AR/VR course?"
   answer: "No game development experience is needed, but you should be comfortable picking up some C# scripting. Day 1 covers the Unity interface, C# basics, and interactive 3D scenes; day 2 moves to AR and VR, with physics, animation, and user interaction. It suits developers, designers, and innovation teams exploring immersive experiences or digital twins. You'll need a Windows, Mac, or Linux laptop that meets Unity's hardware requirements, because iPads and Chromebooks won't run it."
 publishedAt: 2026-04-18
-updatedAt: 2026-10-20
+updatedAt: 2026-12-09
 ---
 
 ## Course overview
@@ -34,4 +36,4 @@ updatedAt: 2026-10-20
 
 ## Details
 
-<p><strong>Dates and Times</strong>: 1-2 days; can be configured over multiple sessions. Please write in to enquire. We start a class with a minimum of 5 sign-ups.</p><p><strong>Location</strong>: CT HUB 2, 114 Lavender Street.</p><p><strong>Requirements</strong>: Bring your own laptop! Modern Windows, Mac or Linux laptops are supported. (iPads and Chromebooks are <em>not </em>supported.) Read more about the <a href="https://docs.unity3d.com/Manual/system-requirements.html" target="_blank">Unity hardware requirements at unity3d.com</a>.</p><p><strong>Fees</strong> (as of October 2026; figures in parentheses include GST)<br>• Individual sign-up: $1,600 ($1,744)<br>• Groups of up to 7: $11,200 ($12,208)<br>• Groups of 8-15: $12,400 ($13,516)<br>•&nbsp;Groups of 16 and above: Please email for more information</p><p>All quoted prices are in SGD, with 9% GST shown in parentheses. Invoicing terms available.</p>
+<p><strong>Dates and Times</strong>: 1-2 days; can be configured over multiple sessions. Please write in to enquire. We start a class with a minimum of 5 sign-ups.</p><p><strong>Location</strong>: At your office, or at our campus at CT Hub 2, 114 Lavender Street.</p><p><strong>Requirements</strong>: Bring your own laptop! Modern Windows, Mac or Linux laptops are supported. (iPads and Chromebooks are <em>not </em>supported.) Read more about the <a href="https://docs.unity3d.com/Manual/system-requirements.html" target="_blank">Unity hardware requirements at unity3d.com</a>.</p><p><strong>Fees</strong>:</p><figure><table><tbody><tr><th><p><strong>Sign-up</strong></p></th><th><p><strong>Fee</strong></p></th></tr><tr><th><p>Individual (per participant)</p></th><td><p>$1,600</p></td></tr><tr><th><p>Group of up to 7 (flat fee)</p></th><td><p>$11,200</p></td></tr><tr><th><p>Group of 8 to 15 (flat fee)</p></th><td><p>$12,400</p></td></tr></tbody></table></figure><p>Groups of 16 or more can write in for a quote. All prices are in SGD before 9% GST, and invoicing terms are available.</p>

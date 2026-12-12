@@ -4,12 +4,13 @@ import { getBannerAsset } from '../lib/banner-assets';
 interface Props {
 	src: string;
 	alt: string;
+	priority?: 'foreground' | 'background';
 	/* When set, the layered banner is exposed as one labelled image instead
 	   of being hidden from assistive tech as decoration. */
 	description?: string;
 }
 
-const { src, alt, description } = Astro.props;
+const { src, alt, description, priority = 'background' } = Astro.props;
 const asset = getBannerAsset(src);
 ---
 
@@ -28,8 +29,8 @@ const asset = getBannerAsset(src);
 			alt=""
 			aria-hidden="true"
 			loading="eager"
-			fetchpriority="high"
-			decoding="async"
+			fetchpriority={priority === 'background' ? 'high' : 'auto'}
+			decoding={priority === 'foreground' ? 'sync' : 'async'}
 		/>
 		<img
 			class="banner-layers__foreground"
@@ -39,8 +40,8 @@ const asset = getBannerAsset(src);
 			alt=""
 			aria-hidden="true"
 			loading="eager"
-			fetchpriority="low"
-			decoding="async"
+			fetchpriority={priority === 'foreground' ? 'high' : 'low'}
+			decoding={priority === 'foreground' ? 'sync' : 'async'}
 		/>
 		{asset.stamp && (
 			<img
@@ -52,7 +53,7 @@ const asset = getBannerAsset(src);
 				aria-hidden="true"
 				loading="eager"
 				fetchpriority="low"
-				decoding="async"
+				decoding={priority === 'foreground' ? 'sync' : 'async'}
 			/>
 		)}
 	</div>

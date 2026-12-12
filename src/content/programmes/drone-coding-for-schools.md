@@ -1,6 +1,7 @@
 ---
 title: "Drone Coding for Schools"
 subtitle: "Code a route, then see where the drone goes"
+duration: "4–6 hours"
 heroImage: "/images/banners/drone-coding-for-schools.webp"
 heroAlt: "T Krobot watches a small quadcopter beside a laptop showing block code."
 audienceIds: ["students", "teachers"]
@@ -13,7 +14,7 @@ seoDescription: "A supervised drone coding workshop for school groups in Singapo
 fit:
   question: "Do we need our own drones or a particular venue?"
   answer: "Tell us what space and equipment you have. We'll confirm the drone, software and supervised flying arrangements with you before you book."
-updatedAt: 2026-12-01
+updatedAt: 2026-12-09
 ---
 
 ## Course overview
@@ -23,7 +24,7 @@ A route can look right on paper until the drone turns too soon. Students write i
 ## Planning your workshop
 
 **School levels:** Secondary\
-**Past formats:** 4–5 hours in one day or split across two days
+**Past formats:** 4–6 hours in one day or split across two days
 
 Tell us about the space your class can use and its coding experience. We'll confirm the equipment and supervised flying arrangements with you before you book, and discuss whether blocks or Python makes the better starting point.
 

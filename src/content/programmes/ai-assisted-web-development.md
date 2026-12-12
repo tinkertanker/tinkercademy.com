@@ -1,10 +1,10 @@
 ---
 title: "AI-Assisted Web Development"
 subtitle: "Build a web app for a specific user"
+heroLead: "Build a web app with AI and watch a classmate try it."
+duration: "3 hours (past workshop)"
 heroImage: "/images/banners/ai-assisted-web-development.webp"
-heroAlt: "T Krobot stands beside an app builder showing a web page layout."
-heroPresentation: composite
-heroObjectPosition: "90% 50%"
+heroAlt: "T Krobot raises a hand beside a chat prompt and a web page layout."
 audienceIds: ["students", "teachers"]
 domainIds: ["webdev", "ai-engineering"]
 platformIds: []

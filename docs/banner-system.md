@@ -16,8 +16,8 @@ node scripts/banner/generate-banners.mjs home       # just one scene id
 Each scene produces three assets:
 
 - `<id>-background.webp` — opaque 1600×900 photo/gradient/texture ground;
-- `<id>-foreground.webp` — lossless, tightly cropped alpha WebP containing
-  T Krobot and every movable scene prop; and
+- `<id>-foreground.webp` — transparent WebP containing the illustration and
+  movable props; and
 - `<id>.webp` — the established 1600×900 composite for cards, metadata, and
   consumers that have not migrated to independent layers.
 
@@ -27,8 +27,21 @@ page `hero_image` at the composite path; `BannerLayers.astro` resolves the two
 independent render assets from that path. Run the generator with `--check` to
 verify that committed outputs reproduce byte-for-byte without writing files.
 
-If the layers do not render reliably, a programme can set `heroPresentation: composite`
-to use the generated composite directly, with `heroObjectPosition` to keep the art in view.
+## Programme scenes
+
+For **programmes**, use `motif` (a drawing from `scripts/banner/course-art.mjs`)
+and `ground` (two dark gradient colours) instead of `photo`. Choose the drawing
+for the activity: circuit traces for wiring, an exploded view for 3D printing,
+or branching lines for a Git exercise. The fade applies to the drawing only.
+Keep the locked icons, school mascot and professional stamp. Write `heroAlt`
+for what the illustration shows. Real project photos belong in the course body.
+
+The generator trims the stickers as a group, then fits them into `frame`
+(`[x, y, width, height]`, default `[100, 80, 480, 320]` in a 680 × 480 scene).
+The 2× foreground moves as a unit above the title below 810px. Keep the upper
+right clear for the mobile professional stamp. Cards and social previews use
+the centred composite. The photo, scrim and positioning notes below describe
+non-programme banners.
 
 ## Social-preview image and video
 
@@ -84,8 +97,8 @@ their metadata references for future revisions to avoid stale media caches.
 1. Pick a scene id — use the placement's slug.
 2. Append a scene object to `src/data/banner-scenes.json` (format below).
 3. Point the page's `heroImage` (or static page `hero_image`) at
-   `/images/banners/<scene-id>.webp`. Keep the source photograph in the
-   scene's `photo.src`; it is a backdrop input, not the rendered hero.
+   `/images/banners/<scene-id>.webp`. For a programme, use the motif and
+   gradient described above.
 4. Run `pnpm run banners:generate`; look at the composite before declaring
    success.
 5. Run `pnpm run banners:check`. A full check verifies all three generated
@@ -237,14 +250,15 @@ Three registers, same system — pick per audience, don't invent new styles:
    heroes, give it equal bottom and right inset. On mobile, enlarge it and keep
    it at the same bottom-right anchor. Use a thin dark keyline rather than a
    glow so it stays crisp. Declare it with the scene's top-level `stamp`
-   object, not as a foreground prop. No bubbles. Apply this register to
+   object, not as a foreground prop. Reserve speech bubbles for courses
+   where a conversation is part of the task, such as First AI Agent. Apply this register to
    `/professionals`, `/courses-professionals`, and every programme selected for
    the professional catalogue (`businesses` or `public` audience).
 3. **No character signature** — most formal partner contexts: a restrained
    task-specific window/object collage, optionally with a low-opacity
    `diamond` brand cue.
 
-**Faded-photo backdrops are now standard on nearly every scene** (41/45):
+**Faded-photo backdrops for non-programme pages**:
 `"photo": {"src": ..., "darken": 0.4, "sat": 0.25, "tint": 0.78}` — the photo
 reads as a room, clearly behind the illustration. Source priority (audited
 25 Aug against `hero-image-review.json` `currentImage`): real photo first,
@@ -283,11 +297,15 @@ The library is organised by **role**, and the roles combine:
 4. **Connectors** — `wire`: `{type: "wire", x, y, x2, y2, sag?}` draws a
    sagging cable between two scene points (croc-clip energy; ties hardware to
    devices so clusters read as one build, not scattered objects).
-5. **Speech** — `bubble` kinds `dots` | `code` | `heart` | `question` |
-   `bulb` | `zap`; `tail: left|right`. Glyphs come from **Lucide**
-   (lucide-static, ISC licence) — when adding a bubble kind or any small
-   symbol, map it to a Lucide icon via `BUBBLE_ICONS` / `lucideIcon()`
-   instead of hand-drawing.
+5. **Speech and tasks** — `bubble` takes `kind` (`dots`, `code`, `workflow`,
+   `prompt`, `brain`, `heart`, `question`, `bulb`, `zap` or any task icon)
+   and `tail: left|right`. The six task icons are `bot` for chat, `agent` for
+   completed work, `automation` for recurring actions, `schedule` for timing,
+   `briefing` for a list and `review` for checks. Use them alone with
+   `{"type":"task-icon","kind":"automation","x":0.65,"y":0.28,"w":0.09}`
+   or change `type` to `bubble` for a speech bubble. The specimen sheets
+   list both uses automatically. Map new glyphs to **Lucide** (lucide-static,
+   ISC licence) in `TASK_ICONS` or `BUBBLE_ICONS` rather than hand-drawing.
 6. **Dressing** — `blocks`, `mug`, `books`, `sticky`, `trophy`.
    (No sparkles — retired; emphasis comes from the glow and accent colour.)
 7. **Backdrops & brand** — `diamond` (filled or `outline: true`) and `face` —

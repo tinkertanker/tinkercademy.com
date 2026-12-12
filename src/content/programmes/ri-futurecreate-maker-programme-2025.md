@@ -9,7 +9,7 @@ platformIds: ["3d-printing", "arduino", "scratch"]
 cardBlurb: "A four-year maker programme for Raffles Institution students, from hand tools and electronics to a self-directed project in Year 4."
 weight: 89
 seoTitle: "RI FutureCreate Maker Programme - Tinkercademy: Coding and Making for Schools and Professionals"
-heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, beside a cardboard marble run and a cardboard house, over a faded photo of a school campus."
+heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, beside a cardboard marble run and a cardboard house."
 location: "Raffles Institution, Singapore"
 courseMode: onsite
 fit:

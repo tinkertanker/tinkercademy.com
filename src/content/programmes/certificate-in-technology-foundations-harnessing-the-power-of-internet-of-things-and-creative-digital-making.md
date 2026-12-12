@@ -8,12 +8,13 @@ domainIds: ["iot"]
 platformIds: ["esp32"]
 courseType: "public"
 cardBlurb: "An SMU Academy module where participants program ESP32 microcontrollers in blocks and Python, and build connected prototypes that respond to sound, touch, and light."
+seoTitle: "IoT and Creative Digital Making (SMU Academy) — Tinkercademy"
 weight: 81
 externalEnquiries:
   provider: "SMU Academy"
   url: "https://academy.smu.edu.sg/courses/harnessing-power-internet-things-and-creative-digital-making"
   email: "enquiries.academy@smu.edu.sg"
-heroAlt: "Illustration of an M5GO connected to environmental and motion sensors, over a faded photo of a maker workshop."
+heroAlt: "Illustration of an M5GO connected to environmental and motion sensors."
 fit:
   question: "Who is this SMU Academy IoT module for?"
   answer: "It's a module in SMU Academy's Industry Practice Master of Digital Economy for participants who want hands-on experience with connected devices. You'll learn coding concepts in block-based languages and Python and build prototypes with microcontrollers, sensors and output devices. Enquiries and enrolment are handled directly by SMU Academy; check its course page for current availability and eligibility."

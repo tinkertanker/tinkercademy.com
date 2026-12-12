@@ -3,6 +3,10 @@
     "id": "access-denied-a-door-entry-tutorial",
     "slug": "access-denied-a-door-entry-tutorial",
     "title": "Access Denied! A Door Entry Tutorial",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "Turn a door alarm into a class project on sensors, radio messages, and physical computing."
+    },
     "subtitle": "micro:bit",
     "description": "Step 1 – Setting Up!",
     "hero_image": "/images/bD2Vq60gsIBWmTLGkqM6gnfat4.jpg",
@@ -11,7 +15,7 @@
       "iot"
     ],
     "seo": {
-      "title": "Access Denied! A Door Entry Tutorial - My Framer Site",
+      "title": "micro:bit Door Entry Alarm",
       "description": "Enhancing door security with micro:bit. This tutorial was written by Sean Lew, from the Singapore University of Technology and Design, during his summer internship with us in 2018.",
       "canonical": "https://tinkercademy.com/tutorials/access-denied-a-door-entry-tutorial",
       "openGraph": {
@@ -121,6 +125,10 @@
     "id": "ang-bao-collector",
     "slug": "ang-bao-collector",
     "title": "Ang Bao Collector",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "Counting Ang Baos brings sensors, LED strips, and sound together in one micro:bit build."
+    },
     "subtitle": "Collect your Ang Baos with Micro:bit, Neopixel and a Buzzer",
     "description": "Build an Ang Bao collector that keeps count of the number of Ang Baos you have!",
     "hero_image": "/images/Qf7E9zlctuoxJQhtW2ETkP9eSYI.jpg",
@@ -365,6 +373,10 @@
     "id": "build-your-own-micro-bit-security-door",
     "slug": "build-your-own-micro-bit-security-door",
     "title": "Build your own Micro:bit Security Door!",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "A keypad-controlled lock puts inputs, conditions, and servo movement to work in a physical prototype."
+    },
     "subtitle": "Protect your house or valuables with a micro:bit, a servo motor, and a 4x4 keypad!\nCreated by Mohd Shafiq from NUS.",
     "description": "Step 1 – Interfacing the Keypad",
     "hero_image": "/images/TEdcK4xzIfno2gsJPBuYfVxGj8w.jpg",
@@ -373,7 +385,7 @@
       "iot"
     ],
     "seo": {
-      "title": "Build your own Micro:bit Security Door! - My Framer Site",
+      "title": "micro:bit Keypad Security Door",
       "description": "Protect your house or valuables with a micro:bit, a servo motor, and a 4x4 keypad!\nCreated by Mohd Shafiq from NUS.",
       "canonical": "https://tinkercademy.com/tutorials/build-your-own-micro-bit-security-door",
       "openGraph": {
@@ -561,6 +573,10 @@
     "id": "coin-sorter",
     "slug": "coin-sorter",
     "title": "Coin Sorter with Micro:bit",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "This coin sorter combines a cardboard mechanism with sensor readings, variables, and conditions."
+    },
     "subtitle": "Ever just accumulate a bunch of coins in a jar and now want to sort out the giant mess your past self should have foreseen? No? Just me? Ok well let’s build a coin sorter for fun then, adding on an ultrasound to count the amount you have sorted. Written by Hannah from Raffles Institution during a job attachment.",
     "description": "Hardware",
     "hero_image": "/images/DYffUNTKvjHf2wF1BsJXIS60VsY.jpg",
@@ -895,6 +911,10 @@
     "id": "create-an-electric-spirit-level",
     "slug": "create-an-electric-spirit-level",
     "title": "Create an Electric Spirit Level",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "This JavaScript project turns accelerometer tilt readings into a level shown on the LED display."
+    },
     "subtitle": "Use this spirit level to quickly and easily display the tilt of any object attached!\n\nCreated by Kaitlyn from Raffles Institution.",
     "description": "Pre Coding: Connect your Micro:Bit",
     "hero_image": "/images/vJC2mRsNiQvuIEx7bkS4zxlAtI.png",
@@ -1211,6 +1231,10 @@
     "id": "create-an-electro-theremin",
     "slug": "create-an-electro-theremin",
     "title": "Create an Electro-Theremin",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "An electro-theremin makes the link between an analog input and a buzzer easy to hear."
+    },
     "subtitle": "Get down to the funky sounds of electric ‘analog’ music",
     "description": "Step 1",
     "hero_image": "/images/6NH5uFn1Vvqva0lzwRAhxXW8g.jpg",
@@ -1377,6 +1401,10 @@
     "id": "finger-dexerity-micro-bit-game",
     "slug": "finger-dexerity-micro-bit-game",
     "title": "Finger Dexerity Micro:bit Game",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "Build on this keypad game to explore inputs, loops, and functions through physical play."
+    },
     "subtitle": "Are your psychomotor skills as bad as mine?",
     "description": "Congratulations!",
     "hero_image": "/images/cxBy1hH7GTEkd3QO6tMrA1dgs.jpg",
@@ -1609,6 +1637,10 @@
     "id": "flippy-pancakes-micro-bit-game",
     "slug": "flippy-pancakes-micro-bit-game",
     "title": "Flippy Pancakes Micro:bit Game",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "Pancake timing turns variables, conditions, and functions into a game students can change and test."
+    },
     "subtitle": "Do you have what it takes to flip the perfect pancake?",
     "description": "Step 1",
     "hero_image": "/images/TGE0wbZ9rn5h1Bgyx3zqqAdM.gif",
@@ -1847,6 +1879,10 @@
     "id": "making-a-waving-fortune-cat",
     "slug": "making-a-waving-fortune-cat",
     "title": "Making a Waving Fortune Cat",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "A waving cardboard cat is a simple way to connect button input, servo movement, and creative making."
+    },
     "subtitle": "\nUse a micro:bit and mini servo to make your very own Maneki-Neko, or Fortune Cat, who waves its hand when you press a button!\n\nDesigned and written by Tim Ho from the National University of Singapore",
     "description": "Step 1 – Choose a cat",
     "hero_image": "/images/pmsl1tHBnpSl79LDhU4ILYgiuVQ.gif",
@@ -1997,6 +2033,10 @@
     "id": "maze-runner-micro-bit-game",
     "slug": "maze-runner-micro-bit-game",
     "title": "Maze Runner Micro:bit Game",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "Use the maze to practise coordinates, conditions, and variables, then let students design their own levels."
+    },
     "subtitle": "Can you make it through all the levels?",
     "description": "Step 1",
     "hero_image": "/images/LLVkRe2f1FqxdOWR718Pb7GM3Vg.gif",
@@ -2247,6 +2287,10 @@
     "id": "micro-bit-flappy-bird-game",
     "slug": "micro-bit-flappy-bird-game",
     "title": "micro:bit Flappy Bird Game",
+    "related_programme": {
+      "slug": "python-programming-for-schools",
+      "context": "This Python game gives students a reason to use loops, variables, and button input in Python."
+    },
     "subtitle": "Take flight and achieve your pipe dreams with your own version of the notoriously challenging Flappy Bird game, using nothing but a micro:bit (no extras needed) and some Python code.\n\nMade by Cheryl from Raffles Institution. Warning: heavy dosage of bird puns included.",
     "description": "Step 3 - Leaving The Nest",
     "hero_image": "/images/rGRnnPJ7wMBplG84QcB4R7uVR8.png",
@@ -2461,6 +2505,10 @@
     "id": "micro-bit-snake-game",
     "slug": "micro-bit-snake-game",
     "title": "micro:bit Snake Game",
+    "related_programme": {
+      "slug": "python-programming-for-schools",
+      "context": "Use Snake to practise text-based programming, from tracking movement to testing win and lose conditions."
+    },
     "subtitle": "micro:bit",
     "description": "Why Python?",
     "hero_image": "/images/GrXoLE9wGBAv2T1TlJi8I7E6CLs.gif",
@@ -2717,6 +2765,10 @@
     "id": "micro-bit-wire-transmission",
     "slug": "micro-bit-wire-transmission",
     "title": "micro:bit Wire Transmission",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "Sending Morse code with a servo and sensor connects Python data structures to a physical system."
+    },
     "subtitle": "Communicate between two micro:bits using Morse code, fishing line, a servo and a sensor! Why use micro:bit’s radio when this is so much cooler?",
     "description": "Why Python?",
     "hero_image": "/images/DDl0KNXbAnRrmhYEZ1XM5mJvy40.gif",
@@ -2957,6 +3009,10 @@
     "id": "micropython",
     "slug": "micropython",
     "title": "MicroPython",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "These MicroPython projects connect code to buzzers, lights, and sensors in the Tinker Kit."
+    },
     "subtitle": "Micro:bit",
     "description": "Project 01: Music Machine",
     "hero_image": "/images/HHX6pAYSwZXM7bwsH86S00nwU.png",
@@ -2965,7 +3021,7 @@
       "iot"
     ],
     "seo": {
-      "title": "MicroPython - My Framer Site",
+      "title": "MicroPython Projects for micro:bit",
       "description": "Micro:bit",
       "canonical": "https://tinkercademy.com/tutorials/micropython",
       "openGraph": {
@@ -3141,6 +3197,10 @@
     "id": "umYwk7gZD",
     "slug": "micropythoncomponents",
     "title": "MicroPython",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "Learning to read inputs and control outputs in MicroPython gives students reusable physical computing skills."
+    },
     "subtitle": "micro:bit",
     "description": "Micro:bit Tinker Kit Components",
     "hero_image": null,
@@ -3149,7 +3209,7 @@
       "iot"
     ],
     "seo": {
-      "title": "MicroPython - Tinkercademy: Coding and Making for Schools and Professionals",
+      "title": "MicroPython: Tinker Kit Components",
       "description": "Micro:bit Tinker Kit Components",
       "canonical": "https://tinkercademy.com/tutorials/micropythoncomponents",
       "openGraph": {
@@ -3187,6 +3247,10 @@
     "id": "morse-code-transmitter",
     "slug": "morse-code-transmitter",
     "title": "Morse Code Transmitter",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "Sending dots and dashes between two micro:bits makes loops, timing, and signals tangible."
+    },
     "subtitle": "Make a simple morse code transmitter using MakeCode, micro:bits, and some crocodile clips!\n\nThis tutorial was written by Anahita from the University of California at Berkeley, during her summer internship in Singapore.",
     "description": "Step 0 – Preview",
     "hero_image": "/images/Im9m2uepC9Q9eON1uPJUCEWzBWM.png",
@@ -3365,6 +3429,10 @@
     "id": "pitch-perfect",
     "slug": "pitch-perfect",
     "title": "Pitch Perfect",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "This pitch game connects keypad input, sound, and conditions in one micro:bit project."
+    },
     "subtitle": "Do you think your ears are pitch perfect, then try my game. Or even better, create one!",
     "description": "Step 1:",
     "hero_image": "/images/aSfebjilUTmQ0hDSh1HNeYrJs4.jpg",
@@ -3561,6 +3629,10 @@
     "id": "put-together-the-game-bit",
     "slug": "put-together-the-game-bit",
     "title": "Put together the Game:bit!",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "Once the Game:bit is assembled, its buttons and buzzer are ready for micro:bit coding experiments."
+    },
     "subtitle": "Let’s figure out where all those screws are supposed to go.",
     "description": "Step 1 – Buttons!",
     "hero_image": "/images/fMylL1SpY5t6JOFlPQEG6aCGZY.jpg",
@@ -3781,6 +3853,10 @@
     "id": "put-together-the-krazy-kar-v2",
     "slug": "put-together-the-krazy-kar-v2",
     "title": "Put together the Krazy Kar v2",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "After assembling the buggy, the next challenge is to program its micro:bit and continuous servos."
+    },
     "subtitle": "Got our Krazy Kar Kit and ready to get started? Follow along to put it together here.\nDon’t like instructions? Use your creativity and make a krazy octopus instead.",
     "description": "Step 1 – Shell it!",
     "hero_image": "/images/bDXq6Ap8j8OhUNkbZXwvrKiw18w.png",
@@ -3947,6 +4023,10 @@
     "id": "quick-maths",
     "slug": "quick-maths",
     "title": "QUICK MATHS",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "A maths game gives conditions, functions, and buzzer feedback a clear job to do."
+    },
     "subtitle": "QUICK MATHS a game where its all about testing your mental calculations. Too slow and you lose, too fast you may make mistakes.\n\n",
     "description": "Pre Build Overview",
     "hero_image": "/images/atohjWm2eEqupKusOgokkVstViM.jpg",
@@ -4197,6 +4277,10 @@
     "id": "reaction-time-tester",
     "slug": "reaction-time-tester",
     "title": "Reaction Time Tester",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "A reaction-time tester brings together Python timing, user input, and an OLED display."
+    },
     "subtitle": "Test yourself with this Python-based mini-game for the micro:bit and OLED! Written by Jensen from Raffles Institution.",
     "description": "Step 1 – Input/Output",
     "hero_image": "/images/ezqHf467E8H5lw75OZV4QKr5b6w.jpg",
@@ -4381,6 +4465,10 @@
     "id": "reclusebot",
     "slug": "reclusebot",
     "title": "Reclusebot",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "A shy robot makes sensor inputs, conditions, and buzzer output easy to test and change."
+    },
     "subtitle": "Make a reclusive robot that squeals when toggled, touched, or when it detects motion\nUse the micro:bit to make a robot that squeals when it detects motion, is touched on any of its sensors or when lifted up. Written by Shaun Toh, from the Singapore University of Technology & Design, on his summer internship.",
     "description": "Step 1 – Connect the Micro:bit parts",
     "hero_image": "/images/kPgWcfj9SCxrtxyh00JBGQbgOiA.jpeg",
@@ -4529,6 +4617,10 @@
     "id": "shoot-em-up-kit",
     "slug": "shoot-em-up-kit",
     "title": "Shoot Em Up Kit",
+    "related_programme": {
+      "slug": "physical-computing-with-microbit",
+      "context": "This tabletop game combines light sensing, servo movement, and scoring on a micro:bit."
+    },
     "subtitle": "You’ve got a town to save and a dragon to shoot! \nThis here is the formula to get your own tabletop shooter arcade working in good form!",
     "description": "Step 1 – Put your town in order!",
     "hero_image": "/images/19CYlknp9407PkeDhDOh020G6M.jpg",

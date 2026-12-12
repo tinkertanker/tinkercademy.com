@@ -8,7 +8,7 @@ platformIds: ["bubble", "framer", "html-css", "javascript"]
 cardBlurb: "Design and build web applications, from UI prototypes and front-end code to databases, back-end services and full-stack projects."
 weight: 82
 signUpLabel: "Enquire now"
-heroAlt: "Illustration of a code editor beside a server, over a faded photo of developers at work."
+heroAlt: "Illustration of a code editor beside a server."
 fit:
   question: "What should I know before taking this course?"
   answer: "Basic HTML and CSS knowledge will help you get started. This course takes you through prototyping, front-end and back-end development, databases and full-stack projects. If you want a shorter introduction to how web applications work, try Mastering the Web."

@@ -1,6 +1,7 @@
 ---
 title: "Python Programming for Schools"
 subtitle: "Write, run and debug short Python programs"
+duration: "8–18 hours"
 heroImage: "/images/banners/python-programming-for-schools.webp"
 heroAlt: "T Krobot gives a thumbs-up beside a laptop showing Python code."
 audienceIds: ["students", "teachers"]
@@ -13,7 +14,7 @@ seoDescription: "A hands-on Python programming and computational thinking worksh
 fit:
   question: "Is this suitable for students moving on from block coding?"
   answer: "Yes. We start with short programs students can read and change, then have them write their own. If students already know Python, tell us which topics they've covered so we can start at the right level."
-updatedAt: 2026-12-01
+updatedAt: 2026-12-09
 ---
 
 ## Course overview
@@ -23,7 +24,7 @@ A few lines of Python can draw a repeating pattern. But what if it draws one sha
 ## Planning your workshop
 
 **School levels:** Secondary, including Secondary 2\
-**Past formats:** 10½–18 hours in beginner and intermediate lesson series
+**Past formats:** 8–18 hours in beginner and intermediate lesson series
 
 Tell us what your students can already code and how long each lesson slot is. If you're moving a class on from blocks, we can build on familiar ideas like loops. If your school limits software installs, let us know so we can discuss the setup.
 

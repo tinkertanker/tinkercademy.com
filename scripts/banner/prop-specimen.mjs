@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import sharpMod from 'sharp';
-import { PROPS, STICKER_PROPS, PALETTE, setTheme } from './generate-banners.mjs';
+import { BUBBLE_ICONS, TASK_ICONS, PROPS, STICKER_PROPS, PALETTE, setTheme } from './generate-banners.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT_DIR = path.join(ROOT, 'public', 'images', 'banners');
@@ -37,14 +37,20 @@ const ITEMS = [
 	{ label: 'phone·chat', type: 'phone', screen: 'chat', w: 80 },
 	{ label: 'breadboard', type: 'breadboard', w: 190 },
 	{ label: 'gamepad', type: 'gamepad', w: 170 },
-	...['dots', 'code', 'zap', 'heart', 'question', 'bulb'].map((k) => ({
+	{ label: 'laptop·code+react', type: 'laptop', screen: 'code', logo: 'react', w: 200 },
+	{ label: 'browser·canvas+figma', type: 'browser', screen: 'canvas', logo: 'figma', w: 180 },
+	...['dots', ...Object.keys(BUBBLE_ICONS), ...Object.keys(TASK_ICONS)].map((k) => ({
 		label: `bubble·${k}`,
 		type: 'bubble',
 		kind: k,
 		w: 150,
 	})),
-	{ label: 'laptop·code+react', type: 'laptop', screen: 'code', logo: 'react', w: 200 },
-	{ label: 'browser·canvas+figma', type: 'browser', screen: 'canvas', logo: 'figma', w: 180 },
+	...Object.keys(TASK_ICONS).map((kind) => ({
+		label: `task-icon·${kind}`,
+		type: 'task-icon',
+		kind,
+		w: 110,
+	})),
 	{ label: 'terminal+copilot', type: 'terminal', logo: 'githubcopilot', w: 180 },
 	{ label: 'blocks', type: 'blocks', w: 130 },
 	{ label: 'mug', type: 'mug', w: 80 },

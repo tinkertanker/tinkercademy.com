@@ -25,10 +25,10 @@ const canonical = 'https://tinkercademy.com/individuals/';
 
 const heroImage = localiseFramerImage(page.hero_image ?? '');
 const heroBanner = getBannerAsset(heroImage);
-const heroTitle = page.hero_title ?? 'Self-directed learning opportunities';
+const heroTitle = page.hero_title ?? 'Learn to build with AI, code, and electronics';
 const heroLead =
 	page.hero_lead ??
-	'Stay ahead of disruptive technologies and drive digital transformation with our expert-led technical training courses.';
+	'Join a public course in AI agents or vibe coding, work through free micro:bit tutorials, or drop in to Tinker X on a Saturday.';
 
 const programmeTypes = [
 	{
@@ -52,7 +52,7 @@ const publicProgrammes = (await getProgrammesForSurface('individuals')).map((pro
 ---
 
 <ContentLayout
-	title="Courses for individuals — Tinkercademy"
+	title="AI, coding, and making courses for individuals — Tinkercademy"
 	description="Self-directed coding, making, and AI courses for curious learners. Work through micro:bit tutorials, join Tinker X, or pick from our public programmes."
 	canonical={canonical}
 	image={heroImage}

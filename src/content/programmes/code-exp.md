@@ -2,7 +2,7 @@
 title: "BrainHack CODE_EXP"
 subtitle: "From mobile app development to AI-assisted web apps, across six editions of DSTA’s BrainHack hackathon."
 heroImage: "/images/banners/code-exp-2025.webp"
-heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, jumping beside a code editor, a web page and a trophy, over a faded photo of a hackathon hall."
+heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, jumping beside a code editor, a web page and a trophy."
 audienceIds: ["students", "teachers"]
 domainIds: ["appdev", "webdev", "ai-engineering"]
 platformIds: ["react-native"]

@@ -1,10 +1,9 @@
 ---
 title: "Game Development with MakeCode Arcade"
 subtitle: "Code a 2D game, then hand over the controls"
+duration: "4–10 hours"
 heroImage: "/images/banners/game-development-with-makecode-arcade.webp"
 heroAlt: "T Krobot jumps beside a handheld game console and a trophy."
-heroPresentation: composite
-heroObjectPosition: "90% 50%"
 audienceIds: ["students", "teachers"]
 domainIds: ["gamedev", "cs"]
 platformIds: ["makecode-arcade"]
@@ -15,7 +14,7 @@ seoDescription: "A Singapore school workshop where students use MakeCode Arcade 
 fit:
   question: "Do students need Minecraft or coding experience?"
   answer: "No. MakeCode Arcade runs in a browser and doesn't use Minecraft. Beginners start with a guided game. Students who already know block coding can design their own rules or add another level."
-updatedAt: 2026-12-01
+updatedAt: 2026-12-09
 ---
 
 ## Course overview

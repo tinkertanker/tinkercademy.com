@@ -1,10 +1,10 @@
 ---
 title: "AI-Assisted Game Development"
 subtitle: "Build and playtest a browser game"
+heroLead: "Build a browser game with AI and put a classmate at the controls."
+duration: "3–4 hours (past workshops)"
 heroImage: "/images/banners/ai-assisted-game-development.webp"
 heroAlt: "T Krobot stands beside a browser game with platforms and a goal flag."
-heroPresentation: composite
-heroObjectPosition: "90% 50%"
 audienceIds: ["students", "teachers"]
 domainIds: ["gamedev", "ai-engineering"]
 platformIds: []

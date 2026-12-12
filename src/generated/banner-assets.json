@@ -13,8 +13,8 @@
       "foreground": "/images/banners/advanced-agentic-coding-with-claude-code-or-codex-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 624,
-      "foregroundHeight": 562,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -24,8 +24,8 @@
       "foreground": "/images/banners/agentic-ai-for-digital-builders-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 559,
-      "foregroundHeight": 547,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -35,24 +35,24 @@
       "foreground": "/images/banners/ai-assisted-game-development-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 847,
-      "foregroundHeight": 474
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/ai-assisted-web-development.webp": {
       "background": "/images/banners/ai-assisted-web-development-background.webp",
       "foreground": "/images/banners/ai-assisted-web-development-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 707,
-      "foregroundHeight": 505
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/build-for-mobile-with-react-native.webp": {
       "background": "/images/banners/build-for-mobile-with-react-native-background.webp",
       "foreground": "/images/banners/build-for-mobile-with-react-native-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 384,
-      "foregroundHeight": 261,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -62,8 +62,8 @@
       "foreground": "/images/banners/certificate-in-technology-foundations-harnessing-the-power-of-internet-of-things-and-creative-digital-making-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 544,
-      "foregroundHeight": 360,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -73,8 +73,8 @@
       "foreground": "/images/banners/certificate-in-technology-foundations-unleash-the-potential-of-blockchain-technology-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 566,
-      "foregroundHeight": 386,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -84,24 +84,24 @@
       "foreground": "/images/banners/code-exp-2025-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 982,
-      "foregroundHeight": 490
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/code-for-fun-ai-workshop.webp": {
       "background": "/images/banners/code-for-fun-ai-workshop-background.webp",
       "foreground": "/images/banners/code-for-fun-ai-workshop-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 895,
-      "foregroundHeight": 474
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/code-for-fun-baseline-workshop.webp": {
       "background": "/images/banners/code-for-fun-baseline-workshop-background.webp",
       "foreground": "/images/banners/code-for-fun-baseline-workshop-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 927,
-      "foregroundHeight": 474
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/contact-us.webp": {
       "background": "/images/banners/contact-us-background.webp",
@@ -143,16 +143,16 @@
       "foreground": "/images/banners/creative-coding-with-p5js-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 874,
-      "foregroundHeight": 485
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/digital-making-with-micro-bit-iot.webp": {
       "background": "/images/banners/digital-making-with-micro-bit-iot-background.webp",
       "foreground": "/images/banners/digital-making-with-micro-bit-iot-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 480,
-      "foregroundHeight": 250,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -162,8 +162,8 @@
       "foreground": "/images/banners/drone-coding-for-schools-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 706,
-      "foregroundHeight": 505
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/flagship-code-for-fun.webp": {
       "background": "/images/banners/flagship-code-for-fun-background.webp",
@@ -194,8 +194,8 @@
       "foreground": "/images/banners/game-development-with-makecode-arcade-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 872,
-      "foregroundHeight": 670
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/home.webp": {
       "background": "/images/banners/home-background.webp",
@@ -210,16 +210,16 @@
       "foreground": "/images/banners/imda-apple-2025-a-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 927,
-      "foregroundHeight": 474
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/imda-apple-2025-c.webp": {
       "background": "/images/banners/imda-apple-2025-c-background.webp",
       "foreground": "/images/banners/imda-apple-2025-c-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 907,
-      "foregroundHeight": 474
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/imda-apple-2027-tracka-pri.webp": {
       "background": "/images/banners/imda-apple-2027-tracka-pri-background.webp",
@@ -234,8 +234,8 @@
       "foreground": "/images/banners/imda-apple-2027-tracka-sec-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 927,
-      "foregroundHeight": 474
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/imda-apple-2027-trackb-pri.webp": {
       "background": "/images/banners/imda-apple-2027-trackb-pri-background.webp",
@@ -250,24 +250,24 @@
       "foreground": "/images/banners/imda-apple-2027-trackb-sec-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 901,
-      "foregroundHeight": 474
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/imda-canva-2027-sec.webp": {
       "background": "/images/banners/imda-canva-2027-sec-background.webp",
       "foreground": "/images/banners/imda-canva-2027-sec-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 765,
-      "foregroundHeight": 517
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/imda-figma-2025.webp": {
       "background": "/images/banners/imda-figma-2025-background.webp",
       "foreground": "/images/banners/imda-figma-2025-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 872,
-      "foregroundHeight": 525
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/imda-figma-2027-pri.webp": {
       "background": "/images/banners/imda-figma-2027-pri-background.webp",
@@ -282,40 +282,40 @@
       "foreground": "/images/banners/imda-figma-2027-sec-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 872,
-      "foregroundHeight": 525
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/imda-microbit-2025.webp": {
       "background": "/images/banners/imda-microbit-2025-background.webp",
       "foreground": "/images/banners/imda-microbit-2025-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 806,
-      "foregroundHeight": 527
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/imda-minecraft-2025.webp": {
       "background": "/images/banners/imda-minecraft-2025-background.webp",
       "foreground": "/images/banners/imda-minecraft-2025-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 823,
-      "foregroundHeight": 474
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/imda-phaser-2025.webp": {
       "background": "/images/banners/imda-phaser-2025-background.webp",
       "foreground": "/images/banners/imda-phaser-2025-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 927,
-      "foregroundHeight": 461
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/imda-unity-2025.webp": {
       "background": "/images/banners/imda-unity-2025-background.webp",
       "foreground": "/images/banners/imda-unity-2025-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 903,
-      "foregroundHeight": 474
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/individuals.webp": {
       "background": "/images/banners/individuals-background.webp",
@@ -338,8 +338,8 @@
       "foreground": "/images/banners/iotmaker-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 518,
-      "foregroundHeight": 189,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -349,8 +349,8 @@
       "foreground": "/images/banners/knowledge-powered-ai-with-chatgpt-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 543,
-      "foregroundHeight": 242,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -360,8 +360,8 @@
       "foreground": "/images/banners/mastering-the-web-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 580,
-      "foregroundHeight": 519,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -379,8 +379,8 @@
       "foreground": "/images/banners/microsoft-copilot-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 616,
-      "foregroundHeight": 505,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -390,24 +390,24 @@
       "foreground": "/images/banners/mobile-app-development-with-thunkable-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 864,
-      "foregroundHeight": 485
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/no-code-machine-learning.webp": {
       "background": "/images/banners/no-code-machine-learning-background.webp",
       "foreground": "/images/banners/no-code-machine-learning-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 844,
-      "foregroundHeight": 504
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/no-code-web-design-framer.webp": {
       "background": "/images/banners/no-code-web-design-framer-background.webp",
       "foreground": "/images/banners/no-code-web-design-framer-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 549,
-      "foregroundHeight": 388,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -417,16 +417,16 @@
       "foreground": "/images/banners/physical-computing-with-microbit-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 840,
-      "foregroundHeight": 520
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/professional-certificate-in-mobile-application-development.webp": {
       "background": "/images/banners/professional-certificate-in-mobile-application-development-background.webp",
       "foreground": "/images/banners/professional-certificate-in-mobile-application-development-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 584,
-      "foregroundHeight": 519,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -436,8 +436,8 @@
       "foreground": "/images/banners/professional-certificate-in-web-application-development-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 584,
-      "foregroundHeight": 505,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -458,8 +458,8 @@
       "foreground": "/images/banners/prompt-to-production-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 624,
-      "foregroundHeight": 403,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -469,16 +469,16 @@
       "foreground": "/images/banners/python-programming-for-schools-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 888,
-      "foregroundHeight": 474
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/ri-futurecreate-maker-programme-2025.webp": {
       "background": "/images/banners/ri-futurecreate-maker-programme-2025-background.webp",
       "foreground": "/images/banners/ri-futurecreate-maker-programme-2025-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 796,
-      "foregroundHeight": 474
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/schools.webp": {
       "background": "/images/banners/schools-background.webp",
@@ -501,8 +501,8 @@
       "foreground": "/images/banners/swift-accelerator-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 848,
-      "foregroundHeight": 441
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
     },
     "/images/banners/tinker-x.webp": {
       "background": "/images/banners/tinker-x-background.webp",
@@ -517,8 +517,8 @@
       "foreground": "/images/banners/unityarvr-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 509,
-      "foregroundHeight": 227,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -528,8 +528,8 @@
       "foreground": "/images/banners/vibe-coding-for-digital-builders-lovable-replit-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 549,
-      "foregroundHeight": 484,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896
@@ -539,8 +539,19 @@
       "foreground": "/images/banners/vibe-coding-for-digital-builders-foreground.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
-      "foregroundWidth": 304,
-      "foregroundHeight": 308,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
+      "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
+      "stampWidth": 896,
+      "stampHeight": 896
+    },
+    "/images/banners/working-with-your-first-ai-agent.webp": {
+      "background": "/images/banners/working-with-your-first-ai-agent-background.webp",
+      "foreground": "/images/banners/working-with-your-first-ai-agent-foreground.webp",
+      "backgroundWidth": 1600,
+      "backgroundHeight": 900,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960,
       "stamp": "/images/logos/tinkertanker-primary-icon-dark.png",
       "stampWidth": 896,
       "stampHeight": 896

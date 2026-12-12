@@ -4,7 +4,7 @@ Static Astro site (no backend, no database). Production is a Cloudflare Worker s
 
 ## Checks and tooling
 
-- Node.js >= 22.12.0 and the pnpm version pinned in `package.json` are required. Normal dev/build work needs no environment variables.
+- Use the Node.js minimum and pnpm version in `package.json`. Normal dev/build work needs no environment variables.
 - `pnpm run check` should report zero errors and zero warnings (a few async-function hints remain).
 - `pnpm run check:links` runs after a build and fails on broken internal links or redirect targets. `pnpm run check:freshness` exits 1 if any live course has no `updatedAt` or one older than 90 days.
 - `pnpm run test:seo` needs a production build first: `SITE_URL=https://tinkercademy.com pnpm run build`. A default (staging) build correctly emits `Disallow: /`, which fails the production robots assertion.

@@ -12,15 +12,16 @@ signUpLabel: "Enquire now"
 signUpUrl: "https://form.jotform.com/232050520776450"
 seoTitle: "Prompt to Production - Tinkercademy"
 seoDescription: "A public 2-day workshop. Learn the terminal, Git, and Claude or Codex, then ship a web app to GitHub and a live URL."
-heroAlt: "Illustration of an AI terminal window next to a GitHub pull request being merged, over a faded photo of a workshop."
-location: "CT Hub 2, 114 Lavender Street, Singapore"
+heroAlt: "Illustration of an AI terminal window next to a GitHub pull request being merged."
+location: "At your office, or at our campus at CT Hub 2, 114 Lavender Street"
+locationShort: "Your office or our campus"
 courseMode: onsite
 fit:
   question: "Should I take Prompt to Production or Vibe Coding for Digital Builders?"
   answer: "Take Prompt to Production if you've already built something with ChatGPT, Gemini, Lovable, or a similar tool and want to work the way engineers do: in the terminal, with Git and GitHub pull requests, shipping a web app to a live URL with Claude or Codex. If you haven't used an AI building tool yet, start with Vibe Coding for Digital Builders. If you already use the terminal and GitHub every day, skip ahead to Agentic Engineering."
   compare: ["vibe-coding-for-digital-builders", "agentic-engineering-with-claude-code-or-codex"]
 publishedAt: 2026-08-15
-updatedAt: 2026-10-20
+updatedAt: 2026-12-09
 ---
 
 ## Course overview
@@ -45,4 +46,4 @@ updatedAt: 2026-10-20
 
 ## Details
 
-<p><strong>Dates and Times</strong>: 2 days. Write in to enquire.</p><p><strong>Location</strong>: CT Hub 2, 114 Lavender Street.</p><p><strong>Requirements</strong>: Bring your own laptop. Windows, Mac, or Linux. We use VS Code or Cursor with Claude or Codex.</p><p><strong>Prerequisites</strong>: You've used ChatGPT, Gemini, Lovable, or any vibe coding tool. If you haven't, you'd want to take <a href="/programmes/vibe-coding-for-digital-builders/"><em>Vibe Coding for Digital Builders</em></a>. If you're already familiar with terminal and GitHub, please try <a href="/programmes/agentic-engineering-with-claude-code-or-codex/"><em>Agentic Engineering</em></a>.</p><p><strong>Fees</strong>: Write in to enquire.</p>
+<p><strong>Dates and Times</strong>: 2 days. Write in to enquire.</p><p><strong>Location</strong>: At your office, or at our campus at CT Hub 2, 114 Lavender Street.</p><p><strong>Requirements</strong>: Bring your own laptop. Windows, Mac, or Linux. We use VS Code or Cursor with Claude or Codex.</p><p><strong>Prerequisites</strong>: You've used ChatGPT, Gemini, Lovable, or any vibe coding tool. If you haven't, you'd want to take <a href="/programmes/vibe-coding-for-digital-builders/"><em>Vibe Coding for Digital Builders</em></a>. If you're already familiar with terminal and GitHub, please try <a href="/programmes/agentic-engineering-with-claude-code-or-codex/"><em>Agentic Engineering</em></a>.</p><p><strong>Fees</strong>: Write in to enquire.</p>

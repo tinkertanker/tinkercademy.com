@@ -18,11 +18,8 @@ const programmes = defineCollection({
 		heroImage: z.string().min(1),
 		// Describes the banner for screen readers and AI agents; falls back to "<title> programme banner".
 		heroAlt: z.string().min(1).optional(),
-		heroPresentation: z.literal('composite').optional(),
-		heroObjectPosition: z
-			.string()
-			.regex(/^\d{1,3}(?:\.\d+)?%\s+\d{1,3}(?:\.\d+)?%$/, 'Use a CSS object-position pair such as 50% 15%')
-			.optional(),
+		// One line under the hero title, shown instead of the duration.
+		heroLead: z.string().min(1).optional(),
 		audienceIds: z.array(z.enum(audienceIds)).min(1),
 		domainIds: z.array(z.enum(domainIds)).min(1),
 		platformIds: z.array(z.enum(platformIds)),
@@ -66,13 +63,22 @@ const programmes = defineCollection({
 			.object({
 				amount: z.number().nonnegative(),
 				basis: z.string().min(1),
+				// Short one-line fee for the meta bar, always carrying its unit
+				// (e.g. "$1,120 per participant, before GST"). Never parsed from
+				// `basis`; the full tiers, rates and invoicing stay in Details.
+				label: z.string().min(1).optional(),
 			})
 			.optional(),
 		location: z.string().min(1).optional(),
+		// Short one-line location for the meta bar (e.g. "Your office or our campus").
+		locationShort: z.string().min(1).optional(),
 		courseMode: z.enum(['onsite', 'online', 'blended']).optional(),
 		sessions: z.array(z.object({ start: z.coerce.date(), end: z.coerce.date() })).optional(),
 		seoTitle: z.string().min(1).optional(),
 		seoDescription: z.string().min(1).optional(),
+		// Quotes about this programme only, shown instead of the shared set in
+		// src/data/testimonials.json. Same conventions; `source` is never rendered.
+		quotes: z.array(z.object({ quote: z.string().min(1), source: z.string().min(1) })).min(1).optional(),
 	}),
 });
 

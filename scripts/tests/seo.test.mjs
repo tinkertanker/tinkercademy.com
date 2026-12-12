@@ -7,6 +7,88 @@ import { parse } from 'yaml';
 const read = (path) => readFile(new URL(`../../dist/${path}`, import.meta.url), 'utf8');
 const schemas = ($) => $('script[type="application/ld+json"]').toArray().map((el) => JSON.parse($(el).text()));
 
+test('corporate examples use the applicable workshop rates for 15 people', async () => {
+	const $ = load(await read('professionals/index.html'));
+	const examples = $('.comparison tbody tr').toArray().map((row) => $(row).find('td').toArray().map((cell) => $(cell).text()));
+	assert.deepEqual(examples, [
+		['½ day', 'Flat fee', '$3,500'],
+		['1 day', 'Flat fee', '$6,000'],
+		['2 days', '$1,120 per person', '$16,800'],
+		['3 days', '$1,380 per person', '$20,700'],
+		['2 days', '$750 per person', '$11,250'],
+		['2 days', '$1,780 per person', '$26,700'],
+	]);
+	const [agent, workflows, vibe, engineering] = await Promise.all(
+		$('.comparison tbody a').toArray().map((link) => read(`${$(link).attr('href').slice(1)}index.md`)),
+	);
+	assert.match(agent, /\| \*\*½ day\*\* \| \*\*1 day\*\* \|/);
+	assert.ok(agent.includes('| Up to 25 | $3,500 | $6,000 |'));
+	assert.ok(workflows.includes('| 2 days | $1,120 |'));
+	assert.ok(workflows.includes('| 3 days | $1,380 |'));
+	assert.ok(vibe.includes('Duration: 2 days'));
+	assert.ok(vibe.includes('| 12 to 15 | $750 |'));
+	assert.ok(vibe.includes('| 16 or more | $650 |'));
+	assert.ok(engineering.includes('Duration: 2 days'));
+	assert.ok(engineering.includes('$1,780 per participant (minimum 10 to start)'));
+});
+
+test('search titles preserve authored topics instead of clipping them to a character ceiling', async () => {
+	const titles = {
+		'programmes/build-for-mobile-with-react-native': 'React Native App Development — Tinkercademy',
+		'programmes/certificate-in-technology-foundations-harnessing-the-power-of-internet-of-things-and-creative-digital-making': 'IoT and Creative Digital Making (SMU Academy) — Tinkercademy',
+		'programmes/certificate-in-technology-foundations-unleash-the-potential-of-blockchain-technology': 'Blockchain Foundations (SMU Academy) — Tinkercademy',
+		'programmes/imda-apple-2027-tracka': 'App Design and Prototyping (Apple Track A) — Tinkercademy',
+		'programmes/imda-apple-2027-trackb': 'Swift App Development (Apple Track B) — Tinkercademy',
+		'programmes/imda-canva-2027': 'AI Product Design with Canva Code — Tinkercademy',
+		'programmes/imda-figma-2027': 'UI/UX Design with Figma — Tinkercademy',
+		'programmes/imda-minecraft-2025': 'MakeCode Arcade and Minecraft Game Development — Tinkercademy',
+		'programmes/iotmaker': '3D Printing and IoT: Digital Maker — Tinkercademy',
+		'programmes/mastering-the-web': 'Full-Stack Web Development — Tinkercademy',
+		'programmes/unityarvr': 'Unity for AR/VR: Enter the Metaverse — Tinkercademy',
+		'tutorials/access-denied-a-door-entry-tutorial': 'micro:bit Door Entry Alarm — Tinkercademy tutorials',
+		'tutorials/build-your-own-micro-bit-security-door': 'micro:bit Keypad Security Door — Tinkercademy tutorials',
+		'tutorials/micropython': 'MicroPython Projects for micro:bit — Tinkercademy tutorials',
+		'tutorials/micropythoncomponents': 'MicroPython: Tinker Kit Components — Tinkercademy tutorials',
+		'articles/create-a-landing-page-that-performs-great': 'GenAI Productivity & Training in Singapore — Tinkercademy',
+		'articles/space-launch-system-strategies-corporate-learning': 'Corporate Learning: Lessons from Space Launch — Tinkercademy',
+	};
+	for (const [path, title] of Object.entries(titles)) {
+		const $ = load(await read(`${path}/index.html`));
+		assert.equal($('title').text(), title, path);
+		assert.equal($('meta[property="og:title"]').attr('content'), title, path);
+		assert.equal($('meta[name="twitter:title"]').attr('content'), title, path);
+		assert.equal($('link[rel="canonical"]').attr('href'), `https://tinkercademy.com/${path}/`);
+	}
+	const dist = new URL('../../dist/', import.meta.url);
+	for (const section of ['programmes', 'tutorials', 'articles']) {
+		for (const slug of await readdir(new URL(`${section}/`, dist))) {
+			const html = await read(`${section}/${slug}/index.html`).catch(() => null);
+			if (html) assert.ok(!load(html)('title').text().includes('…'), `${section}/${slug}: clipped title`);
+		}
+	}
+});
+
+test('tutorials link to the current school workshop that matches their project', async () => {
+	const tutorials = JSON.parse(await readFile(new URL('../../src/data/pages/tutorials.json', import.meta.url), 'utf8'));
+	const python = new Set(['micro-bit-flappy-bird-game', 'micro-bit-snake-game']);
+	assert.equal(tutorials.length, 24);
+	for (const tutorial of tutorials) {
+		const $ = load(await read(`tutorials/${tutorial.slug}/index.html`));
+		const links = $('main a[href^="/programmes/"]');
+		assert.equal($('h1').text(), tutorial.title, 'visible tutorial name stays intact');
+		if (tutorial.slug === 'µ-remorse') {
+			assert.equal(links.length, 0, 'no school workshop continues a C/C++ command-line project');
+			continue;
+		}
+		const slug = python.has(tutorial.slug) ? 'python-programming-for-schools' : 'physical-computing-with-microbit';
+		assert.equal(links.length, 1, tutorial.slug);
+		assert.equal(links.attr('href'), `/programmes/${slug}/`, tutorial.slug);
+		const destination = load(await read(`programmes/${slug}/index.html`));
+		assert.equal(links.text(), destination('h1').text(), tutorial.slug);
+		assert.ok($('[aria-labelledby="related-programme-heading"]').text().includes(tutorial.related_programme.context), tutorial.slug);
+	}
+});
+
 test('mascot social previews retain a static fallback and limit video to the homepage', async () => {
 	const image = 'https://tinkercademy.com/images/social/tinkercademy-v1.jpg';
 	const video = 'https://tinkercademy.com/videos/tinkercademy-v1.mp4';
@@ -126,8 +208,8 @@ test('programme Markdown alternatives preserve content and are discoverable', as
 		assert.ok(llms.includes(`${canonical}index.md`), slug);
 	}
 	const workflows = await read('programmes/agentic-workflows-for-businesses/index.md');
-	assert.match(workflows, /### Day 2: Build a reusable agent toolkit/);
-	assert.match(workflows, /\*\*Fees\*\*: \$1,380/);
+	assert.match(workflows, /### Day 2: Redesign, build, and test/);
+	assert.match(workflows, /\| 3-day course \(with business process consultations and capstone\) \| 3 days \| \$1,380 \|/);
 	assert.doesNotMatch(workflows, /S\$500|S\$960/);
 	assert.match(workflows, /\(https:\/\/tinkercademy.com\/programmes\/vibe-coding-for-digital-builders\/\)/);
 	const microbit = await read('programmes/imda-microbit-2025/index.md');
@@ -262,29 +344,20 @@ test('SMU course enquiries go directly to SMU without Tinkercademy lead collecti
 	assert.ok(control('a[href="mailto:hello@tk.sg"]').length > 0);
 });
 
-test('Arcade and Thunkable render and preload the composite as their programme hero', async () => {
-	for (const slug of ['game-development-with-makecode-arcade', 'mobile-app-development-with-thunkable']) {
+test('programme heroes preload the movable illustration and share the full card image', async () => {
+	for (const slug of [
+		'game-development-with-makecode-arcade',
+		'mobile-app-development-with-thunkable',
+		'creative-coding-with-p5js',
+		'working-with-your-first-ai-agent',
+	]) {
 		const $ = load(await read(`programmes/${slug}/index.html`));
-		const hero = $('.prog-hero img');
-		const src = hero.attr('src');
-		const original = `/images/banners/${slug}.webp`;
-		const srcset = hero.attr('srcset');
-		assert.equal(hero.length, 1);
-		if (srcset) {
-			const candidates = srcset.split(',').map((candidate) => candidate.trim().split(/\s+/)[0]);
-			const variant = new RegExp(`^/images/responsive/banners-${slug}-\\d+\\.webp$`);
-			assert.ok(candidates.includes(original));
-			assert.ok(candidates.includes(src));
-			assert.ok(candidates.every((candidate) => candidate === original || variant.test(candidate)));
-		} else {
-			assert.equal(src, original);
-		}
+		const src = `/images/banners/${slug}-foreground.webp`;
+		const hero = $('.prog-hero .banner-layers__foreground');
+		assert.equal(hero.attr('src'), src);
 		assert.equal(hero.attr('decoding'), 'sync');
-		assert.equal($('.prog-hero .banner-layers').length, 0);
-		const preload = $(`link[rel="preload"][as="image"][href="${src}"]`);
-		assert.equal(preload.length, 1);
-		assert.equal(preload.attr('imagesrcset'), srcset);
-		assert.equal(preload.attr('imagesizes'), hero.attr('sizes'));
+		assert.equal($(`link[rel="preload"][as="image"][href="${src}"]`).length, 1);
+		assert.equal($('meta[property="og:image"]').attr('content'), `https://tinkercademy.com/images/banners/${slug}.webp`);
 	}
 });
 

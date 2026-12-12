@@ -54,6 +54,20 @@ export const openSourceTools: OpenSourceTool[] = [
 		primaryHref: 'https://widgets.tk.sg',
 	},
 	{
+		name: 'Tapplet',
+		tagline: 'Create tiny interactive applets for any lesson.',
+		description:
+			'Tapplet Studio is an iPad app for making tapplets: small, self-contained quizzes, games and simulations that students open from one link. Start from a reviewed example, a ready-made plan or a few guided questions, try the result in the preview, ask for changes, then publish an unlisted link with a QR code. Students never need an account.',
+		handyFor: 'Teachers who want a quick interactive activity for their next lesson.',
+		image: '/images/open-source/tapplet.jpg',
+		platform: 'iPad',
+		builtWith: 'SwiftUI',
+		access: 'Download',
+		repoUrl: 'https://github.com/tinkertanker/tapplet',
+		primaryLabel: 'Join the iPad beta',
+		primaryHref: 'https://tapplet.tk.sg',
+	},
+	{
 		name: 'Vibbit',
 		tagline: 'Vibe-code your micro:bit: describe it in English, get working MakeCode.',
 		description:
@@ -80,6 +94,20 @@ export const openSourceTools: OpenSourceTool[] = [
 		repoUrl: 'https://github.com/tinkertanker/bamboobot-cert-generator',
 		primaryLabel: 'Open bamboobot.tk.sg',
 		primaryHref: 'https://bamboobot.tk.sg',
+	},
+	{
+		name: 'Product Pal',
+		tagline: 'A product-thinking clinic for hackathon teams, before anyone writes code.',
+		description:
+			"Teams join with a workshop code and take one idea through five screens: who hurts, why, one success metric, the riskiest assumption, and what the user sees in their first two minutes. An AI coach asks questions instead of filling in the boxes, then helps turn the answers into a product brief and build prompt for Claude Code, Codex, Cursor or Lovable. Facilitators can follow everyone's progress live. Adapted from Metaskills Institute (metaskills.sg).",
+		handyFor: 'Hackathon facilitators and the teams they mentor.',
+		image: '/images/open-source/product-pal.jpg',
+		platform: 'Web',
+		builtWith: 'React',
+		access: 'Hosted',
+		repoUrl: 'https://github.com/tinkertanker/product-pal',
+		primaryLabel: 'Open product-pal.tk.sg',
+		primaryHref: 'https://product-pal.tk.sg',
 	},
 	{
 		name: 'code.tk.sg',
