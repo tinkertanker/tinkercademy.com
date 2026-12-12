@@ -7,6 +7,28 @@ import { parse } from 'yaml';
 const read = (path) => readFile(new URL(`../../dist/${path}`, import.meta.url), 'utf8');
 const schemas = ($) => $('script[type="application/ld+json"]').toArray().map((el) => JSON.parse($(el).text()));
 
+test('corporate examples use the applicable workshop rates for 15 people', async () => {
+	const $ = load(await read('professionals/index.html'));
+	const examples = $('.comparison tbody tr').toArray().map((row) => $(row).find('td').toArray().map((cell) => $(cell).text()));
+	assert.deepEqual(examples, [
+		['½ day', 'Flat fee', '$3,500'],
+		['1 day', 'Flat fee', '$6,000'],
+		['2 days', '$1,120 per person', '$16,800'],
+		['3 days', '$1,380 per person', '$20,700'],
+		['2 days', '$750 per person', '$11,250'],
+		['2 days', '$1,780 per person', '$26,700'],
+	]);
+	for (const group of $('.comparison tbody').toArray()) {
+		const href = $(group).find('a').attr('href');
+		const details = await read(`${href.slice(1)}index.md`);
+		for (const row of $(group).find('tr').toArray()) {
+			const rate = $(row).find('td').eq(1).text();
+			const price = rate === 'Flat fee' ? $(row).find('td').last().text() : rate.split(' ')[0];
+			assert.ok(details.includes(price), `${href} missing ${price}`);
+		}
+	}
+});
+
 test('search titles preserve authored topics instead of clipping them to a character ceiling', async () => {
 	const titles = {
 		'programmes/build-for-mobile-with-react-native': 'React Native App Development — Tinkercademy',
