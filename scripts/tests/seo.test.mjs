@@ -18,15 +18,18 @@ test('corporate examples use the applicable workshop rates for 15 people', async
 		['2 days', '$750 per person', '$11,250'],
 		['2 days', '$1,780 per person', '$26,700'],
 	]);
-	for (const group of $('.comparison tbody').toArray()) {
-		const href = $(group).find('a').attr('href');
-		const details = await read(`${href.slice(1)}index.md`);
-		for (const row of $(group).find('tr').toArray()) {
-			const rate = $(row).find('td').eq(1).text();
-			const price = rate === 'Flat fee' ? $(row).find('td').last().text() : rate.split(' ')[0];
-			assert.ok(details.includes(price), `${href} missing ${price}`);
-		}
-	}
+	const [agent, workflows, vibe, engineering] = await Promise.all(
+		$('.comparison tbody a').toArray().map((link) => read(`${$(link).attr('href').slice(1)}index.md`)),
+	);
+	assert.match(agent, /\| \*\*½ day\*\* \| \*\*1 day\*\* \|/);
+	assert.ok(agent.includes('| Up to 25 | $3,500 | $6,000 |'));
+	assert.ok(workflows.includes('| 2 days | $1,120 |'));
+	assert.ok(workflows.includes('| 3 days | $1,380 |'));
+	assert.ok(vibe.includes('Duration: 2 days'));
+	assert.ok(vibe.includes('| 12 to 15 | $750 |'));
+	assert.ok(vibe.includes('| 16 or more | $650 |'));
+	assert.ok(engineering.includes('Duration: 2 days'));
+	assert.ok(engineering.includes('$1,780 per participant (minimum 10 to start)'));
 });
 
 test('search titles preserve authored topics instead of clipping them to a character ceiling', async () => {
