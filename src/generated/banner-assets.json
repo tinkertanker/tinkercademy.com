@@ -30,6 +30,22 @@
       "stampWidth": 896,
       "stampHeight": 896
     },
+    "/images/banners/ai-assisted-game-development.webp": {
+      "background": "/images/banners/ai-assisted-game-development-background.webp",
+      "foreground": "/images/banners/ai-assisted-game-development-foreground.webp",
+      "backgroundWidth": 1600,
+      "backgroundHeight": 900,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
+    },
+    "/images/banners/ai-assisted-web-development.webp": {
+      "background": "/images/banners/ai-assisted-web-development-background.webp",
+      "foreground": "/images/banners/ai-assisted-web-development-foreground.webp",
+      "backgroundWidth": 1600,
+      "backgroundHeight": 900,
+      "foregroundWidth": 1360,
+      "foregroundHeight": 960
+    },
     "/images/banners/build-for-mobile-with-react-native.webp": {
       "background": "/images/banners/build-for-mobile-with-react-native-background.webp",
       "foreground": "/images/banners/build-for-mobile-with-react-native-foreground.webp",
