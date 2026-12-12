@@ -16,7 +16,7 @@ primaryCta:
   url: "https://www.imda.gov.sg/how-we-can-help/infocomm-media-clubs/learn-roadmaps"
 seoTitle: "App Design and Prototyping (Apple Track A) — Tinkercademy"
 seoDescription: "An IMDA LEARN Roadmaps 2027 course for primary, secondary, and JC Infocomm Clubs. Students design and present a clickable app prototype on iPad."
-heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, pointing at a laptop and an iPad showing app prototype screens, over a faded photo of secondary school students in class."
+heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, pointing at a laptop and an iPad showing app prototype screens."
 location: "At your school in Singapore"
 courseMode: onsite
 fit:

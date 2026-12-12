@@ -11,7 +11,7 @@ weight: 93
 signUpLabel: "Enquire now"
 signUpUrl: "https://form.jotform.com/232050520776450"
 seoTitle: "React Native App Development — Tinkercademy"
-heroAlt: "Illustration of a laptop running code, wired to a phone showing an app, over a faded photo of a React Native class."
+heroAlt: "Illustration of a laptop running code, wired to a phone showing an app."
 fee:
   amount: 1600
   basis: "Per participant for an individual sign-up, before 9% GST"

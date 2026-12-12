@@ -319,29 +319,20 @@ test('SMU course enquiries go directly to SMU without Tinkercademy lead collecti
 	assert.ok(control('a[href="mailto:hello@tk.sg"]').length > 0);
 });
 
-test('Arcade and Thunkable render and preload the composite as their programme hero', async () => {
-	for (const slug of ['game-development-with-makecode-arcade', 'mobile-app-development-with-thunkable']) {
+test('programme heroes preload the movable illustration and share the full card image', async () => {
+	for (const slug of [
+		'game-development-with-makecode-arcade',
+		'mobile-app-development-with-thunkable',
+		'creative-coding-with-p5js',
+		'working-with-your-first-ai-agent',
+	]) {
 		const $ = load(await read(`programmes/${slug}/index.html`));
-		const hero = $('.prog-hero img');
-		const src = hero.attr('src');
-		const original = `/images/banners/${slug}.webp`;
-		const srcset = hero.attr('srcset');
-		assert.equal(hero.length, 1);
-		if (srcset) {
-			const candidates = srcset.split(',').map((candidate) => candidate.trim().split(/\s+/)[0]);
-			const variant = new RegExp(`^/images/responsive/banners-${slug}-\\d+\\.webp$`);
-			assert.ok(candidates.includes(original));
-			assert.ok(candidates.includes(src));
-			assert.ok(candidates.every((candidate) => candidate === original || variant.test(candidate)));
-		} else {
-			assert.equal(src, original);
-		}
+		const src = `/images/banners/${slug}-foreground.webp`;
+		const hero = $('.prog-hero .banner-layers__foreground');
+		assert.equal(hero.attr('src'), src);
 		assert.equal(hero.attr('decoding'), 'sync');
-		assert.equal($('.prog-hero .banner-layers').length, 0);
-		const preload = $(`link[rel="preload"][as="image"][href="${src}"]`);
-		assert.equal(preload.length, 1);
-		assert.equal(preload.attr('imagesrcset'), srcset);
-		assert.equal(preload.attr('imagesizes'), hero.attr('sizes'));
+		assert.equal($(`link[rel="preload"][as="image"][href="${src}"]`).length, 1);
+		assert.equal($('meta[property="og:image"]').attr('content'), `https://tinkercademy.com/images/banners/${slug}.webp`);
 	}
 });
 

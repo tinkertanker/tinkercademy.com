@@ -4,8 +4,6 @@ subtitle: "Make interactive sketches inspired by The Nature of Code"
 duration: "Two levels, 30 hours each"
 heroImage: "/images/banners/creative-coding-with-p5js.webp"
 heroAlt: "T Krobot gestures towards a laptop displaying a drawing canvas."
-heroPresentation: composite
-heroObjectPosition: "90% 50%"
 audienceIds: ["students", "teachers"]
 domainIds: ["cs"]
 platformIds: ["p5js", "javascript"]

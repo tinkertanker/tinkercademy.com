@@ -10,7 +10,6 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
 import { getBannerAsset } from '../../lib/banner-assets';
 import { createProgrammeFilterHref } from '../../lib/programme-filters.ts';
 import { getAllProgrammes, getProgrammeBySlug } from '../../lib/programmes.ts';
-import { getResponsiveImage } from '../../lib/responsive-images.js';
 import { clipDescription, serializeJsonLd } from '../../lib/seo.ts';
 
 export async function getStaticPaths() {
@@ -59,16 +58,6 @@ const isTechnologyFoundationsCertificate = programme.title.startsWith(certificat
 const heroTitle = isTechnologyFoundationsCertificate
 	? programme.title.slice(certificateTitlePrefix.length).trim()
 	: programme.title;
-const professionalMobileContentTop: Record<string, string> = {
-	'agentic-engineering-with-claude-code-or-codex': '255px',
-	'mastering-the-web': '255px',
-	'microsoft-copilot': '250px',
-	'no-code-web-design-framer': '230px',
-	'professional-certificate-in-mobile-application-development': '255px',
-	'professional-certificate-in-web-application-development': '255px',
-	'vibe-coding-for-digital-builders': '240px',
-	'vibe-coding-for-digital-builders-lovable-replit': '255px',
-};
 const typeLabel =
 	programme.entry.data.typeLabel ?? (
 		programme.courseType === 'public'
@@ -160,18 +149,8 @@ const seriesCourses = programme.series
 			}))
 	: [];
 
-const heroResponsive = getResponsiveImage(programme.heroImage);
-const useCompositeHero = programme.entry.data.heroPresentation === 'composite';
-const heroBanner = useCompositeHero ? null : getBannerAsset(programme.heroImage);
-const heroObjectPosition = programme.entry.data.heroObjectPosition;
+const heroBanner = getBannerAsset(programme.heroImage);
 const heroAlt = programme.entry.data.heroAlt ?? `${programme.title} programme banner`;
-const heroPreload = heroBanner
-	? { src: heroBanner.background }
-	: heroResponsive
-		? { src: heroResponsive.src, srcset: heroResponsive.srcset, sizes: '100vw' }
-		: useCompositeHero && programme.heroImage
-			? { src: programme.heroImage }
-			: null;
 
 const fitCompare = fit?.compare?.length
 	? await Promise.all(
@@ -214,34 +193,13 @@ const breadcrumbSchema = {
 	canonical={canonical}
 	alternateMarkdown={`${canonical}index.md`}
 	image={programme.heroImage ?? undefined}
-	preloadHero={heroPreload}
+	preloadHero={heroBanner ? { src: heroBanner.foreground } : null}
 	externalEnquiries={externalEnquiries}
 >
-	{/* ════════ Hero: full-bleed image with dark overlay + text ════════ */}
-	<section
-		class="prog-hero"
-		style={professionalMobileContentTop[programme.slug]
-			? `--prog-hero-mobile-content-top: ${professionalMobileContentTop[programme.slug]}; --banner-foreground-mobile-max-height: 214px`
-			: undefined}
-	>
-		{heroBanner ? (
-			<BannerLayers src={programme.heroImage} alt={programme.title} description={heroAlt} />
-		) : programme.heroImage ? (
-			<img
-				class="prog-hero__bg"
-				style={heroObjectPosition ? `--prog-hero-object-position: ${heroObjectPosition}` : undefined}
-				src={heroResponsive?.src ?? programme.heroImage}
-				srcset={heroResponsive?.srcset}
-				sizes={heroResponsive?.srcset ? '100vw' : undefined}
-				width={heroResponsive?.width}
-				height={heroResponsive?.height}
-				alt={heroAlt}
-				loading="eager"
-				fetchpriority="high"
-				decoding={useCompositeHero ? 'sync' : 'async'}
-			/>
-		) : null}
-		<div class="prog-hero__overlay" />
+	<section class="prog-hero">
+		{programme.heroImage && (
+			<BannerLayers src={programme.heroImage} alt={programme.title} description={heroAlt} priority="foreground" />
+		)}
 		<div class="prog-hero__text shell">
 			{isTechnologyFoundationsCertificate && (
 				<p class="prog-hero__eyebrow">{certificateEyebrow}</p>
@@ -451,32 +409,27 @@ const breadcrumbSchema = {
 		width: 100%;
 		min-height: 480px;
 		display: flex;
-		align-items: flex-end;
+		align-items: center;
 		overflow: hidden;
-		background: #161111;
+		background: #111c38;
 	}
 
-	.prog-hero__bg {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: var(--prog-hero-object-position, 50% 30%);
-		z-index: 0;
+	.prog-hero :global(.banner-layers__foreground) {
+		inset: 50% max(0px, (100% - 1360px) / 2) auto auto;
+		transform: translateY(-50%);
+		width: min(52vw, 680px);
+		height: auto;
+		max-width: none;
 	}
 
-	.prog-hero__overlay {
-		position: absolute;
-		inset: 0;
-		background: var(--hero-desktop-scrim);
-		z-index: 1;
+	.prog-hero :global(.banner-layers__stamp) {
+		width: 58px;
 	}
 
 	.prog-hero__text {
 		position: relative;
 		z-index: 2;
-		padding-top: 100px;
+		padding-top: 48px;
 		padding-bottom: 48px;
 	}
 
@@ -499,7 +452,8 @@ const breadcrumbSchema = {
 		line-height: 1.05;
 		color: #fff;
 		margin: 0;
-		max-width: var(--hero-title-max-width);
+		max-width: min(45%, 32rem);
+		overflow-wrap: anywhere;
 		text-shadow: var(--hero-title-glow);
 	}
 
@@ -509,12 +463,13 @@ const breadcrumbSchema = {
 		font-size: 1rem;
 		font-weight: 400;
 		color: rgba(255, 255, 255, 0.88);
-		max-width: 30rem;
+		max-width: min(45%, 30rem);
 	}
 
 	.prog-hero__actions {
 		display: flex;
 		flex-wrap: wrap;
+		max-width: 45%;
 		gap: 0.75rem;
 		margin-top: 1rem;
 	}
@@ -961,15 +916,30 @@ const breadcrumbSchema = {
 	/* ─── Responsive ───────────────────────────────────────── */
 	@media (max-width: 809px) {
 		.prog-hero {
-			min-height: var(--hero-mobile-min-height);
+			--art-width: min(100vw, 390px);
+			min-height: 0;
 		}
 
-		.prog-hero__overlay {
-			background: var(--hero-mobile-scrim);
+		.prog-hero :global(.banner-layers__foreground) {
+			inset: 0 auto auto 50%;
+			transform: translateX(-50%);
+			width: var(--art-width);
+			max-height: none;
+		}
+
+		.prog-hero :global(.banner-layers__stamp) {
+			inset: 16px 16px auto auto;
+			width: 40px;
+		}
+
+		.prog-hero__title,
+		.prog-hero__duration,
+		.prog-hero__actions {
+			max-width: 100%;
 		}
 
 		.prog-hero__text {
-			padding-top: var(--prog-hero-mobile-content-top, var(--hero-mobile-content-top));
+			padding-top: calc(var(--art-width) * 480 / 680 + 8px);
 			padding-bottom: 28px;
 		}
 

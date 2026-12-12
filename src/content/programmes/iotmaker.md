@@ -11,7 +11,7 @@ weight: 30
 signUpLabel: "Enquire now"
 signUpUrl: "https://form.jotform.com/232050520776450"
 seoTitle: "3D Printing and IoT: Digital Maker — Tinkercademy"
-heroAlt: "Illustration of a micro:bit wired to a breadboard, over a faded photo of a maker workshop."
+heroAlt: "Illustration of a micro:bit wired to a breadboard."
 fee:
   amount: 1600
   basis: "Per participant for an individual sign-up, before 9% GST"

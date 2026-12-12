@@ -11,7 +11,7 @@ weight: 30
 signUpLabel: "Enquire now"
 signUpUrl: "https://form.jotform.com/232050520776450"
 seoTitle: "Unity for AR/VR: Enter the Metaverse — Tinkercademy"
-heroAlt: "Illustration of a VR headset beside a monitor showing a 3D scene, over a faded photo of a class trying VR."
+heroAlt: "Illustration of a VR headset beside a monitor showing a 3D scene."
 fee:
   amount: 1600
   basis: "Per participant for an individual sign-up, before 9% GST"

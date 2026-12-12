@@ -17,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import * as simpleIcons from 'simple-icons';
+import { courseArt } from './course-art.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCENES = path.join(ROOT, 'src', 'data', 'banner-scenes.json');
@@ -466,10 +467,36 @@ function gamepad(w, { accent = 'red' }) {
 		<circle cx="${w * 0.32}" cy="${h * 0.1}" r="${h * 0.09}" fill="${PALETTE.teal}"/>`;
 }
 
+// These marks work both on the scene itself and inside a speech bubble.
+export const TASK_ICONS = {
+	bot: 'bot',
+	agent: 'bot',
+	automation: 'repeat',
+	schedule: 'calendar-check',
+	briefing: 'clipboard-list',
+	review: 'shield-check',
+};
+
+function taskIcon(w, { kind, accent = 'red' }, color = T.line) {
+	const icon = TASK_ICONS[kind];
+	if (!icon) throw new Error(`Unknown task icon "${kind}"`);
+	const mark = lucideIcon(icon, w, color);
+	if (kind !== 'agent' && kind !== 'automation') return mark;
+
+	// Offset the badge so the bot's eyes and the repeat arrows stay clear.
+	const agent = kind === 'agent';
+	return `<g transform="translate(${-w * 0.08} 0)">${mark}
+		<g transform="translate(${w * 0.38} ${w * (agent ? -0.24 : 0.29)})">
+			<circle r="${w * 0.24}" fill="${PALETTE[accent]}"/>
+			${lucideIcon(agent ? 'check' : 'zap', w * 0.36, PALETTE.white, agent ? 4 : 3)}
+		</g>
+	</g>`;
+}
+
 // Speech bubble with an integrated tail (tail is stroked first, then the
 // body, then the tail is re-filled to erase the seam — reads as one shape).
 // Glyphs come from Lucide (open-source) instead of hand-drawn marks.
-const BUBBLE_ICONS = {
+export const BUBBLE_ICONS = {
 	code: 'code',
 	workflow: 'workflow',
 	prompt: 'text-cursor-input',
@@ -492,6 +519,8 @@ function bubble(w, { kind = 'dots', accent = 'red', tail = 'left' }) {
 		inner = [-1, 0, 1]
 			.map((i) => `<circle cx="${i * w * 0.14}" cy="0" r="${w * 0.038}" fill="${PALETTE.ink}"/>`)
 			.join('');
+	} else if (Object.hasOwn(TASK_ICONS, kind)) {
+		inner = taskIcon(h * 0.76, { kind, accent }, PALETTE.ink);
 	} else if (kind !== 'none') {
 		const icon = BUBBLE_ICONS[kind];
 		if (!icon) throw new Error(`Unknown bubble kind "${kind}"`);
@@ -579,6 +608,7 @@ function diamond(w, { accent = 'red', outline = false }) {
 export const PROPS = {
 	laptop, monitor, tablet, browser, terminal, phone,
 	microbit, breadboard, 'microbit-circuit': microbitCircuit, gamepad,
+	'task-icon': taskIcon,
 	bubble, blocks, mug, books, sticky, trophy, diamond,
 };
 
@@ -927,7 +957,13 @@ export async function renderSceneLayers(rawScene) {
 	const back = rendered.filter((_, i) => props[i].layer !== 'front');
 	let defs = '';
 	let ground = `<rect width="${W}" height="${H}" fill="${scene.background ?? PALETTE.paper}"/>`;
-	if (mode === 'dark') {
+	if (scene.motif) {
+		const [start, end] = scene.ground;
+		defs = `<linearGradient id="course" x2="100%" y2="32%">
+			<stop offset="20%" stop-color="${start}"/><stop offset="100%" stop-color="${end}"/>
+		</linearGradient>`;
+		ground = `<rect width="${W}" height="${H}" fill="url(#course)"/>`;
+	} else if (mode === 'dark') {
 		const g = darkGround(scene);
 		defs = g.defs;
 		ground = g.layers;
@@ -946,22 +982,28 @@ export async function renderSceneLayers(rawScene) {
 	const foregroundSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 		${sceneLayers}
 	</svg>`;
-	// Keep the established composite serialization stable: cards, metadata,
-	// and heroes not yet migrated to layers still consume this asset.
+	const trimmed = sharp(Buffer.from(foregroundSvg))
+		.trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 1 });
+	const art = scene.motif ? courseArt(scene, await trimmed.png().toBuffer()) : null;
+	const foreground = art
+		? sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="960" viewBox="0 0 680 480">${art}</svg>`))
+		: trimmed;
+	// Cards and social previews have no overlaid title. Centre the entire
+	// course scene with room for the independent stamp at the right.
+	const illustration = art
+		? `<g transform="translate(205 30) scale(1.75)">${art}</g>`
+		: sceneLayers;
 	const compositeSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 		<defs>${defs}</defs>
 		${ground}
-		${back.join('\n')}
-		${mascot}
-		${front.join('\n')}
+		${illustration}
 		${stamp}
 	</svg>`;
 
 	const [background, foregroundResult, composite] = await Promise.all([
 		sharp(Buffer.from(backgroundSvg)).webp({ quality: 92 }).toBuffer(),
-		sharp(Buffer.from(foregroundSvg))
-			.trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 1 })
-			.webp({ lossless: true, effort: 6 })
+		foreground
+			.webp(art ? { quality: 89, alphaQuality: 84 } : { lossless: true, effort: 6 })
 			.toBuffer({ resolveWithObject: true }),
 		sharp(Buffer.from(compositeSvg)).webp({ quality: 92 }).toBuffer(),
 	]);
@@ -997,7 +1039,7 @@ function validateProgrammeBannerCoverage(manifest) {
 		.flatMap((name) => {
 			const source = fs.readFileSync(path.join(PROGRAMMES_DIR, name), 'utf8');
 			const heroImage = source.match(/^heroImage:\s*["']([^"']+)["']/m)?.[1];
-			return heroImage && !manifest.images[heroImage] ? [`${name}: ${heroImage}`] : [];
+			return !manifest.images[heroImage] ? [`${name}: ${heroImage}`] : [];
 		});
 	if (missing.length) {
 		throw new Error(`programme hero images missing from banner manifest:\n${missing.join('\n')}`);

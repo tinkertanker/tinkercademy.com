@@ -12,7 +12,7 @@ signUpLabel: "Enquire now"
 signUpUrl: "https://form.jotform.com/232050520776450"
 seoTitle: "Prompt to Production - Tinkercademy"
 seoDescription: "A public 2-day workshop. Learn the terminal, Git, and Claude or Codex, then ship a web app to GitHub and a live URL."
-heroAlt: "Illustration of an AI terminal window next to a GitHub pull request being merged, over a faded photo of a workshop."
+heroAlt: "Illustration of an AI terminal window next to a GitHub pull request being merged."
 location: "At your office, or at our campus at CT Hub 2, 114 Lavender Street"
 locationShort: "Your office or our campus"
 courseMode: onsite
