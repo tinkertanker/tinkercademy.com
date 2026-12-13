@@ -2,30 +2,32 @@
 title: "AI-Assisted Web Development"
 subtitle: "Build a web app for a specific user"
 heroLead: "Build a web app with AI and watch a classmate try it."
-duration: "3 hours (past workshop)"
+duration: "3–32 hours"
 heroImage: "/images/banners/ai-assisted-web-development.webp"
 heroAlt: "T Krobot raises a hand beside a chat prompt and a web page layout."
 audienceIds: ["students", "teachers"]
 domainIds: ["webdev", "ai-engineering"]
-platformIds: []
+platformIds: ["html-css", "javascript"]
 cardBlurb: "Upper-primary and secondary students try vibe coding: building a web app with AI, testing it with a classmate and improving a feature."
 weight: 93
 signUpLabel: "Enquire for your school"
-seoDescription: "A vibe coding workshop in Singapore where upper-primary and secondary students design, build and test a web app using AI."
+seoDescription: "Upper-primary and secondary students in Singapore design, build and test web apps with AI in short vibe coding workshops or four-day bootcamps."
 fit:
   question: "Do students need to know HTML or JavaScript?"
-  answer: "No. Students start by describing the app they want to make, not by writing the code. The focus is on planning a feature, checking what the tool builds and improving the app after someone tries it."
-updatedAt: 2026-12-02
+  answer: "No. In a short workshop, students start by describing the app they want to make. In a bootcamp, they also learn how to change the layout and behaviour of the app in code."
+updatedAt: 2026-12-13
 ---
 
 ## Course overview
 
-In this school workshop, students use vibe coding to build a small web app for a specific user. They explain what the app should help that person do, review the AI tool's plan and build a first version in the browser.
+Upper-primary and secondary students use vibe coding to build a small web app for a specific user. They explain what the app should help that person do, review the AI tool's plan and build a first version in the browser.
 
 ## Planning your workshop
 
 **School levels:** Upper primary and secondary\
-**Past format:** 3-hour workshop
+**Past formats:** A 3-hour workshop or a 32-hour bootcamp over four days
+
+In our GitHub Copilot bootcamp, students learnt how HTML structures a page, CSS styles it and JavaScript makes it respond to clicks. They then built and presented their own web apps.
 
 Tell us your class level and whether students have a topic they'd like to build around. Let us know if your school has rules about student accounts or AI tools so we can discuss the setup.
 

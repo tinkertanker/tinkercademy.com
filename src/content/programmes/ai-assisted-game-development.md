@@ -1,39 +1,41 @@
 ---
 title: "AI-Assisted Game Development"
-subtitle: "Build and playtest a browser game"
-heroLead: "Build a browser game with AI and put a classmate at the controls."
-duration: "3–4 hours (past workshops)"
+subtitle: "Build and playtest a game"
+heroLead: "Build a game with AI and put a classmate at the controls."
+duration: "3–32 hours"
 heroImage: "/images/banners/ai-assisted-game-development.webp"
 heroAlt: "T Krobot stands beside a browser game with platforms and a goal flag."
 audienceIds: ["students", "teachers"]
 domainIds: ["gamedev", "ai-engineering"]
-platformIds: []
-cardBlurb: "Secondary students use vibe coding to build a browser game, playtest it with a classmate and improve its rules and controls."
+platformIds: ["unity"]
+cardBlurb: "Secondary students use vibe coding to build a game, playtest it with a classmate and improve its rules and controls."
 weight: 94
 signUpLabel: "Enquire for your school"
-seoDescription: "A secondary-school vibe coding workshop in Singapore where students build, playtest and improve a browser game using AI."
+seoDescription: "Secondary students in Singapore build and playtest games with AI, from a short browser-based vibe coding workshop to a four-day Unity bootcamp."
 fit:
   question: "Should my class start here or with MakeCode Arcade?"
   answer: "Choose this workshop if you want students to practise prompting AI and testing what it produces. Choose MakeCode Arcade if you want students to learn to code game rules with blocks."
   compare: ["game-development-with-makecode-arcade"]
-updatedAt: 2026-12-02
+updatedAt: 2026-12-13
 ---
 
 ## Course overview
 
-In this secondary-school workshop, students use vibe coding: they describe a game to an AI tool, play the version it makes in the browser, then improve it. They decide who the game is for, what players do and how players know they're making progress.
+Secondary students use vibe coding: they describe a game to an AI tool, try what it builds and decide what to change. Can a new player work out how to move, score points and win without asking for help?
 
 ## Planning your workshop
 
 **School level:** Secondary\
-**Past formats:** 3–4 hours
+**Past formats:** A browser game workshop lasting 3–4 hours or a 32-hour bootcamp over four days
 
-Tell us your class level and any school rules for browser-based AI tools. Students use fictional examples instead of entering personal information in their prompts.
+In our GitHub Copilot bootcamp, students learnt C# by building a platform game in Unity, then designed and presented their own games.
+
+Tell us your class level and any school rules for installing software or using AI tools. Students use fictional examples instead of entering personal information in their prompts.
 
 ## Learning outcomes
 
 - Write a prompt that specifies a game's goal, rules and controls.
-- Build a playable browser game and check whether it behaves as intended.
+- Build a playable game and check whether it behaves as intended.
 - Use feedback from a playtest to revise the game, then test the change.
 
 ## Curriculum and hands-on
