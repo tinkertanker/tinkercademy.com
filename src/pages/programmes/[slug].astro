@@ -848,6 +848,21 @@ const breadcrumbSchema = {
 		font-weight: 600;
 	}
 
+	.prog-body :global(.programme-partners) {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 5%;
+		padding: 1rem;
+		background: white;
+	}
+
+	.prog-body :global(.programme-partners img) {
+		min-width: 0;
+		height: auto;
+		margin: 0;
+	}
+
 	/* ─── Tables (fees, schedules, etc.) ────────────────────── */
 	/* Constrain the wrapping <figure> so wide tables scroll locally
 	   instead of expanding the page and causing horizontal overflow. */
