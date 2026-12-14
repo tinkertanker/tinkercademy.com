@@ -1,0 +1,50 @@
+---
+interface Props {
+	slug?: string;
+}
+
+const { slug } = Astro.props;
+---
+
+<div class="logos">
+	{slug?.startsWith('imda-apple-') && (
+		<img class="trainer" src="/images/certifications/apple-certified-trainer.png" alt="Apple Certified Trainer: App Development with Swift" width="140" height="30" />
+	)}
+	{slug?.startsWith('imda-canva-') && (
+		<img src="/images/partners/canva.svg" alt="Canva" width="88" height="28" />
+	)}
+	{slug?.startsWith('imda-figma-') && (
+		<img class="figma" src="/images/partners/figma.png" alt="Figma" width="24" height="32" />
+	)}
+	<img src="/images/partners/imda.svg" alt="IMDA" width="120" height="30" />
+</div>
+
+<style>
+	.logos {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	img {
+		display: block;
+		min-width: 0;
+		height: auto;
+	}
+
+	.trainer {
+		filter: brightness(0);
+	}
+
+	@media screen {
+		:global(html[data-theme='dark']) img:not(.figma) {
+			filter: brightness(0) invert(1);
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:global(html:not([data-theme])) img:not(.figma) {
+				filter: brightness(0) invert(1);
+			}
+		}
+	}
+</style>

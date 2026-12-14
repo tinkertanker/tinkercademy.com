@@ -4,6 +4,7 @@ import BannerLayers from '../../components/BannerLayers.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
 import HeadingOutline from '../../components/HeadingOutline.astro';
+import InfocommPartners from '../../components/InfocommPartners.astro';
 import TestimonialCarousel from '../../components/TestimonialCarousel.astro';
 import ProgrammeSeriesNav from '../../components/ProgrammeSeriesNav.astro';
 import ContentLayout from '../../layouts/ContentLayout.astro';
@@ -288,6 +289,12 @@ const breadcrumbSchema = {
 					<dd class="prog-meta__value">{typeLabel}</dd>
 				</div>
 			)}
+			{programme.slug.startsWith('imda-') && (
+				<div class="prog-meta__group prog-meta__partners">
+					<dt class="prog-meta__label">Partners:</dt>
+					<dd class="prog-meta__value"><InfocommPartners slug={programme.slug} /></dd>
+				</div>
+			)}
 		</dl>
 	</section>
 
@@ -521,6 +528,10 @@ const breadcrumbSchema = {
 		align-items: center;
 		gap: 0.5rem;
 		flex-wrap: wrap;
+	}
+
+	.prog-meta__partners {
+		margin-left: auto;
 	}
 
 	.prog-meta__label {
@@ -969,6 +980,10 @@ const breadcrumbSchema = {
 
 		.prog-meta__group {
 			display: contents;
+		}
+
+		.prog-meta__partners > * {
+			align-self: center;
 		}
 
 		/* Let row headers wrap so every price column fits on a phone. */
