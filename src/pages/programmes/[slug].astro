@@ -204,7 +204,7 @@ const breadcrumbSchema = {
 			{isTechnologyFoundationsCertificate && (
 				<p class="prog-hero__eyebrow">{certificateEyebrow}</p>
 			)}
-			<h1 class="prog-hero__title">{heroTitle}</h1>
+			<h1 class="prog-hero__title" data-glow={heroTitle}>{heroTitle}</h1>
 			{(programme.entry.data.heroLead || duration) && (
 				<p class="prog-hero__duration">{programme.entry.data.heroLead ?? duration}</p>
 			)}
@@ -454,7 +454,6 @@ const breadcrumbSchema = {
 		margin: 0;
 		max-width: min(45%, 32rem);
 		overflow-wrap: anywhere;
-		text-shadow: var(--hero-title-glow);
 	}
 
 	.prog-hero__duration {

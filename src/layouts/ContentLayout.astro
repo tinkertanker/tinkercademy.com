@@ -238,6 +238,7 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 		--page-title-font-size: clamp(2rem, 4.5vw, 3.2rem);
 		--hero-title-max-width: 100%;
 		--hero-title-glow: 0 0 1px rgba(255, 255, 255, 0.4), 0 0 18px rgba(240, 93, 87, 0.38), 0 0 36px rgba(240, 93, 87, 0.2);
+		--hero-title-peak: 0 0 2px rgba(255, 255, 255, 0.55), 0 0 28px rgba(240, 93, 87, 0.58), 0 0 52px rgba(240, 93, 87, 0.32);
 		--hero-desktop-scrim: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0) 70%);
 		--hero-mobile-min-height: 260px;
 		--hero-mobile-content-top: 200px;
@@ -342,8 +343,47 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 			text-shadow: var(--hero-title-glow);
 		}
 		50% {
-			text-shadow: 0 0 2px rgba(255, 255, 255, 0.55), 0 0 28px rgba(240, 93, 87, 0.58), 0 0 52px rgba(240, 93, 87, 0.32);
+			text-shadow: var(--hero-title-peak);
 		}
+	}
+
+	h1[data-glow] {
+		text-shadow: var(--hero-title-glow);
+	}
+
+	/* Cross-fading prepainted shadows helps phone taps but slowed desktop theme
+	   changes. Only plain-text titles can mirror their line breaks this way. */
+	@supports (content: attr(data-glow) / '') {
+		@media (max-width: 809px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+			h1[data-glow] {
+				position: relative;
+				isolation: isolate;
+				animation: none;
+				text-shadow: none;
+			}
+
+			h1[data-glow]::before,
+			h1[data-glow]::after {
+				content: attr(data-glow) / '';
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+				pointer-events: none;
+				color: transparent;
+				text-shadow: var(--hero-title-glow);
+				animation: hero-fade 2.25s ease-in-out infinite alternate;
+			}
+
+			h1[data-glow]::after {
+				text-shadow: var(--hero-title-peak);
+				animation-direction: alternate-reverse;
+			}
+		}
+	}
+
+	@keyframes hero-fade {
+		from { opacity: 1; }
+		to { opacity: 0; }
 	}
 
 	* {

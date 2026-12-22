@@ -98,7 +98,7 @@ const cards = programmes
 		)}
 		<div class="aud-hero__scrim"></div>
 		<div class="aud-hero__content shell">
-			<h1 class="aud-hero__title">{heroTitle}</h1>
+			<h1 class="aud-hero__title" data-glow={heroTitle}>{heroTitle}</h1>
 			<p class="aud-hero__lead">{heroLead}</p>
 			<HeroEmailAction href={proposalHref} label="Get a training proposal" />
 		</div>
@@ -237,7 +237,6 @@ const cards = programmes
 		margin: 0;
 		max-width: min(22ch, var(--hero-title-max-width));
 		text-wrap: balance;
-		text-shadow: var(--hero-title-glow);
 	}
 
 	.aud-hero__lead {

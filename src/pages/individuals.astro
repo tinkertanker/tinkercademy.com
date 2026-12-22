@@ -64,7 +64,7 @@ const publicProgrammes = (await getProgrammesForSurface('individuals')).map((pro
 		)}
 		<div class="aud-hero__scrim"></div>
 		<div class="aud-hero__content shell">
-			<h1 class="aud-hero__title">{heroTitle}</h1>
+			<h1 class="aud-hero__title" data-glow={heroTitle}>{heroTitle}</h1>
 			<p class="aud-hero__lead">{heroLead}</p>
 			<HeroEmailAction />
 		</div>
@@ -173,7 +173,6 @@ const publicProgrammes = (await getProgrammesForSurface('individuals')).map((pro
 		color: #fff;
 		margin: 0;
 		max-width: min(22ch, var(--hero-title-max-width));
-		text-shadow: var(--hero-title-glow);
 	}
 
 	.aud-hero__lead {
