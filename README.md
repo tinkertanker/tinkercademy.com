@@ -32,6 +32,12 @@ Build and render the Astro site before drawing conclusions about its current des
 
 The active font declarations live in `src/layouts/ContentLayout.astro`: IBM Plex Serif for headings, Rubik for body and UI, Fragment Mono for code accents, and a Lora subset used only for ampersands.
 
+## Performance checks and field data
+
+On `tinkercademy.com`, `web-vitals` queues `web_vital_lcp`, `web_vital_inp` and `web_vital_cls` for the existing GA4 tag. The event parameters are `metric_value` (milliseconds for LCP and INP, unitless for CLS), `metric_rating` and `page_location` without the query or fragment. No element text, interaction targets or additional identifiers are sent by this code. The existing tag still controls its own collection. INP requires an interaction; switch tabs or leave the page to flush metrics.
+
+After deployment, confirm the events in GA4 Realtime. For reports, register `metric_rating` as an event-scoped custom dimension and `metric_value` as a custom metric if needed. Split by event name, page path and device category. Use the 75th percentile of event values from a raw export rather than adding values or averaging different metrics. Good thresholds: LCP ≤ 2,500 ms, INP ≤ 200 ms, CLS ≤ 0.1.
+
 The upright Rubik files come from [Rubik 2.300](https://github.com/google/fonts/tree/main/ofl/rubik) (`Rubik[wght].ttf`, SHA-256 `1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88`). For each `unicode-range` in `ContentLayout.astro`, run `pyftsubset 'Rubik[wght].ttf' --unicodes='<range>' --flavor=woff2 --output-file=<matching filename>` with FontTools 4.69.1 and Brotli. Preserve both subsets and the OFL licence.
 
 ## Deployment

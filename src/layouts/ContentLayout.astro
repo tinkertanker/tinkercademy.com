@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { getSiteData } from '../lib/data.js';
 import { serializeJsonLd } from '../lib/seo.ts';
 import { themeScript } from '../scripts/theme-inline.js';
+import webVitalsUrl from 'web-vitals?url';
 
 const site = getSiteData();
 const defaultOpenGraph = site.siteSettings?.default_seo?.openGraph;
@@ -136,13 +137,31 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 		<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
-		<script is:inline define:vars={{ gaMeasurementId }}>
+		<script is:inline define:vars={{ gaMeasurementId, webVitalsUrl }}>
 			window.dataLayer = window.dataLayer || [];
 			function gtag() {
 				dataLayer.push(arguments);
 			}
 			gtag('js', new Date());
 			gtag('config', gaMeasurementId);
+
+			function report({ name, value, rating }) {
+				gtag('event', `web_vital_${name.toLowerCase()}`, {
+					metric_value: value,
+					metric_rating: rating,
+					page_location: location.origin + location.pathname,
+				});
+			}
+
+			if (location.hostname === 'tinkercademy.com') {
+				// The observers read buffered entries, so avoid competing with the hero.
+				window.addEventListener('load', async () => {
+					const { onLCP, onINP, onCLS } = await import(webVitalsUrl);
+					onLCP(report);
+					onINP(report);
+					onCLS(report);
+				}, { once: true });
+			}
 		</script>
 		<script is:inline type="application/ld+json" set:html={serializeJsonLd(organisationSchema)}></script>
 		{additionalSchemas.filter(Boolean).map((schema) => (
