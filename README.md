@@ -32,6 +32,8 @@ Build and render the Astro site before drawing conclusions about its current des
 
 The active font declarations live in `src/layouts/ContentLayout.astro`: IBM Plex Serif for headings, Rubik for body and UI, Fragment Mono for code accents, and a Lora subset used only for ampersands.
 
+The upright Rubik files come from [Rubik 2.300](https://github.com/google/fonts/tree/main/ofl/rubik) (`Rubik[wght].ttf`, SHA-256 `1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88`). For each `unicode-range` in `ContentLayout.astro`, run `pyftsubset 'Rubik[wght].ttf' --unicodes='<range>' --flavor=woff2 --output-file=<matching filename>` with FontTools 4.69.1 and Brotli. Preserve both subsets and the OFL licence.
+
 ## Deployment
 
 Pushes to `main` upload a Cloudflare Worker version but do not serve it. Production traffic moves when a `v*` tag is pushed; see [docs/deployment.md](./docs/deployment.md).
