@@ -22,6 +22,7 @@ import { createProgrammeFilterHref } from '../lib/programme-filters.ts';
 import {
 	HOME_CERTIFICATION_BADGES,
 	HOME_FLAGSHIP_IMAGES,
+	HOME_HERO_AVIF,
 	HOME_HERO_IMAGE,
 	HOME_INSTITUTION_LOGOS,
 	HOME_PARTNER_LOGOS,
@@ -79,22 +80,25 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 	description="Singapore-based coders and makers teaching coding and digital making to schools, companies, and individuals. Courses in micro:bit, Swift, Python, and AI."
 	canonical={canonical}
 	video={{ src: '/videos/tinkercademy-v1.mp4', type: 'video/mp4', width: 1200, height: 630 }}
-	preloadHero={HOME_HERO_IMAGE}
+	preloadHero={HOME_HERO_AVIF}
 >
 	{/* ═══════════ 1. Hero ═══════════════════════════════════════════════ */}
 	<section class="home-hero">
-		<img
-			class="home-hero__bg"
-			src={HOME_HERO_IMAGE.src}
-			srcset={HOME_HERO_IMAGE.srcset}
-			sizes={HOME_HERO_IMAGE.sizes}
-			width={HOME_HERO_IMAGE.width}
-			height={HOME_HERO_IMAGE.height}
-			alt="Learners exploring coding and digital making with Tinkercademy"
-			loading="eager"
-			fetchpriority="high"
-			decoding="async"
-		/>
+		<picture>
+			<source type={HOME_HERO_AVIF.type} srcset={HOME_HERO_AVIF.srcset} sizes={HOME_HERO_AVIF.sizes} />
+			<img
+				class="home-hero__bg"
+				src={HOME_HERO_IMAGE.src}
+				srcset={HOME_HERO_IMAGE.srcset}
+				sizes={HOME_HERO_IMAGE.sizes}
+				width={HOME_HERO_IMAGE.width}
+				height={HOME_HERO_IMAGE.height}
+				alt="Learners exploring coding and digital making with Tinkercademy"
+				loading="eager"
+				fetchpriority="high"
+				decoding="async"
+			/>
+		</picture>
 		<div class="home-hero__scrim"></div>
 		<canvas class="home-hero__motes" aria-hidden="true"></canvas>
 		<div class="home-hero__content shell">

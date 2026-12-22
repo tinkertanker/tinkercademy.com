@@ -62,6 +62,7 @@ for (const width of HERO_WIDTHS) {
 	}
 	const out = path.join(HERO_OUT_DIR, `home-hero-${width}.webp`);
 	await sharp(HERO_SOURCE).resize({ width }).webp({ quality: 64 }).toFile(out);
+	await sharp(HERO_SOURCE).resize({ width }).avif({ quality: 42, effort: 5 }).toFile(out.replace('.webp', '.avif'));
 	const { size } = await stat(out);
 	console.log(`hero ${width}w → ${Math.round(size / 1024)} KiB`);
 }
