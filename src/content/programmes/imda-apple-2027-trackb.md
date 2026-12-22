@@ -5,7 +5,7 @@ duration: "26 hours"
 heroImage: "/images/banners/imda-apple-2027-trackb-sec.webp"
 audienceIds: ["students", "teachers"]
 domainIds: ["appdev", "cs"]
-platformIds: ["swift", "swiftui"]
+platformIds: ["swift", "swiftui", "swift-playgrounds"]
 cardBlurb: "Students move from prototype thinking into real Swift app development on iPad — SwiftUI views, state, navigation, and data modelling through guided mini-projects in Swift Playgrounds."
 weight: 68
 signUpLabel: "Enquire now"

@@ -5,7 +5,7 @@ duration: "2 days"
 heroImage: "/images/banners/mastering-the-web.webp"
 audienceIds: ["public", "businesses"]
 domainIds: ["webdev", "software-engineering"]
-platformIds: ["html-css", "javascript", "sql", "flask"]
+platformIds: ["html-css", "javascript", "python", "flask"]
 cardBlurb: "A 1 to 2 day course on how web apps work: HTML, CSS, and JavaScript on day 1; servers, databases, and APIs with Python and Flask on day 2."
 weight: 93
 signUpLabel: "Enquire now"

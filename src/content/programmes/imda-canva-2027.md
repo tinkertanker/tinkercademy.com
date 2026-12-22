@@ -5,7 +5,7 @@ duration: "26 hours"
 heroImage: "/images/banners/imda-canva-2027-sec.webp"
 audienceIds: ["students", "teachers"]
 domainIds: ["uiux", "design-thinking", "cs"]
-platformIds: ["canva"]
+platformIds: ["canva", "canva-sheets", "canva-forms"]
 cardBlurb: "Secondary and JC students build a working digital product in Canva Code through a disciplined design process — structured prompting, user-centred interfaces, structured data, dashboards, and product presentation."
 weight: 81
 homeFeaturedRank: 5

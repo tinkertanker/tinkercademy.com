@@ -5,7 +5,7 @@ duration: "2 days"
 heroImage: "/images/banners/vibe-coding-for-digital-builders.webp"
 audienceIds: ["public", "businesses"]
 domainIds: ["ai-engineering", "uiux", "webdev"]
-platformIds: ["html-css", "javascript", "chatgpt", "figma"]
+platformIds: ["chatgpt", "lovable", "supabase"]
 cardBlurb: "A two-day workshop: research a problem with ChatGPT, design it in Figma, and build a working web app with Lovable and Supabase, without writing code by hand."
 weight: 99
 homeFeaturedRank: 1

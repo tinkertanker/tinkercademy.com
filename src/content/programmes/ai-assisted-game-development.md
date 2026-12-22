@@ -7,7 +7,7 @@ heroImage: "/images/banners/ai-assisted-game-development.webp"
 heroAlt: "T Krobot stands beside a browser game with platforms and a goal flag."
 audienceIds: ["students", "teachers"]
 domainIds: ["gamedev", "ai-engineering"]
-platformIds: ["unity"]
+platformIds: []
 cardBlurb: "Secondary students use vibe coding to build a game, playtest it with a classmate and improve its rules and controls."
 weight: 94
 signUpLabel: "Enquire for your school"

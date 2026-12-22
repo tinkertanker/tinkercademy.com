@@ -7,7 +7,7 @@ heroImage: "/images/banners/ai-assisted-web-development.webp"
 heroAlt: "T Krobot raises a hand beside a chat prompt and a web page layout."
 audienceIds: ["students", "teachers"]
 domainIds: ["webdev", "ai-engineering"]
-platformIds: ["html-css", "javascript"]
+platformIds: []
 cardBlurb: "Upper-primary and secondary students try vibe coding: building a web app with AI, testing it with a classmate and improving a feature."
 weight: 93
 signUpLabel: "Enquire for your school"
