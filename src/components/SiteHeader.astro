@@ -173,7 +173,7 @@ function toNavHref(href: string) {
 
 		<div class="header-actions">
 			{showSearch && (
-				<button type="button" class="nav-search" aria-label="Open search" aria-expanded="false" aria-controls="site-search-overlay">
+				<button type="button" class="nav-search" aria-label="Search courses" aria-expanded="false" aria-controls="site-search-overlay">
 					<svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true">
 						<path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z" />
 					</svg>
@@ -255,7 +255,7 @@ function toNavHref(href: string) {
 		hidden
 		role="dialog"
 		aria-modal="true"
-		aria-label="Search programmes"
+		aria-label="Search courses"
 	>
 		<button type="button" class="search-overlay__backdrop" tabindex="-1" aria-label="Close search" data-search-close />
 		<div class="search-overlay__panel shell">
@@ -267,7 +267,7 @@ function toNavHref(href: string) {
 					<input
 						id="site-search-input"
 						type="search"
-						placeholder="Search"
+						placeholder="Search courses"
 						autocomplete="off"
 						data-site-search-input
 					/>
@@ -279,7 +279,7 @@ function toNavHref(href: string) {
 				</button>
 			</div>
 			<ul class="search-overlay__results" data-site-search-results></ul>
-			<p class="search-overlay__empty" data-site-search-empty hidden>No programmes match that search.</p>
+			<p class="search-overlay__empty" data-site-search-empty hidden>No matching courses.</p>
 		</div>
 	</div>
 </header>
