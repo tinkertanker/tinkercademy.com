@@ -33,3 +33,5 @@ jobs:
           SITE_URL: https://tinkercademy.com
       - run: pnpm run test:seo
       - run: pnpm run check:links
+      - run: pnpm exec playwright-core install --only-shell chromium
+      - run: pnpm run check:performance

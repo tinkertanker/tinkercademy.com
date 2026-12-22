@@ -23,6 +23,7 @@ Programme HTML advertises this alternative with `rel="alternate" type="text/mark
 - `pnpm run build` builds the site.
 - `pnpm run check` runs `astro check`.
 - `pnpm test` runs the source-level tests; `pnpm run test:seo` checks a production build (`SITE_URL=https://tinkercademy.com pnpm run build` first).
+- `pnpm run check:performance` opens that build in Chromium. Run `pnpm exec playwright-core install --only-shell chromium` once, or set `CHROME` to an installed Chrome executable.
 - `pnpm run import:live` crawled the retired Framer site. It now fails closed because `tinkercademy.com` serves this Astro build; edit `src/data/pages/*.json` directly.
 - `pnpm run import:framer` refreshes legacy Framer-backed structured data from `.env.local` or `.env`.
 
@@ -33,6 +34,8 @@ Build and render the Astro site before drawing conclusions about its current des
 The active font declarations live in `src/layouts/ContentLayout.astro`: IBM Plex Serif for headings, Rubik for body and UI, Fragment Mono for code accents, and a Lora subset used only for ampersands.
 
 ## Performance checks and field data
+
+`scripts/check-performance.mjs` checks seven routes at 390 × 844 and 1366 × 768, both at 2× pixel density. It intercepts requests and counts the built files Chromium requests before scrolling, including HTML and scripts **before HTTP compression**. These totals differ from network transfer sizes. CI fails on a page over its budget, fonts totalling over 90 KB, a requested image above 200 KB or a partner logo above 125 KB, including lazy logos. Check which resources grew before changing a budget. Lab timings vary too much to gate CI.
 
 On `tinkercademy.com`, `web-vitals` queues `web_vital_lcp`, `web_vital_inp` and `web_vital_cls` for the existing GA4 tag. The event parameters are `metric_value` (milliseconds for LCP and INP, unitless for CLS), `metric_rating` and `page_location` without the query or fragment. No element text, interaction targets or additional identifiers are sent by this code. The existing tag still controls its own collection. INP requires an interaction; switch tabs or leave the page to flush metrics.
 
