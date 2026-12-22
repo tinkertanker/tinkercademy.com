@@ -1000,16 +1000,26 @@ export async function renderSceneLayers(rawScene) {
 		${stamp}
 	</svg>`;
 
-	const [background, foregroundResult, composite] = await Promise.all([
-		sharp(Buffer.from(backgroundSvg)).webp({ quality: 92 }).toBuffer(),
+	const [background, foregroundResult, composite, smallForeground, card] = await Promise.all([
+		sharp(Buffer.from(backgroundSvg)).webp({ quality: scene.photo ? 70 : 92 }).toBuffer(),
 		foreground
 			.webp(art ? { quality: 89, alphaQuality: 84 } : { lossless: true, effort: 6 })
 			.toBuffer({ resolveWithObject: true }),
 		sharp(Buffer.from(compositeSvg)).webp({ quality: 92 }).toBuffer(),
+		// Course illustrations are at most 390 CSS px on mobile, cards about 400.
+		art && foreground.clone().resize(800).webp({ quality: 85, alphaQuality: 84 }).toBuffer(),
+		art && sharp(Buffer.from(compositeSvg)).resize(800).webp({ quality: 84 }).toBuffer(),
 	]);
 
+	// Audience illustrations occupy 68vw on phones. Keep compact originals as-is.
+	const mobileForeground = !art && foregroundResult.info.width > 560 && foregroundResult.data.length > 50_000
+		? await sharp(foregroundResult.data).resize(560).webp({ quality: 85 }).toBuffer()
+		: null;
 	return {
 		background,
+		mobileForeground,
+		smallForeground,
+		card,
 		foreground: foregroundResult.data,
 		foregroundWidth: foregroundResult.info.width,
 		foregroundHeight: foregroundResult.info.height,
@@ -1070,6 +1080,9 @@ async function main() {
 			[`${scene.id}-foreground.webp`, layers.foreground],
 			[`${scene.id}.webp`, layers.composite],
 		];
+		if (layers.smallForeground) files.push([`${scene.id}-foreground-800.webp`, layers.smallForeground]);
+		if (layers.mobileForeground) files.push([`${scene.id}-foreground-560.webp`, layers.mobileForeground]);
+		if (layers.card) files.push([`${scene.id}-card.webp`, layers.card]);
 		for (const [name, buf] of files) {
 			const out = path.join(OUT_DIR, name);
 			if (check) {
@@ -1083,6 +1096,13 @@ async function main() {
 		manifest.images[`/images/banners/${scene.id}.webp`] = {
 			background: `/images/banners/${scene.id}-background.webp`,
 			foreground: `/images/banners/${scene.id}-foreground.webp`,
+			...(layers.mobileForeground && {
+				mobileForeground: `/images/banners/${scene.id}-foreground-560.webp`,
+			}),
+			...(layers.smallForeground && {
+				smallForeground: `/images/banners/${scene.id}-foreground-800.webp`,
+				card: `/images/banners/${scene.id}-card.webp`,
+			}),
 			backgroundWidth: W,
 			backgroundHeight: H,
 			foregroundWidth: layers.foregroundWidth,

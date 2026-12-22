@@ -21,6 +21,7 @@ interface Props {
 	badgeHref?: string | null;
 }
 
+import { getBannerAsset } from '../lib/banner-assets';
 import { getResponsiveImage } from '../lib/responsive-images.js';
 
 const {
@@ -41,7 +42,10 @@ const {
 const href = `/programmes/${slug}/`;
 
 /* Cards render at ≤400 CSS px wide, so cap srcset at the 960w variant. */
-const cardImage = getResponsiveImage(heroImage, { maxWidth: 960 });
+const bannerCard = getBannerAsset(heroImage)?.card;
+const cardImage = bannerCard
+	? { src: bannerCard, width: 800, height: 450, srcset: undefined }
+	: getResponsiveImage(heroImage, { maxWidth: 960 });
 const CARD_SIZES = '(max-width: 560px) calc(100vw - 26px), 400px';
 
 // Audience badge colour: unified brand coral across all audiences

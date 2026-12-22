@@ -21,7 +21,7 @@ const {
 	internalLinkOrigin = null,
 	showSearch = true,
 	externalEnquiries = null,
-	/* Optional LCP hero image preload: { src, srcset?, sizes? } */
+	/* Optional LCP hero image preload: { src, srcset?, sizes?, type?, background? } */
 	preloadHero = null,
 } = Astro.props;
 
@@ -73,6 +73,21 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 		<link rel="preconnect" href="https://www.googletagmanager.com" />
 		<link rel="dns-prefetch" href="https://www.google-analytics.com" />
 
+		{/* Course heroes paint the full-width ground before their smaller illustration. */}
+		{preloadHero?.background && (
+			<link rel="preload" as="image" href={preloadHero.background} fetchpriority="high" />
+		)}
+		{preloadHero && (
+			<link
+				rel="preload"
+				as="image"
+				type={preloadHero.type}
+				href={preloadHero.src}
+				imagesrcset={preloadHero.srcset}
+				imagesizes={preloadHero.sizes}
+				fetchpriority="high"
+			/>
+		)}
 		{/* Above-the-fold fonts (headings + body); the rest load on demand. */}
 		<link
 			rel="preload"
@@ -88,17 +103,6 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 			href="/fonts/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-B4i1VU80V4bVkA.woff2"
 			crossorigin
 		/>
-
-		{preloadHero && (
-			<link
-				rel="preload"
-				as="image"
-				href={preloadHero.src}
-				imagesrcset={preloadHero.srcset}
-				imagesizes={preloadHero.sizes}
-				fetchpriority="high"
-			/>
-		)}
 
 		<meta property="og:type" content={ogType} />
 		<meta property="og:site_name" content={siteName} />

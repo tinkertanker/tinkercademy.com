@@ -7,7 +7,7 @@ import HeadingOutline from '../../components/HeadingOutline.astro';
 import TestimonialCarousel from '../../components/TestimonialCarousel.astro';
 import ProgrammeSeriesNav from '../../components/ProgrammeSeriesNav.astro';
 import ContentLayout from '../../layouts/ContentLayout.astro';
-import { getBannerAsset } from '../../lib/banner-assets';
+import { getBannerAsset, getBannerForeground } from '../../lib/banner-assets';
 import { createProgrammeFilterHref } from '../../lib/programme-filters.ts';
 import { getAllProgrammes, getProgrammeBySlug } from '../../lib/programmes.ts';
 import { clipDescription, serializeJsonLd } from '../../lib/seo.ts';
@@ -193,7 +193,7 @@ const breadcrumbSchema = {
 	canonical={canonical}
 	alternateMarkdown={`${canonical}index.md`}
 	image={programme.heroImage ?? undefined}
-	preloadHero={heroBanner ? { src: heroBanner.foreground } : null}
+	preloadHero={heroBanner ? { ...getBannerForeground(heroBanner), background: heroBanner.background } : null}
 	externalEnquiries={externalEnquiries}
 >
 	<section class="prog-hero">
