@@ -713,8 +713,8 @@
 			"height": 76
 		},
 		"/images/partners/nie-logo.png": {
-			"width": 382,
-			"height": 301
+			"width": 305,
+			"height": 240
 		},
 		"/images/partners/cpf-board.png": {
 			"width": 112,
@@ -743,6 +743,178 @@
 		"/images/partners/metaskills.png": {
 			"width": 380,
 			"height": 63
+		},
+		"/images/partners/transparent/cedar-primary-school-crest.png": {
+			"width": 103,
+			"height": 122
+		},
+		"/images/partners/transparent/classroom-hk.png": {
+			"width": 345,
+			"height": 183
+		},
+		"/images/partners/transparent/clementi-town-secondary-school-crest.png": {
+			"width": 94,
+			"height": 110
+		},
+		"/images/partners/transparent/commonwealth-secondary-school.png": {
+			"width": 228,
+			"height": 220
+		},
+		"/images/partners/crescent-girls-school.png": {
+			"width": 114,
+			"height": 106
+		},
+		"/images/partners/dbs-alternative.png": {
+			"width": 510,
+			"height": 163
+		},
+		"/images/partners/transparent/dunman-high-school-crest.png": {
+			"width": 124,
+			"height": 123
+		},
+		"/images/partners/transparent/dunman-secondary-school.png": {
+			"width": 195,
+			"height": 220
+		},
+		"/images/partners/hwa-chong-institution.png": {
+			"width": 553,
+			"height": 553
+		},
+		"/images/partners/transparent/methodist-girls-school.png": {
+			"width": 212,
+			"height": 220
+		},
+		"/images/partners/transparent/my-first-skool.png": {
+			"width": 432,
+			"height": 216
+		},
+		"/images/partners/transparent/nan-hua-high-school.png": {
+			"width": 227,
+			"height": 220
+		},
+		"/images/partners/transparent/ngee-ann-polytechnic.png": {
+			"width": 440,
+			"height": 158
+		},
+		"/images/partners/ngee-ann-secondary.png": {
+			"width": 142,
+			"height": 183
+		},
+		"/images/partners/transparent/nus-high-school-crest.png": {
+			"width": 84,
+			"height": 112
+		},
+		"/images/partners/transparent/phillipcapital.png": {
+			"width": 440,
+			"height": 194
+		},
+		"/images/partners/raffles-girls-school-crest.png": {
+			"width": 240,
+			"height": 240
+		},
+		"/images/BDt3R80YV6FiInYlrnHOw8DQ.svg": {
+			"width": 225,
+			"height": 337
+		},
+		"/images/partners/transparent/regent-secondary-school-crest.png": {
+			"width": 75,
+			"height": 150
+		},
+		"/images/partners/transparent/rosyth-school.png": {
+			"width": 220,
+			"height": 220
+		},
+		"/images/VZuEtnu1YA4Ok7MgE5wNo2A.svg": {
+			"width": 1860,
+			"height": 611
+		},
+		"/images/partners/transparent/temasek-polytechnic-crest.png": {
+			"width": 107,
+			"height": 168
+		},
+		"/images/partners/transparent/tinkermind.png": {
+			"width": 440,
+			"height": 86
+		},
+		"/images/partners/transparent/chij-secondary.png": {
+			"width": 105,
+			"height": 120
+		},
+		"/images/partners/cyber-security-agency.svg": {
+			"width": 100,
+			"height": 34
+		},
+		"/images/partners/dsta.svg": {
+			"width": 311,
+			"height": 158
+		},
+		"/images/partners/mindef-transparent.png": {
+			"width": 210,
+			"height": 76
+		},
+		"/images/partners/mas-logo.svg": {
+			"width": 234,
+			"height": 77
+		},
+		"/images/partners/transparent/national-institute-of-education.png": {
+			"width": 305,
+			"height": 240
+		},
+		"/images/partners/transparent/presbyterian-high-school.png": {
+			"width": 90,
+			"height": 120
+		},
+		"/images/partners/transparent/yusof-ishak-secondary-school-crest.png": {
+			"width": 82,
+			"height": 77
+		},
+		"/images/partners/bukit-view-secondary-school.png": {
+			"width": 240,
+			"height": 240
+		},
+		"/images/partners/transparent/canossa-catholic-primary-school.png": {
+			"width": 165,
+			"height": 240
+		},
+		"/images/partners/nan-chiau-high-school.png": {
+			"width": 226,
+			"height": 188
+		},
+		"/images/partners/transparent/nanyang-girls-high-school-crest.png": {
+			"width": 285,
+			"height": 240
+		},
+		"/images/institutions/ntu.png": {
+			"width": 124,
+			"height": 160
+		},
+		"/images/partners/transparent/north-spring-primary-school-crest.png": {
+			"width": 118,
+			"height": 107
+		},
+		"/images/partners/yuan-ching-secondary-school.png": {
+			"width": 240,
+			"height": 240
+		},
+		"/images/partners/central-singapore-cdc.png": {
+			"width": 510,
+			"height": 216
+		},
+		"/images/partners/canva.svg": {
+			"width": 2000,
+			"height": 642
+		},
+		"/images/partners/figma.png": {
+			"width": 400,
+			"height": 534
+		},
+		"/images/partners/microsoft-gtp.png": {
+			"width": 120,
+			"height": 120
+		},
+		"/images/partners/agentic-builders-collective-logo.png": {
+			"width": 414,
+			"height": 240
 		}
 	}
 }

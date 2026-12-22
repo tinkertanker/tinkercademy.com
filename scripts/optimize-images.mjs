@@ -102,14 +102,14 @@ const externalLogoDims = {};
 for (const entry of EXTERNAL_LOGOS) {
 	const raw = entry.logo ?? '';
 	const filename = raw.split('/').pop()?.split('?')[0] ?? '';
-	if (!filename || /\.svg$/i.test(filename)) continue;
+	if (!filename) continue;
 	/* Framer URLs are localised to /images/<filename> at render time. */
 	const local = raw.startsWith('/images/')
 		? path.join(PUBLIC, raw)
 		: path.join(PUBLIC, 'images', filename);
 	if (!existsSync(local)) continue;
 	const meta = await sharp(local).metadata();
-	if ((meta.width ?? 0) > 440 || (meta.height ?? 0) > 220) {
+	if (!/\.svg$/i.test(filename) && ((meta.width ?? 0) > 440 || (meta.height ?? 0) > 220)) {
 		await shrinkInPlace(
 			local,
 			{ width: 440, height: 220, fit: 'inside', withoutEnlargement: true },
