@@ -5,7 +5,7 @@ duration: "26 hours"
 heroImage: "/images/banners/imda-figma-2027-sec.webp"
 audienceIds: ["students", "teachers"]
 domainIds: ["uiux", "design-thinking"]
-platformIds: ["figma"]
+platformIds: ["figma", "figjam"]
 cardBlurb: "Students learn industry-grade UI/UX — personas, user flows, visual systems, and interactive prototypes in Figma — with projects scaled for primary and secondary/JC levels, plus a guided introduction to AI-enabled prototyping at the upper levels."
 weight: 79
 homeFeaturedRank: 6

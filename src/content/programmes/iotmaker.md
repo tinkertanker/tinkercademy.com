@@ -5,7 +5,7 @@ duration: "2 days"
 heroImage: "/images/banners/iotmaker.webp"
 audienceIds: ["public", "businesses"]
 domainIds: ["making", "iot"]
-platformIds: ["3d-printing", "m5stack"]
+platformIds: ["3d-printing"]
 cardBlurb: "A 1 to 2 day course: program microcontrollers to sense sound, touch, and light, send data online, and design and 3D print your own parts."
 weight: 30
 signUpLabel: "Enquire now"

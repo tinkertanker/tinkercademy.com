@@ -6,7 +6,7 @@ heroImage: "/images/banners/physical-computing-with-microbit.webp"
 heroAlt: "T Krobot points at a micro:bit connected to an electronic circuit."
 audienceIds: ["students", "teachers"]
 domainIds: ["making", "cs"]
-platformIds: ["bbc-micro-bit"]
+platformIds: ["bbc-micro-bit", "makecode-microbit"]
 cardBlurb: "Students might make a light alarm or a reaction timer with the micro:bit, then test when it should respond."
 weight: 89
 signUpLabel: "Enquire for your school"
