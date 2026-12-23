@@ -88,10 +88,11 @@ const asset = getBannerAsset(src);
 	.banner-layers__foreground {
 		position: absolute;
 		bottom: calc(10pt - clamp(0px, 5vw, 72px));
-		right: clamp(0rem, 2vw, 2rem);
+		/* Hero copy stays left of this column (--hero-copy-max-width in ContentLayout). */
+		right: var(--hero-art-inset);
 		width: auto;
 		height: var(--banner-foreground-height, 101.25%);
-		max-width: min(46.8vw, 46.8rem);
+		max-width: var(--hero-art-max-width);
 		object-fit: contain;
 	}
 
@@ -112,7 +113,6 @@ const asset = getBannerAsset(src);
 		.banner-layers__foreground {
 			bottom: calc(-24px + 10pt);
 			height: 81%;
-			max-width: 42.3vw;
 		}
 	}
 
@@ -124,7 +124,11 @@ const asset = getBannerAsset(src);
 			right: auto;
 			width: var(--banner-foreground-mobile-width, 68vw);
 			height: auto;
-			max-height: var(--banner-foreground-mobile-max-height, 50%);
+			/* End above the hero copy, which starts at the hero's top padding. */
+			max-height: min(
+				var(--banner-foreground-mobile-max-height, 50%),
+				var(--hero-content-padding-top, var(--hero-mobile-content-top)) - var(--banner-foreground-mobile-top, 1.5rem) - 0.5rem
+			);
 			max-width: none;
 			transform: translateX(-50%);
 		}

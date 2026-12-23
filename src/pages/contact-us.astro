@@ -220,7 +220,7 @@ const heroBanner = getBannerAsset(heroImage);
 		font-size: var(--lead-font-size);
 		line-height: var(--lead-line-height);
 		color: rgba(255, 255, 255, 0.92);
-		max-width: 48ch;
+		max-width: min(48ch, var(--hero-copy-max-width));
 		text-wrap: pretty;
 	}
 

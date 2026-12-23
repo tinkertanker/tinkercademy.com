@@ -306,7 +306,7 @@ const featuredOpenSourceTools = openSourceTools.slice(0, 4);
 		line-height: var(--lead-line-height);
 		color: rgba(255, 255, 255, 0.92);
 		margin: 0;
-		max-width: 48ch;
+		max-width: min(48ch, var(--hero-copy-max-width));
 	}
 
 	.sc-hero__actions {
