@@ -41,7 +41,7 @@ On `tinkercademy.com`, `web-vitals` queues `web_vital_lcp`, `web_vital_inp` and 
 
 After deployment, confirm the events in GA4 Realtime. For reports, register `metric_rating` as an event-scoped custom dimension and `metric_value` as a custom metric if needed. Split by event name, page path and device category. Use the 75th percentile of event values from a raw export rather than adding values or averaging different metrics. Good thresholds: LCP ≤ 2,500 ms, INP ≤ 200 ms, CLS ≤ 0.1.
 
-The upright Rubik files come from [Rubik 2.300](https://github.com/google/fonts/tree/main/ofl/rubik) (`Rubik[wght].ttf`, SHA-256 `1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88`). For each `unicode-range` in `ContentLayout.astro`, run `pyftsubset 'Rubik[wght].ttf' --unicodes='<range>' --flavor=woff2 --output-file=<matching filename>` with FontTools 4.69.1 and Brotli. Preserve both subsets and the OFL licence.
+The upright Rubik files come from [Rubik 2.300](https://github.com/google/fonts/tree/main/ofl/rubik) (`Rubik[wght].ttf`, SHA-256 `1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88`). For each `unicode-range` in `ContentLayout.astro`, run `pyftsubset 'Rubik[wght].ttf' --unicodes='<range>' --flavor=woff2 --output-file=<matching filename>` with FontTools 4.69.1 and Brotli. Add `--layout-features+=tnum` only for the Latin subset so digits line up in price tables and counters. Preserve both subsets and the OFL licence.
 
 ## Deployment
 
