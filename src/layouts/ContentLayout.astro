@@ -145,10 +145,12 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 			gtag('js', new Date());
 			gtag('config', gaMeasurementId);
 
-			function report({ name, value, rating }) {
+			function report({ name, value, rating, id }) {
 				gtag('event', `web_vital_${name.toLowerCase()}`, {
 					metric_value: value,
 					metric_rating: rating,
+					// CLS and INP can report again after a tab switch; the ID groups those updates.
+					metric_id: id,
 					page_location: location.origin + location.pathname,
 				});
 			}
@@ -221,7 +223,8 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 		font-weight: 300 700;
 		font-display: swap;
 		src: url('/fonts/s/rubik/v31/rubik-variable-extended.woff2') format('woff2');
-		unicode-range: U+0100-1FFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2211, U+2213-FEFE;
+		/* Skip symbols this file lacks, such as ↗ and ✓, so they do not download it. */
+		unicode-range: U+0100-0237, U+02BC-0338, U+0400-0525, U+05B0-06F9, U+1E80-1EF3, U+2070-20AB, U+20AD-2121, U+2123-215E, U+2202-2211, U+2213-2265, U+25CA, U+FB01-FD3F;
 	}
 
 	@font-face {
