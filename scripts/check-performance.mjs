@@ -10,6 +10,8 @@ const budgets = {
 	'/professionals/': [475, 775],
 	'/individuals/': [500, 825],
 	'/courses-all/': [600, 1175],
+	// Has symbols that Rubik lacks, which must not download its extended font.
+	'/infocomm-club/': [500, 600],
 	'/programmes/physical-computing-with-microbit/': [350, 450],
 	'/programmes/microsoft-copilot/': [330, 400],
 };
