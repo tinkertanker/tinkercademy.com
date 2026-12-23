@@ -141,7 +141,13 @@ try {
 	const page = await context.newPage();
 	for (const path of paths) {
 		await page.setViewportSize({ width: viewports[0][0], height: viewports[0][1] });
-		await page.goto(`https://tinkercademy.com${path}`, { waitUntil: 'networkidle' });
+		const response = await page.goto(`https://tinkercademy.com${path}`, { waitUntil: 'networkidle' });
+		// A missing page or one without banner art would otherwise pass trivially.
+		if (!response?.ok() || !(await page.locator('.banner-layers').count())) {
+			failures++;
+			console.error(`FAIL ${path}: ${response?.ok() ? 'no banner art on this page' : `HTTP ${response?.status()}`}`);
+			continue;
+		}
 		await page.evaluate(() => document.fonts.ready);
 		const bad = [];
 		for (const [width, height] of viewports) {
@@ -164,7 +170,7 @@ try {
 	await browser.close();
 }
 if (failures) {
-	console.error(`\n${failures} of ${paths.length} pages have banner art over text.`);
+	console.error(`\n${failures} of ${paths.length} pages failed the banner overlap check.`);
 	process.exitCode = 1;
 } else {
 	console.log(`\nNo banner art covers text on ${paths.length} pages at ${viewports.length} viewports.`);
