@@ -5,7 +5,7 @@ duration: "3 days"
 heroImage: "/images/banners/certificate-in-technology-foundations-harnessing-the-power-of-internet-of-things-and-creative-digital-making.webp"
 audienceIds: ["public", "businesses"]
 domainIds: ["iot"]
-platformIds: ["esp32"]
+platformIds: ["esp32", "python"]
 courseType: "public"
 cardBlurb: "An SMU Academy module where participants program ESP32 microcontrollers in blocks and Python, and build connected prototypes that respond to sound, touch, and light."
 seoTitle: "IoT and Creative Digital Making (SMU Academy) — Tinkercademy"

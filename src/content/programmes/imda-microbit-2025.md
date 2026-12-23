@@ -5,7 +5,7 @@ duration: "24 hours"
 heroImage: "/images/banners/imda-microbit-2025.webp"
 audienceIds: ["students", "teachers"]
 domainIds: ["iot", "making"]
-platformIds: ["bbc-micro-bit"]
+platformIds: ["bbc-micro-bit", "makecode-microbit"]
 cardBlurb: "Run in 2025 for primary schools: students programmed the micro:bit in block-based MakeCode to control servos, LED strips, and buzzers."
 weight: 86
 signUpLabel: "Enquire about a similar workshop"

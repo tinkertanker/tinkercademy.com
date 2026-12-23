@@ -6,7 +6,7 @@ heroImage: "/images/banners/drone-coding-for-schools.webp"
 heroAlt: "T Krobot watches a small quadcopter beside a laptop showing block code."
 audienceIds: ["students", "teachers"]
 domainIds: ["cs"]
-platformIds: []
+platformIds: ["python"]
 cardBlurb: "Students code a short route for a classroom drone, then use what they see in a supervised flight to debug their instructions."
 weight: 81
 signUpLabel: "Enquire for your school"

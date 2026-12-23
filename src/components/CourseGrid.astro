@@ -1,7 +1,7 @@
 ---
 /**
  * CourseGrid — programme card grid with page title, search placeholder,
- * and the "Let's work together!" nav pill section at the bottom.
+ * and course navigation at the bottom.
  *
  * Props:
  *   programmes     — array of { slug, title, heroImage, audienceLabel, audienceId, duration, shortDescription }
@@ -66,7 +66,7 @@ const searchId = `course-search-${pageTitle.toLowerCase().replace(/[^a-z0-9]+/g,
 				<svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor">
 					<path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z" />
 				</svg>
-				<input id={searchId} type="search" placeholder="Search" autocomplete="off" data-course-search />
+				<input id={searchId} type="search" placeholder="Search courses" autocomplete="off" data-course-search />
 			</label>
 		</div>
 
@@ -94,15 +94,14 @@ const searchId = `course-search-${pageTitle.toLowerCase().replace(/[^a-z0-9]+/g,
 				/>
 			))}
 		</div>
-		<p class="course-listing__empty" data-course-empty hidden>No courses match that search yet.</p>
+		<p class="course-listing__empty" data-course-empty hidden>No matching courses.</p>
 	</div>
 </section>
 
-{/* Bottom "Let's work together!" nav section */}
 {navPills.length > 0 && (
 	<section class="pivot-section">
 		<div class="shell">
-			<h2 class="pivot-section__heading">Let's work together!</h2>
+			<h2 class="pivot-section__heading">Browse courses</h2>
 			<div class="pivot-section__pills">
 				{navPills.map((pill) => (
 					<a class="pivot-pill" href={pill.url}>{pill.label}</a>

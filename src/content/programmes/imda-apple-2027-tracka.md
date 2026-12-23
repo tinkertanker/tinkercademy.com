@@ -5,7 +5,7 @@ duration: "26 hours"
 heroImage: "/images/banners/imda-apple-2027-tracka-sec.webp"
 audienceIds: ["students", "teachers"]
 domainIds: ["uiux", "design-thinking"]
-platformIds: ["keynote", "swift"]
+platformIds: ["keynote", "swift-playgrounds"]
 cardBlurb: "A friendly, structured introduction to app design: students identify user needs, plan screens, test flows, and present a clickable app prototype built in Keynote on iPad — with content scaled for primary and secondary/JC levels."
 weight: 66
 homeFeaturedRank: 4

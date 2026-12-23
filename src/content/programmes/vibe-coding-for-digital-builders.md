@@ -5,7 +5,7 @@ duration: "2 days"
 heroImage: "/images/banners/vibe-coding-for-digital-builders.webp"
 audienceIds: ["public", "businesses"]
 domainIds: ["ai-engineering", "uiux", "webdev"]
-platformIds: ["html-css", "javascript", "chatgpt"]
+platformIds: ["chatgpt", "lovable", "supabase"]
 cardBlurb: "In two days, research a problem with ChatGPT, plan your screens and build a working web app with Lovable and Supabase without writing code by hand."
 weight: 99
 homeFeaturedRank: 1

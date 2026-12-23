@@ -5,7 +5,7 @@ duration: "24 hours"
 heroImage: "/images/banners/imda-phaser-2025.webp"
 audienceIds: ["students", "teachers"]
 domainIds: ["gamedev"]
-platformIds: ["html-css", "javascript", "git-github", "microsoft-copilot"]
+platformIds: ["phaserjs", "html", "javascript", "github-copilot"]
 cardBlurb: "Run in 2025 for schools: students learned HTML, JavaScript, and VS Code, then built 2D browser games with Phaser and AI-assisted coding."
 weight: 75
 seoTitle: "AI-Driven Game Development on Phaser - Tinkercademy: Coding and Making for Schools and Professionals"

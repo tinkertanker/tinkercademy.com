@@ -5,7 +5,7 @@ heroImage: "/images/banners/code-exp-2025.webp"
 heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, jumping beside a code editor, a web page and a trophy."
 audienceIds: ["students", "teachers"]
 domainIds: ["appdev", "webdev", "ai-engineering"]
-platformIds: ["react-native"]
+platformIds: []
 typeLabel: "Hackathon"
 cardBlurb: "6 editions · 2021–2026. An app-building hackathon format your organisation can adapt."
 weight: 30

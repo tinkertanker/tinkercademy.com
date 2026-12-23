@@ -8,7 +8,7 @@ interface Props {
 
 const {
 	id,
-	heading = 'Tinkercademy course enquiry form',
+	heading = 'Course enquiries',
 	subheading,
 	prefillCourse,
 } = Astro.props;
@@ -21,9 +21,8 @@ const {
 			<p set:html={subheading} />
 		) : (
 			<p>
-				Please fill in this form, or email us at
-				<a href="mailto:hello@tk.sg">hello@tk.sg</a>, and we&apos;ll get back to you
-				ASAP!
+				Use this form or email <a href="mailto:hello@tk.sg">hello@tk.sg</a>.
+				We’ll reply as soon as we can.
 			</p>
 		)}
 	</div>
@@ -46,7 +45,7 @@ const {
 			</label>
 
 			<label class="contact-field">
-				<span>School/organisation</span>
+				<span>School or organisation</span>
 				<input type="text" name="q31_org" autocomplete="organization" />
 			</label>
 
@@ -58,7 +57,7 @@ const {
 			<label class="contact-field">
 				<span>Phone number</span>
 				<input type="tel" name="q42_phoneNumber[full]" autocomplete="tel" inputmode="numeric" placeholder="00000000" />
-				<small>Optional, if you prefer to be contacted via phone.</small>
+				<small>Only if you’d prefer a call.</small>
 			</label>
 
 			<label class="contact-field contact-field--full">
@@ -67,13 +66,13 @@ const {
 			</label>
 
 			<label class="contact-field contact-field--full">
-				<span>Comments/questions</span>
+				<span>Comments or questions</span>
 				<textarea name="q41_comments" rows="7"></textarea>
 			</label>
 		</div>
 
 		<div class="contact-form__actions">
-			<button type="submit">Submit</button>
+			<button type="submit">Send enquiry</button>
 		</div>
 
 		<div class="contact-form__honeypot" aria-hidden="true">
