@@ -145,10 +145,12 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 			gtag('js', new Date());
 			gtag('config', gaMeasurementId);
 
-			function report({ name, value, rating }) {
+			function report({ name, value, rating, id }) {
 				gtag('event', `web_vital_${name.toLowerCase()}`, {
 					metric_value: value,
 					metric_rating: rating,
+					// CLS and INP can report again after a tab switch; the ID groups those updates.
+					metric_id: id,
 					page_location: location.origin + location.pathname,
 				});
 			}
