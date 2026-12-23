@@ -259,6 +259,12 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 		--heading: 'IBM Plex Serif', Georgia, serif;
 		--page-title-font-size: clamp(2rem, 4.5vw, 3.2rem);
 		--hero-title-max-width: 100%;
+		/* Banner art sits in a right-hand column from 810px (BannerLayers.astro).
+		   Hero copy in a centred .shell ends before it:
+		   50vw + 50% is the shell's right edge seen from the viewport's left. */
+		--hero-art-inset: clamp(0rem, 2vw, 2rem);
+		--hero-art-max-width: min(46.8vw, 46.8rem);
+		--hero-copy-max-width: 100%;
 		--hero-title-glow: 0 0 1px rgba(255, 255, 255, 0.4), 0 0 18px rgba(240, 93, 87, 0.38), 0 0 36px rgba(240, 93, 87, 0.2);
 		--hero-title-peak: 0 0 2px rgba(255, 255, 255, 0.55), 0 0 28px rgba(240, 93, 87, 0.58), 0 0 52px rgba(240, 93, 87, 0.32);
 		--hero-desktop-scrim: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0) 70%);
@@ -334,15 +340,22 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 		}
 	}
 
+	@media (min-width: 810px) {
+		:root {
+			--hero-copy-max-width: calc(50vw + 50% - var(--hero-art-max-width) - var(--hero-art-inset) - 1rem);
+		}
+	}
+
 	@media (min-width: 810px) and (max-width: 1199px) {
 		:root {
-			--hero-title-max-width: 60vw;
+			--hero-art-max-width: 42.3vw;
+			--hero-title-max-width: min(60vw, var(--hero-copy-max-width));
 		}
 	}
 
 	@media (min-width: 1200px) {
 		:root {
-			--hero-title-max-width: 40vw;
+			--hero-title-max-width: min(40vw, var(--hero-copy-max-width));
 		}
 	}
 

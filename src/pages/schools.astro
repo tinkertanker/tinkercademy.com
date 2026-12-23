@@ -245,7 +245,7 @@ const cards = (await getProgrammesBySlugs(cardSlugs)).map((programme) =>
 		line-height: var(--lead-line-height);
 		color: rgba(255, 255, 255, 0.92);
 		margin: 0;
-		max-width: 48ch;
+		max-width: min(48ch, var(--hero-copy-max-width));
 	}
 
 	.sch-intro {

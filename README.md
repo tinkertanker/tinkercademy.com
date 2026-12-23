@@ -24,6 +24,7 @@ Programme HTML advertises this alternative with `rel="alternate" type="text/mark
 - `pnpm run check` runs `astro check`.
 - `pnpm test` runs the source-level tests; `pnpm run test:seo` checks a production build (`SITE_URL=https://tinkercademy.com pnpm run build` first).
 - `pnpm run check:performance` opens that build in Chromium. Run `pnpm exec playwright-core install --only-shell chromium` once, or set `CHROME` to an installed Chrome executable.
+- `pnpm run check:banner-overlap` fails when banner art covers hero text or buttons on any built page, across about 240 phone, foldable, tablet and desktop viewports in portrait and landscape. Pass paths such as `/courses-all/` to check only those pages.
 - `pnpm run import:live` crawled the retired Framer site. It now fails closed because `tinkercademy.com` serves this Astro build; edit `src/data/pages/*.json` directly.
 - `pnpm run import:framer` refreshes legacy Framer-backed structured data from `.env.local` or `.env`.
 

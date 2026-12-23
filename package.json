@@ -26,6 +26,7 @@
     "check": "astro check",
     "check:links": "node scripts/check-links.mjs",
     "check:performance": "node scripts/check-performance.mjs",
+    "check:banner-overlap": "node scripts/check-banner-overlap.mjs",
     "check:freshness": "node scripts/check-freshness.mjs",
     "banners:generate": "node scripts/banner/generate-banners.mjs",
     "banners:check": "node scripts/banner/generate-banners.mjs --check",
