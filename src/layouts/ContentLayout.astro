@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { getSiteData } from '../lib/data.js';
 import { serializeJsonLd } from '../lib/seo.ts';
 import { themeScript } from '../scripts/theme-inline.js';
+import webVitalsUrl from 'web-vitals?url';
 
 const site = getSiteData();
 const defaultOpenGraph = site.siteSettings?.default_seo?.openGraph;
@@ -21,7 +22,7 @@ const {
 	internalLinkOrigin = null,
 	showSearch = true,
 	externalEnquiries = null,
-	/* Optional LCP hero image preload: { src, srcset?, sizes? } */
+	/* Optional LCP hero image preload: { src, srcset?, sizes?, type?, background? } */
 	preloadHero = null,
 } = Astro.props;
 
@@ -73,6 +74,21 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 		<link rel="preconnect" href="https://www.googletagmanager.com" />
 		<link rel="dns-prefetch" href="https://www.google-analytics.com" />
 
+		{/* Course heroes paint the full-width ground before their smaller illustration. */}
+		{preloadHero?.background && (
+			<link rel="preload" as="image" href={preloadHero.background} fetchpriority="high" />
+		)}
+		{preloadHero && (
+			<link
+				rel="preload"
+				as="image"
+				type={preloadHero.type}
+				href={preloadHero.src}
+				imagesrcset={preloadHero.srcset}
+				imagesizes={preloadHero.sizes}
+				fetchpriority="high"
+			/>
+		)}
 		{/* Above-the-fold fonts (headings + body); the rest load on demand. */}
 		<link
 			rel="preload"
@@ -85,20 +101,9 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 			rel="preload"
 			as="font"
 			type="font/woff2"
-			href="/fonts/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-B4i1VU80V4bVkA.woff2"
+			href="/fonts/s/rubik/v31/rubik-variable-latin.woff2"
 			crossorigin
 		/>
-
-		{preloadHero && (
-			<link
-				rel="preload"
-				as="image"
-				href={preloadHero.src}
-				imagesrcset={preloadHero.srcset}
-				imagesizes={preloadHero.sizes}
-				fetchpriority="high"
-			/>
-		)}
 
 		<meta property="og:type" content={ogType} />
 		<meta property="og:site_name" content={siteName} />
@@ -132,13 +137,31 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 		<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
-		<script is:inline define:vars={{ gaMeasurementId }}>
+		<script is:inline define:vars={{ gaMeasurementId, webVitalsUrl }}>
 			window.dataLayer = window.dataLayer || [];
 			function gtag() {
 				dataLayer.push(arguments);
 			}
 			gtag('js', new Date());
 			gtag('config', gaMeasurementId);
+
+			function report({ name, value, rating }) {
+				gtag('event', `web_vital_${name.toLowerCase()}`, {
+					metric_value: value,
+					metric_rating: rating,
+					page_location: location.origin + location.pathname,
+				});
+			}
+
+			if (location.hostname === 'tinkercademy.com') {
+				// The observers read buffered entries, so avoid competing with the hero.
+				window.addEventListener('load', async () => {
+					const { onLCP, onINP, onCLS } = await import(webVitalsUrl);
+					onLCP(report);
+					onINP(report);
+					onCLS(report);
+				}, { once: true });
+			}
 		</script>
 		<script is:inline type="application/ld+json" set:html={serializeJsonLd(organisationSchema)}></script>
 		{additionalSchemas.filter(Boolean).map((schema) => (
@@ -192,44 +215,21 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 		size-adjust: 95%;
 	}
 
+	/* Rubik 2.300: one file across weights, with other scripts loaded on demand. */
 	@font-face {
 		font-family: 'Rubik';
-		font-style: normal;
-		font-weight: 300;
+		font-weight: 300 700;
 		font-display: swap;
-		src: url('/fonts/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-WYiFV0U1.woff2') format('woff2');
+		src: url('/fonts/s/rubik/v31/rubik-variable-extended.woff2') format('woff2');
+		unicode-range: U+0100-1FFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2211, U+2213-FEFE;
 	}
 
 	@font-face {
 		font-family: 'Rubik';
-		font-style: normal;
-		font-weight: 400;
+		font-weight: 300 700;
 		font-display: swap;
-		src: url('/fonts/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-B4i1VU80V4bVkA.woff2') format('woff2');
-	}
-
-	@font-face {
-		font-family: 'Rubik';
-		font-style: normal;
-		font-weight: 500;
-		font-display: swap;
-		src: url('/fonts/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-NYiFV0U1.woff2') format('woff2');
-	}
-
-	@font-face {
-		font-family: 'Rubik';
-		font-style: normal;
-		font-weight: 600;
-		font-display: swap;
-		src: url('/fonts/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-2Y-1VU80V4bVkA.woff2') format('woff2');
-	}
-
-	@font-face {
-		font-family: 'Rubik';
-		font-style: normal;
-		font-weight: 700;
-		font-display: swap;
-		src: url('/fonts/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-4I-1VU80V4bVkA.woff2') format('woff2');
+		src: url('/fonts/s/rubik/v31/rubik-variable-latin.woff2') format('woff2');
+		unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+FEFF, U+FFFD;
 	}
 
 	@font-face {
@@ -257,6 +257,7 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 		--page-title-font-size: clamp(2rem, 4.5vw, 3.2rem);
 		--hero-title-max-width: 100%;
 		--hero-title-glow: 0 0 1px rgba(255, 255, 255, 0.4), 0 0 18px rgba(240, 93, 87, 0.38), 0 0 36px rgba(240, 93, 87, 0.2);
+		--hero-title-peak: 0 0 2px rgba(255, 255, 255, 0.55), 0 0 28px rgba(240, 93, 87, 0.58), 0 0 52px rgba(240, 93, 87, 0.32);
 		--hero-desktop-scrim: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0) 70%);
 		--hero-mobile-min-height: 260px;
 		--hero-mobile-content-top: 200px;
@@ -361,8 +362,47 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 			text-shadow: var(--hero-title-glow);
 		}
 		50% {
-			text-shadow: 0 0 2px rgba(255, 255, 255, 0.55), 0 0 28px rgba(240, 93, 87, 0.58), 0 0 52px rgba(240, 93, 87, 0.32);
+			text-shadow: var(--hero-title-peak);
 		}
+	}
+
+	h1[data-glow] {
+		text-shadow: var(--hero-title-glow);
+	}
+
+	/* Cross-fading prepainted shadows helps phone taps but slowed desktop theme
+	   changes. Only plain-text titles can mirror their line breaks this way. */
+	@supports (content: attr(data-glow) / '') {
+		@media (max-width: 809px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+			h1[data-glow] {
+				position: relative;
+				isolation: isolate;
+				animation: none;
+				text-shadow: none;
+			}
+
+			h1[data-glow]::before,
+			h1[data-glow]::after {
+				content: attr(data-glow) / '';
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+				pointer-events: none;
+				color: transparent;
+				text-shadow: var(--hero-title-glow);
+				animation: hero-fade 2.25s ease-in-out infinite alternate;
+			}
+
+			h1[data-glow]::after {
+				text-shadow: var(--hero-title-peak);
+				animation-direction: alternate-reverse;
+			}
+		}
+	}
+
+	@keyframes hero-fade {
+		from { opacity: 1; }
+		to { opacity: 0; }
 	}
 
 	* {

@@ -21,6 +21,10 @@ Each scene produces three assets:
 - `<id>.webp` — the established 1600×900 composite for cards, metadata, and
   consumers that have not migrated to independent layers.
 
+Programme scenes with a `motif` also produce an 800px-wide illustration
+(`<id>-foreground-800.webp`) and card (`<id>-card.webp`). The hero preload
+and image share a source set. Social previews keep the full composite.
+
 Intrinsic layer dimensions are written to
 `src/generated/banner-assets.json`. Point `heroImage:` frontmatter or static
 page `hero_image` at the composite path; `BannerLayers.astro` resolves the two

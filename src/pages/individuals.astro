@@ -35,7 +35,7 @@ const programmeTypes = [
 		title: 'micro:bit',
 		body: 'Work through our micro:bit Tinker Kit and Breakout Board tutorials, plus our foundational getting-started material. Perfect for learners who want to start tinkering with hardware.',
 		url: '/microbit/',
-		image: '/images/umn5KF0HteARaEOItuxLHewrjRQ.jpg',
+		image: '/images/individuals-workshops.webp',
 	},
 	{
 		title: 'Tinker X',
@@ -64,7 +64,7 @@ const publicProgrammes = (await getProgrammesForSurface('individuals')).map((pro
 		)}
 		<div class="aud-hero__scrim"></div>
 		<div class="aud-hero__content shell">
-			<h1 class="aud-hero__title">{heroTitle}</h1>
+			<h1 class="aud-hero__title" data-glow={heroTitle}>{heroTitle}</h1>
 			<p class="aud-hero__lead">{heroLead}</p>
 			<HeroEmailAction />
 		</div>
@@ -173,7 +173,6 @@ const publicProgrammes = (await getProgrammesForSurface('individuals')).map((pro
 		color: #fff;
 		margin: 0;
 		max-width: min(22ch, var(--hero-title-max-width));
-		text-shadow: var(--hero-title-glow);
 	}
 
 	.aud-hero__lead {

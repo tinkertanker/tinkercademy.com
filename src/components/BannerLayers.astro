@@ -1,5 +1,5 @@
 ---
-import { getBannerAsset } from '../lib/banner-assets';
+import { getBannerAsset, getBannerForeground } from '../lib/banner-assets';
 
 interface Props {
 	src: string;
@@ -30,11 +30,11 @@ const asset = getBannerAsset(src);
 			aria-hidden="true"
 			loading="eager"
 			fetchpriority={priority === 'background' ? 'high' : 'auto'}
-			decoding={priority === 'foreground' ? 'sync' : 'async'}
+			decoding="sync"
 		/>
 		<img
 			class="banner-layers__foreground"
-			src={asset.foreground}
+			{...getBannerForeground(asset)}
 			width={asset.foregroundWidth}
 			height={asset.foregroundHeight}
 			alt=""

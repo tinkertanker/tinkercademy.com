@@ -23,6 +23,7 @@ Programme HTML advertises this alternative with `rel="alternate" type="text/mark
 - `pnpm run build` builds the site.
 - `pnpm run check` runs `astro check`.
 - `pnpm test` runs the source-level tests; `pnpm run test:seo` checks a production build (`SITE_URL=https://tinkercademy.com pnpm run build` first).
+- `pnpm run check:performance` opens that build in Chromium. Run `pnpm exec playwright-core install --only-shell chromium` once, or set `CHROME` to an installed Chrome executable.
 - `pnpm run import:live` crawled the retired Framer site. It now fails closed because `tinkercademy.com` serves this Astro build; edit `src/data/pages/*.json` directly.
 - `pnpm run import:framer` refreshes legacy Framer-backed structured data from `.env.local` or `.env`.
 
@@ -31,6 +32,16 @@ Programme HTML advertises this alternative with `rel="alternate" type="text/mark
 Build and render the Astro site before drawing conclusions about its current design. The captures under `docs/screenshots/live/` and audits under `prompt-exports/` document the retired pre-rebuild Framer site; they are migration references, not current visual baselines.
 
 The active font declarations live in `src/layouts/ContentLayout.astro`: IBM Plex Serif for headings, Rubik for body and UI, Fragment Mono for code accents, and a Lora subset used only for ampersands.
+
+## Performance checks and field data
+
+`scripts/check-performance.mjs` checks seven routes at 390 × 844 and 1366 × 768, both at 2× pixel density. It intercepts requests and counts the built files Chromium requests before scrolling, including HTML and scripts **before HTTP compression**. These totals differ from network transfer sizes. CI fails on a page over its budget, fonts totalling over 90 KB, a requested image above 200 KB or a partner logo above 125 KB, including lazy logos. Check which resources grew before changing a budget. Lab timings vary too much to gate CI.
+
+On `tinkercademy.com`, `web-vitals` queues `web_vital_lcp`, `web_vital_inp` and `web_vital_cls` for the existing GA4 tag. The event parameters are `metric_value` (milliseconds for LCP and INP, unitless for CLS), `metric_rating` and `page_location` without the query or fragment. No element text, interaction targets or additional identifiers are sent by this code. The existing tag still controls its own collection. INP requires an interaction; switch tabs or leave the page to flush metrics.
+
+After deployment, confirm the events in GA4 Realtime. For reports, register `metric_rating` as an event-scoped custom dimension and `metric_value` as a custom metric if needed. Split by event name, page path and device category. Use the 75th percentile of event values from a raw export rather than adding values or averaging different metrics. Good thresholds: LCP ≤ 2,500 ms, INP ≤ 200 ms, CLS ≤ 0.1.
+
+The upright Rubik files come from [Rubik 2.300](https://github.com/google/fonts/tree/main/ofl/rubik) (`Rubik[wght].ttf`, SHA-256 `1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88`). For each `unicode-range` in `ContentLayout.astro`, run `pyftsubset 'Rubik[wght].ttf' --unicodes='<range>' --flavor=woff2 --output-file=<matching filename>` with FontTools 4.69.1 and Brotli. Add `--layout-features+=tnum` only for the Latin subset so digits line up in price tables and counters. Preserve both subsets and the OFL licence.
 
 ## Deployment
 

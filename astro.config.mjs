@@ -38,7 +38,8 @@ export default defineConfig({
 	},
 	prefetch: {
 		prefetchAll: true,
-		defaultStrategy: 'viewport',
+		// Wait for hover or keyboard focus instead of fetching every visible course and filter.
+		defaultStrategy: 'hover',
 	},
 	build: {
 		/* Per-page CSS tops out around ~30 KiB, so inlining everything is

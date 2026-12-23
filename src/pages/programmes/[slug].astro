@@ -7,7 +7,7 @@ import HeadingOutline from '../../components/HeadingOutline.astro';
 import TestimonialCarousel from '../../components/TestimonialCarousel.astro';
 import ProgrammeSeriesNav from '../../components/ProgrammeSeriesNav.astro';
 import ContentLayout from '../../layouts/ContentLayout.astro';
-import { getBannerAsset } from '../../lib/banner-assets';
+import { getBannerAsset, getBannerForeground } from '../../lib/banner-assets';
 import { createProgrammeFilterHref } from '../../lib/programme-filters.ts';
 import { getAllProgrammes, getProgrammeBySlug } from '../../lib/programmes.ts';
 import { clipDescription, serializeJsonLd } from '../../lib/seo.ts';
@@ -193,7 +193,7 @@ const breadcrumbSchema = {
 	canonical={canonical}
 	alternateMarkdown={`${canonical}index.md`}
 	image={programme.heroImage ?? undefined}
-	preloadHero={heroBanner ? { src: heroBanner.foreground } : null}
+	preloadHero={heroBanner ? { ...getBannerForeground(heroBanner), background: heroBanner.background } : null}
 	externalEnquiries={externalEnquiries}
 >
 	<section class="prog-hero">
@@ -204,7 +204,7 @@ const breadcrumbSchema = {
 			{isTechnologyFoundationsCertificate && (
 				<p class="prog-hero__eyebrow">{certificateEyebrow}</p>
 			)}
-			<h1 class="prog-hero__title">{heroTitle}</h1>
+			<h1 class="prog-hero__title" data-glow={heroTitle}>{heroTitle}</h1>
 			{(programme.entry.data.heroLead || duration) && (
 				<p class="prog-hero__duration">{programme.entry.data.heroLead ?? duration}</p>
 			)}
@@ -454,7 +454,6 @@ const breadcrumbSchema = {
 		margin: 0;
 		max-width: min(45%, 32rem);
 		overflow-wrap: anywhere;
-		text-shadow: var(--hero-title-glow);
 	}
 
 	.prog-hero__duration {
