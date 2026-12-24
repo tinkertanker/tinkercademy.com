@@ -169,6 +169,7 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 		{additionalSchemas.filter(Boolean).map((schema) => (
 			<script is:inline type="application/ld+json" set:html={serializeJsonLd(schema)}></script>
 		))}
+		<slot name="head" />
 	</head>
 	<body>
 		<a class="skip-link" href="#main-content">Skip to main content</a>

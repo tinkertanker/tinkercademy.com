@@ -196,6 +196,20 @@ const breadcrumbSchema = {
 	preloadHero={heroBanner ? { ...getBannerForeground(heroBanner), background: heroBanner.background } : null}
 	externalEnquiries={externalEnquiries}
 >
+	<Fragment slot="head">
+		{seriesCourses.length > 0 && (
+			<>
+				{/* Wait for the selector and its scroll handler before taking the incoming snapshot. */}
+				<link rel="expect" href="#main-content" blocking="render" />
+				<style is:inline>
+					@media (prefers-reduced-motion: no-preference) {
+						@view-transition { navigation: auto; }
+						::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; }
+					}
+				</style>
+			</>
+		)}
+	</Fragment>
 	<section class="prog-hero">
 		{programme.heroImage && (
 			<BannerLayers src={programme.heroImage} alt={programme.title} description={heroAlt} priority="foreground" />
@@ -573,9 +587,8 @@ const breadcrumbSchema = {
 		color: var(--theme-text, rgb(51, 51, 51));
 	}
 
-	/* Fee links to the Details table; accent colour signals it is actionable. */
 	.prog-meta__fee {
-		color: var(--theme-link, var(--accent-dark));
+		color: inherit;
 		text-decoration: none;
 	}
 

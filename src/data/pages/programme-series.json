@@ -16,5 +16,47 @@
 				"shortTitle": "Agentic Engineering"
 			}
 		]
+	},
+	{
+		"id": "ai-agents",
+		"label": "AI Agents",
+		"courses": [
+			{
+				"slug": "working-with-your-first-ai-agent",
+				"shortTitle": "Your First AI Agent"
+			},
+			{
+				"slug": "agentic-workflows-for-businesses",
+				"shortTitle": "Agentic Workflows"
+			}
+		]
+	},
+	{
+		"id": "code-for-fun",
+		"label": "Code for Fun",
+		"courses": [
+			{
+				"slug": "code-for-fun-baseline-workshop",
+				"shortTitle": "Baseline Workshop"
+			},
+			{
+				"slug": "code-for-fun-ai-workshop",
+				"shortTitle": "AI Workshop"
+			}
+		]
+	},
+	{
+		"id": "imda-apple-2027",
+		"label": "Infocomm LEARN with Apple 2027",
+		"courses": [
+			{
+				"slug": "imda-apple-2027-tracka",
+				"shortTitle": "Track A: App Design"
+			},
+			{
+				"slug": "imda-apple-2027-trackb",
+				"shortTitle": "Track B: Swift"
+			}
+		]
 	}
 ]
