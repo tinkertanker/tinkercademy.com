@@ -267,7 +267,9 @@ Three registers, same system — pick per audience, don't invent new styles:
 reads as a room, clearly behind the illustration. Source priority (audited
 25 Aug against `hero-image-review.json` `currentImage`): real photo first,
 else the page's own original, else the best retired AI candidate. Never fade
-in abstract art thinking it's a photo — check the file.
+in abstract art thinking it's a photo — check the file. Add `"blur": 5.4` to
+AI-generated and stock-style photos so they sit out of focus; leave photos of
+our own spaces sharp.
 
 ## Mascot handling (automatic)
 
