@@ -84,7 +84,7 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 >
 	{/* ═══════════ 1. Hero ═══════════════════════════════════════════════ */}
 	<section class="home-hero">
-		<picture>
+		<picture class="home-hero__photo">
 			<source type={HOME_HERO_AVIF.type} srcset={HOME_HERO_AVIF.srcset} sizes={HOME_HERO_AVIF.sizes} />
 			<img
 				class="home-hero__bg"
@@ -384,6 +384,14 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 		}
 	}
 
+	/* A box of its own, so a scroll effect can move the photo without
+	   touching the image's transform, which the info-button zoom owns. */
+	.home-hero > :global(.home-hero__photo) {
+		position: absolute;
+		inset: 0;
+		display: block;
+	}
+
 	.home-hero__bg {
 		position: absolute;
 		inset: 0;
@@ -393,31 +401,27 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 		object-position: center 40%;
 	}
 
-	@property --photo-scale {
-		syntax: '<number>';
-		inherits: true;
-		initial-value: 1;
-	}
-
-	@supports (animation-timeline: scroll()) {
+	/* The photo holds still from when the hero's top reaches the top of the
+	   screen, while the text scrolls away and the next section slides up over
+	   the photo. Only translate animates, so it stays on the compositor. */
+	@supports (animation-timeline: view()) {
 		@media (prefers-reduced-motion: no-preference) {
 			.home-hero {
-				transform-origin: center bottom;
-				animation-name: frame-hero;
-				animation-timeline: scroll(root);
-				animation-range: 0px 380px;
-				animation-timing-function: linear;
-				animation-fill-mode: both;
+				view-timeline: --home-hero;
 			}
 
-			/* Leave the image's transform free for the existing info-button zoom. */
-			.home-hero__bg { scale: var(--photo-scale); }
+			.home-hero > :global(.home-hero__photo) {
+				animation-name: hero-photo-pin;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
+				animation-timeline: --home-hero;
+				animation-range: exit 0% exit 100%;
+			}
 		}
 	}
 
-	@keyframes frame-hero {
-		from { scale: 1; border-radius: 0; --photo-scale: 1; }
-		to { scale: 0.9; border-radius: min(4vw, 44px); --photo-scale: 1.12; }
+	@keyframes hero-photo-pin {
+		to { translate: 0 100%; }
 	}
 
 	.home-hero__scrim {
