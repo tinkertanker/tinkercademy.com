@@ -54,15 +54,13 @@ The `TT quotes and proposals` shared drive (driveId `0AA8LxrLEtT54Uk9PVA`). Top-
 ### Binary and auth
 
 ```bash
-# Canonical path on this machine (may change across fnm_multishells versions —
-# if missing, search: `ls ~/.local/state/fnm_multishells/*/bin/gws`)
-export GWS="/Users/yingjie/.local/state/fnm_multishells/28844_1776857274958/bin/gws"
+export GWS="$(command -v gws)"
 
 # Always unset the broken credentials-file env var — keyring-backed auth works.
 unset GOOGLE_WORKSPACE_CLI_CREDENTIALS_FILE
 ```
 
-If the path above is stale, `find ~/.local/state/fnm_multishells -name gws -type f` locates it.
+If `gws` isn't on `PATH`, `find ~/.local/state/fnm_multishells -name gws -type f` locates an fnm-managed copy.
 
 ### Commands you will actually use
 

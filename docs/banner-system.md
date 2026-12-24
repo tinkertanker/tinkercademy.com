@@ -21,6 +21,10 @@ Each scene produces three assets:
 - `<id>.webp` — the established 1600×900 composite for cards, metadata, and
   consumers that have not migrated to independent layers.
 
+Programme scenes with a `motif` also produce an 800px-wide illustration
+(`<id>-foreground-800.webp`) and card (`<id>-card.webp`). The hero preload
+and image share a source set. Social previews keep the full composite.
+
 Intrinsic layer dimensions are written to
 `src/generated/banner-assets.json`. Point `heroImage:` frontmatter or static
 page `hero_image` at the composite path; `BannerLayers.astro` resolves the two
@@ -263,7 +267,9 @@ Three registers, same system — pick per audience, don't invent new styles:
 reads as a room, clearly behind the illustration. Source priority (audited
 25 Aug against `hero-image-review.json` `currentImage`): real photo first,
 else the page's own original, else the best retired AI candidate. Never fade
-in abstract art thinking it's a photo — check the file.
+in abstract art thinking it's a photo — check the file. Add `"blur": 5.4` to
+AI-generated and stock-style photos so they sit out of focus; leave photos of
+our own spaces sharp.
 
 ## Mascot handling (automatic)
 

@@ -5,7 +5,7 @@ duration: "2 days"
 heroImage: "/images/banners/unityarvr.webp"
 audienceIds: ["public", "businesses"]
 domainIds: ["gamedev"]
-platformIds: ["unity", "ar-vr"]
+platformIds: ["unity", "c-sharp"]
 cardBlurb: "A two-day Unity course: the editor, C# scripting, and interactive 3D scenes on day 1; AR and VR experiences on day 2."
 weight: 30
 signUpLabel: "Enquire now"

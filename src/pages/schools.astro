@@ -9,7 +9,7 @@
  *   4. Our school clients (logo strip)
  *   5. Code for Fun (feature)
  *   6. Infocomm LEARN Roadmap (feature)
- *   7. Let's work together! pivot pills
+ *   7. Audience and course links
  *   8. School courses (programme cards)
  *   9. Closing CTA banner
  */
@@ -91,7 +91,7 @@ const cards = (await getProgrammesBySlugs(cardSlugs)).map((programme) =>
 		)}
 		<div class="aud-hero__scrim"></div>
 		<div class="aud-hero__content shell">
-			<h1 class="aud-hero__title">{heroTitle}</h1>
+			<h1 class="aud-hero__title" data-glow={heroTitle}>{heroTitle}</h1>
 			<p class="aud-hero__lead">{heroLead}</p>
 			<HeroEmailAction />
 		</div>
@@ -153,11 +153,11 @@ const cards = (await getProgrammesBySlugs(cardSlugs)).map((programme) =>
 
 	<section class="aud-pivot">
 		<div class="shell">
-			<h2 class="aud-pivot__heading">Let's work together!</h2>
+			<h2 class="aud-pivot__heading">Courses by audience</h2>
 			<div class="aud-pivot__pills">
 				<a class="aud-pivot__pill" href="/professionals/">Professionals</a>
 				<a class="aud-pivot__pill" href="/individuals/">Individuals</a>
-				<a class="aud-pivot__pill" href="/courses-schools/">Browse Courses</a>
+				<a class="aud-pivot__pill" href="/courses-schools/">All school courses</a>
 			</div>
 		</div>
 	</section>
@@ -237,7 +237,6 @@ const cards = (await getProgrammesBySlugs(cardSlugs)).map((programme) =>
 		color: #fff;
 		margin: 0;
 		max-width: min(22ch, var(--hero-title-max-width));
-		text-shadow: var(--hero-title-glow);
 	}
 
 	.aud-hero__lead {
@@ -246,7 +245,7 @@ const cards = (await getProgrammesBySlugs(cardSlugs)).map((programme) =>
 		line-height: var(--lead-line-height);
 		color: rgba(255, 255, 255, 0.92);
 		margin: 0;
-		max-width: 48ch;
+		max-width: min(48ch, var(--hero-copy-max-width));
 	}
 
 	.sch-intro {

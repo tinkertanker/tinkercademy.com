@@ -356,7 +356,11 @@ test('programme heroes preload the movable illustration and share the full card 
 		const hero = $('.prog-hero .banner-layers__foreground');
 		assert.equal(hero.attr('src'), src);
 		assert.equal(hero.attr('decoding'), 'sync');
-		assert.equal($(`link[rel="preload"][as="image"][href="${src}"]`).length, 1);
+		const preload = $(`link[rel="preload"][as="image"][href="${src}"]`);
+		assert.equal(preload.length, 1);
+		assert.match(hero.attr('srcset'), /-foreground-800\.webp 800w/);
+		assert.equal(preload.attr('imagesrcset'), hero.attr('srcset'));
+		assert.equal(preload.attr('imagesizes'), hero.attr('sizes'));
 		assert.equal($('meta[property="og:image"]').attr('content'), `https://tinkercademy.com/images/banners/${slug}.webp`);
 	}
 });

@@ -3,6 +3,7 @@
     "/images/banners/about-us.webp": {
       "background": "/images/banners/about-us-background.webp",
       "foreground": "/images/banners/about-us-foreground.webp",
+      "mobileForeground": "/images/banners/about-us-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 808,
@@ -11,6 +12,8 @@
     "/images/banners/advanced-agentic-coding-with-claude-code-or-codex.webp": {
       "background": "/images/banners/advanced-agentic-coding-with-claude-code-or-codex-background.webp",
       "foreground": "/images/banners/advanced-agentic-coding-with-claude-code-or-codex-foreground.webp",
+      "smallForeground": "/images/banners/advanced-agentic-coding-with-claude-code-or-codex-foreground-800.webp",
+      "card": "/images/banners/advanced-agentic-coding-with-claude-code-or-codex-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -22,6 +25,8 @@
     "/images/banners/agentic-ai-for-digital-builders.webp": {
       "background": "/images/banners/agentic-ai-for-digital-builders-background.webp",
       "foreground": "/images/banners/agentic-ai-for-digital-builders-foreground.webp",
+      "smallForeground": "/images/banners/agentic-ai-for-digital-builders-foreground-800.webp",
+      "card": "/images/banners/agentic-ai-for-digital-builders-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -33,6 +38,8 @@
     "/images/banners/ai-assisted-game-development.webp": {
       "background": "/images/banners/ai-assisted-game-development-background.webp",
       "foreground": "/images/banners/ai-assisted-game-development-foreground.webp",
+      "smallForeground": "/images/banners/ai-assisted-game-development-foreground-800.webp",
+      "card": "/images/banners/ai-assisted-game-development-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -41,6 +48,8 @@
     "/images/banners/ai-assisted-web-development.webp": {
       "background": "/images/banners/ai-assisted-web-development-background.webp",
       "foreground": "/images/banners/ai-assisted-web-development-foreground.webp",
+      "smallForeground": "/images/banners/ai-assisted-web-development-foreground-800.webp",
+      "card": "/images/banners/ai-assisted-web-development-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -49,6 +58,8 @@
     "/images/banners/build-for-mobile-with-react-native.webp": {
       "background": "/images/banners/build-for-mobile-with-react-native-background.webp",
       "foreground": "/images/banners/build-for-mobile-with-react-native-foreground.webp",
+      "smallForeground": "/images/banners/build-for-mobile-with-react-native-foreground-800.webp",
+      "card": "/images/banners/build-for-mobile-with-react-native-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -60,6 +71,8 @@
     "/images/banners/certificate-in-technology-foundations-harnessing-the-power-of-internet-of-things-and-creative-digital-making.webp": {
       "background": "/images/banners/certificate-in-technology-foundations-harnessing-the-power-of-internet-of-things-and-creative-digital-making-background.webp",
       "foreground": "/images/banners/certificate-in-technology-foundations-harnessing-the-power-of-internet-of-things-and-creative-digital-making-foreground.webp",
+      "smallForeground": "/images/banners/certificate-in-technology-foundations-harnessing-the-power-of-internet-of-things-and-creative-digital-making-foreground-800.webp",
+      "card": "/images/banners/certificate-in-technology-foundations-harnessing-the-power-of-internet-of-things-and-creative-digital-making-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -71,6 +84,8 @@
     "/images/banners/certificate-in-technology-foundations-unleash-the-potential-of-blockchain-technology.webp": {
       "background": "/images/banners/certificate-in-technology-foundations-unleash-the-potential-of-blockchain-technology-background.webp",
       "foreground": "/images/banners/certificate-in-technology-foundations-unleash-the-potential-of-blockchain-technology-foreground.webp",
+      "smallForeground": "/images/banners/certificate-in-technology-foundations-unleash-the-potential-of-blockchain-technology-foreground-800.webp",
+      "card": "/images/banners/certificate-in-technology-foundations-unleash-the-potential-of-blockchain-technology-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -82,6 +97,8 @@
     "/images/banners/code-exp-2025.webp": {
       "background": "/images/banners/code-exp-2025-background.webp",
       "foreground": "/images/banners/code-exp-2025-foreground.webp",
+      "smallForeground": "/images/banners/code-exp-2025-foreground-800.webp",
+      "card": "/images/banners/code-exp-2025-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -90,6 +107,8 @@
     "/images/banners/code-for-fun-ai-workshop.webp": {
       "background": "/images/banners/code-for-fun-ai-workshop-background.webp",
       "foreground": "/images/banners/code-for-fun-ai-workshop-foreground.webp",
+      "smallForeground": "/images/banners/code-for-fun-ai-workshop-foreground-800.webp",
+      "card": "/images/banners/code-for-fun-ai-workshop-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -98,6 +117,8 @@
     "/images/banners/code-for-fun-baseline-workshop.webp": {
       "background": "/images/banners/code-for-fun-baseline-workshop-background.webp",
       "foreground": "/images/banners/code-for-fun-baseline-workshop-foreground.webp",
+      "smallForeground": "/images/banners/code-for-fun-baseline-workshop-foreground-800.webp",
+      "card": "/images/banners/code-for-fun-baseline-workshop-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -106,6 +127,7 @@
     "/images/banners/contact-us.webp": {
       "background": "/images/banners/contact-us-background.webp",
       "foreground": "/images/banners/contact-us-foreground.webp",
+      "mobileForeground": "/images/banners/contact-us-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 816,
@@ -114,6 +136,7 @@
     "/images/banners/courses-all.webp": {
       "background": "/images/banners/courses-all-background.webp",
       "foreground": "/images/banners/courses-all-foreground.webp",
+      "mobileForeground": "/images/banners/courses-all-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 935,
@@ -122,6 +145,7 @@
     "/images/banners/courses-professionals.webp": {
       "background": "/images/banners/courses-professionals-background.webp",
       "foreground": "/images/banners/courses-professionals-foreground.webp",
+      "mobileForeground": "/images/banners/courses-professionals-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 624,
@@ -133,6 +157,7 @@
     "/images/banners/courses-schools.webp": {
       "background": "/images/banners/courses-schools-background.webp",
       "foreground": "/images/banners/courses-schools-foreground.webp",
+      "mobileForeground": "/images/banners/courses-schools-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 896,
@@ -141,6 +166,8 @@
     "/images/banners/creative-coding-with-p5js.webp": {
       "background": "/images/banners/creative-coding-with-p5js-background.webp",
       "foreground": "/images/banners/creative-coding-with-p5js-foreground.webp",
+      "smallForeground": "/images/banners/creative-coding-with-p5js-foreground-800.webp",
+      "card": "/images/banners/creative-coding-with-p5js-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -149,6 +176,8 @@
     "/images/banners/digital-making-with-micro-bit-iot.webp": {
       "background": "/images/banners/digital-making-with-micro-bit-iot-background.webp",
       "foreground": "/images/banners/digital-making-with-micro-bit-iot-foreground.webp",
+      "smallForeground": "/images/banners/digital-making-with-micro-bit-iot-foreground-800.webp",
+      "card": "/images/banners/digital-making-with-micro-bit-iot-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -160,6 +189,8 @@
     "/images/banners/drone-coding-for-schools.webp": {
       "background": "/images/banners/drone-coding-for-schools-background.webp",
       "foreground": "/images/banners/drone-coding-for-schools-foreground.webp",
+      "smallForeground": "/images/banners/drone-coding-for-schools-foreground-800.webp",
+      "card": "/images/banners/drone-coding-for-schools-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -168,6 +199,7 @@
     "/images/banners/flagship-code-for-fun.webp": {
       "background": "/images/banners/flagship-code-for-fun-background.webp",
       "foreground": "/images/banners/flagship-code-for-fun-foreground.webp",
+      "mobileForeground": "/images/banners/flagship-code-for-fun-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 917,
@@ -176,6 +208,7 @@
     "/images/banners/flagship-imda-learn.webp": {
       "background": "/images/banners/flagship-imda-learn-background.webp",
       "foreground": "/images/banners/flagship-imda-learn-foreground.webp",
+      "mobileForeground": "/images/banners/flagship-imda-learn-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 581,
@@ -184,6 +217,7 @@
     "/images/banners/flagship-swift-accelerator.webp": {
       "background": "/images/banners/flagship-swift-accelerator-background.webp",
       "foreground": "/images/banners/flagship-swift-accelerator-foreground.webp",
+      "mobileForeground": "/images/banners/flagship-swift-accelerator-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 824,
@@ -192,6 +226,8 @@
     "/images/banners/game-development-with-makecode-arcade.webp": {
       "background": "/images/banners/game-development-with-makecode-arcade-background.webp",
       "foreground": "/images/banners/game-development-with-makecode-arcade-foreground.webp",
+      "smallForeground": "/images/banners/game-development-with-makecode-arcade-foreground-800.webp",
+      "card": "/images/banners/game-development-with-makecode-arcade-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -200,6 +236,7 @@
     "/images/banners/home.webp": {
       "background": "/images/banners/home-background.webp",
       "foreground": "/images/banners/home-foreground.webp",
+      "mobileForeground": "/images/banners/home-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 927,
@@ -208,6 +245,8 @@
     "/images/banners/imda-apple-2025-a.webp": {
       "background": "/images/banners/imda-apple-2025-a-background.webp",
       "foreground": "/images/banners/imda-apple-2025-a-foreground.webp",
+      "smallForeground": "/images/banners/imda-apple-2025-a-foreground-800.webp",
+      "card": "/images/banners/imda-apple-2025-a-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -216,6 +255,8 @@
     "/images/banners/imda-apple-2025-c.webp": {
       "background": "/images/banners/imda-apple-2025-c-background.webp",
       "foreground": "/images/banners/imda-apple-2025-c-foreground.webp",
+      "smallForeground": "/images/banners/imda-apple-2025-c-foreground-800.webp",
+      "card": "/images/banners/imda-apple-2025-c-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -224,6 +265,7 @@
     "/images/banners/imda-apple-2027-tracka-pri.webp": {
       "background": "/images/banners/imda-apple-2027-tracka-pri-background.webp",
       "foreground": "/images/banners/imda-apple-2027-tracka-pri-foreground.webp",
+      "mobileForeground": "/images/banners/imda-apple-2027-tracka-pri-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 895,
@@ -232,6 +274,8 @@
     "/images/banners/imda-apple-2027-tracka-sec.webp": {
       "background": "/images/banners/imda-apple-2027-tracka-sec-background.webp",
       "foreground": "/images/banners/imda-apple-2027-tracka-sec-foreground.webp",
+      "smallForeground": "/images/banners/imda-apple-2027-tracka-sec-foreground-800.webp",
+      "card": "/images/banners/imda-apple-2027-tracka-sec-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -240,6 +284,7 @@
     "/images/banners/imda-apple-2027-trackb-pri.webp": {
       "background": "/images/banners/imda-apple-2027-trackb-pri-background.webp",
       "foreground": "/images/banners/imda-apple-2027-trackb-pri-foreground.webp",
+      "mobileForeground": "/images/banners/imda-apple-2027-trackb-pri-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 920,
@@ -248,6 +293,8 @@
     "/images/banners/imda-apple-2027-trackb-sec.webp": {
       "background": "/images/banners/imda-apple-2027-trackb-sec-background.webp",
       "foreground": "/images/banners/imda-apple-2027-trackb-sec-foreground.webp",
+      "smallForeground": "/images/banners/imda-apple-2027-trackb-sec-foreground-800.webp",
+      "card": "/images/banners/imda-apple-2027-trackb-sec-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -256,6 +303,8 @@
     "/images/banners/imda-canva-2027-sec.webp": {
       "background": "/images/banners/imda-canva-2027-sec-background.webp",
       "foreground": "/images/banners/imda-canva-2027-sec-foreground.webp",
+      "smallForeground": "/images/banners/imda-canva-2027-sec-foreground-800.webp",
+      "card": "/images/banners/imda-canva-2027-sec-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -264,6 +313,8 @@
     "/images/banners/imda-figma-2025.webp": {
       "background": "/images/banners/imda-figma-2025-background.webp",
       "foreground": "/images/banners/imda-figma-2025-foreground.webp",
+      "smallForeground": "/images/banners/imda-figma-2025-foreground-800.webp",
+      "card": "/images/banners/imda-figma-2025-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -272,6 +323,7 @@
     "/images/banners/imda-figma-2027-pri.webp": {
       "background": "/images/banners/imda-figma-2027-pri-background.webp",
       "foreground": "/images/banners/imda-figma-2027-pri-foreground.webp",
+      "mobileForeground": "/images/banners/imda-figma-2027-pri-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 872,
@@ -280,6 +332,8 @@
     "/images/banners/imda-figma-2027-sec.webp": {
       "background": "/images/banners/imda-figma-2027-sec-background.webp",
       "foreground": "/images/banners/imda-figma-2027-sec-foreground.webp",
+      "smallForeground": "/images/banners/imda-figma-2027-sec-foreground-800.webp",
+      "card": "/images/banners/imda-figma-2027-sec-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -288,6 +342,8 @@
     "/images/banners/imda-microbit-2025.webp": {
       "background": "/images/banners/imda-microbit-2025-background.webp",
       "foreground": "/images/banners/imda-microbit-2025-foreground.webp",
+      "smallForeground": "/images/banners/imda-microbit-2025-foreground-800.webp",
+      "card": "/images/banners/imda-microbit-2025-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -296,6 +352,8 @@
     "/images/banners/imda-minecraft-2025.webp": {
       "background": "/images/banners/imda-minecraft-2025-background.webp",
       "foreground": "/images/banners/imda-minecraft-2025-foreground.webp",
+      "smallForeground": "/images/banners/imda-minecraft-2025-foreground-800.webp",
+      "card": "/images/banners/imda-minecraft-2025-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -304,6 +362,8 @@
     "/images/banners/imda-phaser-2025.webp": {
       "background": "/images/banners/imda-phaser-2025-background.webp",
       "foreground": "/images/banners/imda-phaser-2025-foreground.webp",
+      "smallForeground": "/images/banners/imda-phaser-2025-foreground-800.webp",
+      "card": "/images/banners/imda-phaser-2025-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -312,6 +372,8 @@
     "/images/banners/imda-unity-2025.webp": {
       "background": "/images/banners/imda-unity-2025-background.webp",
       "foreground": "/images/banners/imda-unity-2025-foreground.webp",
+      "smallForeground": "/images/banners/imda-unity-2025-foreground-800.webp",
+      "card": "/images/banners/imda-unity-2025-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -320,6 +382,7 @@
     "/images/banners/individuals.webp": {
       "background": "/images/banners/individuals-background.webp",
       "foreground": "/images/banners/individuals-foreground.webp",
+      "mobileForeground": "/images/banners/individuals-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 949,
@@ -328,6 +391,7 @@
     "/images/banners/infocomm-club.webp": {
       "background": "/images/banners/infocomm-club-background.webp",
       "foreground": "/images/banners/infocomm-club-foreground.webp",
+      "mobileForeground": "/images/banners/infocomm-club-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 983,
@@ -336,6 +400,8 @@
     "/images/banners/iotmaker.webp": {
       "background": "/images/banners/iotmaker-background.webp",
       "foreground": "/images/banners/iotmaker-foreground.webp",
+      "smallForeground": "/images/banners/iotmaker-foreground-800.webp",
+      "card": "/images/banners/iotmaker-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -347,6 +413,8 @@
     "/images/banners/knowledge-powered-ai-with-chatgpt.webp": {
       "background": "/images/banners/knowledge-powered-ai-with-chatgpt-background.webp",
       "foreground": "/images/banners/knowledge-powered-ai-with-chatgpt-foreground.webp",
+      "smallForeground": "/images/banners/knowledge-powered-ai-with-chatgpt-foreground-800.webp",
+      "card": "/images/banners/knowledge-powered-ai-with-chatgpt-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -358,6 +426,8 @@
     "/images/banners/mastering-the-web.webp": {
       "background": "/images/banners/mastering-the-web-background.webp",
       "foreground": "/images/banners/mastering-the-web-foreground.webp",
+      "smallForeground": "/images/banners/mastering-the-web-foreground-800.webp",
+      "card": "/images/banners/mastering-the-web-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -369,6 +439,7 @@
     "/images/banners/microbit.webp": {
       "background": "/images/banners/microbit-background.webp",
       "foreground": "/images/banners/microbit-foreground.webp",
+      "mobileForeground": "/images/banners/microbit-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 862,
@@ -377,6 +448,8 @@
     "/images/banners/microsoft-copilot.webp": {
       "background": "/images/banners/microsoft-copilot-background.webp",
       "foreground": "/images/banners/microsoft-copilot-foreground.webp",
+      "smallForeground": "/images/banners/microsoft-copilot-foreground-800.webp",
+      "card": "/images/banners/microsoft-copilot-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -388,6 +461,8 @@
     "/images/banners/mobile-app-development-with-thunkable.webp": {
       "background": "/images/banners/mobile-app-development-with-thunkable-background.webp",
       "foreground": "/images/banners/mobile-app-development-with-thunkable-foreground.webp",
+      "smallForeground": "/images/banners/mobile-app-development-with-thunkable-foreground-800.webp",
+      "card": "/images/banners/mobile-app-development-with-thunkable-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -396,6 +471,8 @@
     "/images/banners/no-code-machine-learning.webp": {
       "background": "/images/banners/no-code-machine-learning-background.webp",
       "foreground": "/images/banners/no-code-machine-learning-foreground.webp",
+      "smallForeground": "/images/banners/no-code-machine-learning-foreground-800.webp",
+      "card": "/images/banners/no-code-machine-learning-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -404,6 +481,8 @@
     "/images/banners/no-code-web-design-framer.webp": {
       "background": "/images/banners/no-code-web-design-framer-background.webp",
       "foreground": "/images/banners/no-code-web-design-framer-foreground.webp",
+      "smallForeground": "/images/banners/no-code-web-design-framer-foreground-800.webp",
+      "card": "/images/banners/no-code-web-design-framer-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -415,6 +494,8 @@
     "/images/banners/physical-computing-with-microbit.webp": {
       "background": "/images/banners/physical-computing-with-microbit-background.webp",
       "foreground": "/images/banners/physical-computing-with-microbit-foreground.webp",
+      "smallForeground": "/images/banners/physical-computing-with-microbit-foreground-800.webp",
+      "card": "/images/banners/physical-computing-with-microbit-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -423,6 +504,8 @@
     "/images/banners/professional-certificate-in-mobile-application-development.webp": {
       "background": "/images/banners/professional-certificate-in-mobile-application-development-background.webp",
       "foreground": "/images/banners/professional-certificate-in-mobile-application-development-foreground.webp",
+      "smallForeground": "/images/banners/professional-certificate-in-mobile-application-development-foreground-800.webp",
+      "card": "/images/banners/professional-certificate-in-mobile-application-development-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -434,6 +517,8 @@
     "/images/banners/professional-certificate-in-web-application-development.webp": {
       "background": "/images/banners/professional-certificate-in-web-application-development-background.webp",
       "foreground": "/images/banners/professional-certificate-in-web-application-development-foreground.webp",
+      "smallForeground": "/images/banners/professional-certificate-in-web-application-development-foreground-800.webp",
+      "card": "/images/banners/professional-certificate-in-web-application-development-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -456,6 +541,8 @@
     "/images/banners/prompt-to-production.webp": {
       "background": "/images/banners/prompt-to-production-background.webp",
       "foreground": "/images/banners/prompt-to-production-foreground.webp",
+      "smallForeground": "/images/banners/prompt-to-production-foreground-800.webp",
+      "card": "/images/banners/prompt-to-production-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -467,6 +554,8 @@
     "/images/banners/python-programming-for-schools.webp": {
       "background": "/images/banners/python-programming-for-schools-background.webp",
       "foreground": "/images/banners/python-programming-for-schools-foreground.webp",
+      "smallForeground": "/images/banners/python-programming-for-schools-foreground-800.webp",
+      "card": "/images/banners/python-programming-for-schools-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -475,6 +564,8 @@
     "/images/banners/ri-futurecreate-maker-programme-2025.webp": {
       "background": "/images/banners/ri-futurecreate-maker-programme-2025-background.webp",
       "foreground": "/images/banners/ri-futurecreate-maker-programme-2025-foreground.webp",
+      "smallForeground": "/images/banners/ri-futurecreate-maker-programme-2025-foreground-800.webp",
+      "card": "/images/banners/ri-futurecreate-maker-programme-2025-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -483,6 +574,7 @@
     "/images/banners/schools.webp": {
       "background": "/images/banners/schools-background.webp",
       "foreground": "/images/banners/schools-foreground.webp",
+      "mobileForeground": "/images/banners/schools-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 967,
@@ -491,6 +583,7 @@
     "/images/banners/showcase.webp": {
       "background": "/images/banners/showcase-background.webp",
       "foreground": "/images/banners/showcase-foreground.webp",
+      "mobileForeground": "/images/banners/showcase-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 926,
@@ -499,6 +592,8 @@
     "/images/banners/swift-accelerator.webp": {
       "background": "/images/banners/swift-accelerator-background.webp",
       "foreground": "/images/banners/swift-accelerator-foreground.webp",
+      "smallForeground": "/images/banners/swift-accelerator-foreground-800.webp",
+      "card": "/images/banners/swift-accelerator-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -507,6 +602,7 @@
     "/images/banners/tinker-x.webp": {
       "background": "/images/banners/tinker-x-background.webp",
       "foreground": "/images/banners/tinker-x-foreground.webp",
+      "mobileForeground": "/images/banners/tinker-x-foreground-560.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 944,
@@ -515,6 +611,8 @@
     "/images/banners/unityarvr.webp": {
       "background": "/images/banners/unityarvr-background.webp",
       "foreground": "/images/banners/unityarvr-foreground.webp",
+      "smallForeground": "/images/banners/unityarvr-foreground-800.webp",
+      "card": "/images/banners/unityarvr-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -526,6 +624,8 @@
     "/images/banners/vibe-coding-for-digital-builders-lovable-replit.webp": {
       "background": "/images/banners/vibe-coding-for-digital-builders-lovable-replit-background.webp",
       "foreground": "/images/banners/vibe-coding-for-digital-builders-lovable-replit-foreground.webp",
+      "smallForeground": "/images/banners/vibe-coding-for-digital-builders-lovable-replit-foreground-800.webp",
+      "card": "/images/banners/vibe-coding-for-digital-builders-lovable-replit-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -537,6 +637,8 @@
     "/images/banners/vibe-coding-for-digital-builders.webp": {
       "background": "/images/banners/vibe-coding-for-digital-builders-background.webp",
       "foreground": "/images/banners/vibe-coding-for-digital-builders-foreground.webp",
+      "smallForeground": "/images/banners/vibe-coding-for-digital-builders-foreground-800.webp",
+      "card": "/images/banners/vibe-coding-for-digital-builders-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,
@@ -548,6 +650,8 @@
     "/images/banners/working-with-your-first-ai-agent.webp": {
       "background": "/images/banners/working-with-your-first-ai-agent-background.webp",
       "foreground": "/images/banners/working-with-your-first-ai-agent-foreground.webp",
+      "smallForeground": "/images/banners/working-with-your-first-ai-agent-foreground-800.webp",
+      "card": "/images/banners/working-with-your-first-ai-agent-card.webp",
       "backgroundWidth": 1600,
       "backgroundHeight": 900,
       "foregroundWidth": 1360,

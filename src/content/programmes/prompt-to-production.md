@@ -5,7 +5,7 @@ duration: "2 days"
 heroImage: "/images/banners/prompt-to-production.webp"
 audienceIds: ["public", "businesses"]
 domainIds: ["ai-engineering", "software-engineering", "webdev"]
-platformIds: ["claude", "chatgpt", "git-github", "node-js"]
+platformIds: ["claude", "codex", "git-github"]
 cardBlurb: "Learn the terminal, Git, and Claude or Codex. Then put a small web app on GitHub and a live URL."
 weight: 150
 signUpLabel: "Enquire now"

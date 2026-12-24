@@ -5,7 +5,7 @@ duration: "2 days"
 heroImage: "/images/banners/build-for-mobile-with-react-native.webp"
 audienceIds: ["public", "businesses"]
 domainIds: ["software-engineering", "appdev"]
-platformIds: ["javascript", "react-native"]
+platformIds: ["javascript", "react-native", "expo"]
 cardBlurb: "A two-day React Native course: build three iOS and Android apps with JavaScript and Expo, and test them on your own phone."
 weight: 93
 signUpLabel: "Enquire now"

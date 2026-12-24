@@ -5,7 +5,7 @@ duration: "2 days"
 heroImage: "/images/banners/advanced-agentic-coding-with-claude-code-or-codex.webp"
 audienceIds: ["businesses", "public"]
 domainIds: ["ai-engineering", "software-engineering"]
-platformIds: ["claude", "chatgpt", "git-github", "node-js", "python"]
+platformIds: ["claude-code", "codex", "git-github"]
 cardBlurb: "A two-day workshop for experienced developers: direct Claude Code or Codex through five projects, from problem framing to a reviewed, working AI product."
 weight: 210
 homeFeaturedRank: 3

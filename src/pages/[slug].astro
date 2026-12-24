@@ -130,7 +130,7 @@ const seoDescription =
 		<BannerLayers src={courseAllHeroImage} alt={displayTitle} />
 		<div class="course-hero__scrim"></div>
 		<div class="course-hero__content shell">
-			<h1 class="course-hero__title">{displayTitle}</h1>
+			<h1 class="course-hero__title" data-glow={displayTitle}>{displayTitle}</h1>
 			<p class="course-hero__lead">{coursePageLead}</p>
 			<HeroEmailAction />
 		</div>
@@ -212,7 +212,6 @@ const seoDescription =
 		margin: 0;
 		max-width: min(10ch, var(--hero-title-max-width));
 		text-wrap: balance;
-		text-shadow: var(--hero-title-glow);
 	}
 
 	.course-hero__lead {
@@ -221,7 +220,7 @@ const seoDescription =
 		line-height: var(--lead-line-height);
 		color: rgba(255, 255, 255, 0.94);
 		margin: 0;
-		max-width: 52ch;
+		max-width: min(52ch, var(--hero-copy-max-width));
 	}
 
 	.course-proof {

@@ -26,6 +26,7 @@ const { label, courses } = Astro.props;
 				<span
 					class="series-seg__item series-seg__item--current"
 					aria-current="page"
+					tabindex="-1"
 					title={course.title}
 				>
 					{course.shortTitle}
@@ -38,6 +39,63 @@ const { label, courses } = Astro.props;
 		)}
 	</nav>
 )}
+
+<script is:inline>
+	// Keep the native navigation. Only hand the selector position to the clicked destination.
+	(() => {
+		const nav = document.querySelector('.series-seg');
+		const key = 'programme-series';
+		let destination;
+		window.addEventListener('pageswap', (event) => {
+			if (!destination || event.activation?.entry.url !== destination) event.viewTransition?.skipTransition();
+			destination = undefined;
+		});
+
+		let previous;
+		try {
+			previous = JSON.parse(sessionStorage.getItem(key));
+			sessionStorage.removeItem(key);
+		} catch {
+			return; // Storage may be disabled.
+		}
+
+		nav.addEventListener('click', (event) => {
+			const link = event.target.closest('a');
+			if (!link || link.target || event.defaultPrevented || event.button !== 0 ||
+				event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+			try {
+				sessionStorage.setItem(key, JSON.stringify({
+					href: link.href,
+					top: nav.getBoundingClientRect().top,
+					keyboard: event.detail === 0,
+					time: Date.now(),
+				}));
+				destination = link.href;
+			} catch {
+				// A full storage quota still leaves a working link.
+			}
+		});
+
+		if (previous?.href !== location.href || Date.now() - previous.time > 15000 ||
+			performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
+
+		const align = () => window.scrollBy({ top: nav.getBoundingClientRect().top - previous.top, behavior: 'instant' });
+		// Align before the browser snapshots the incoming page, then account for font reflow.
+		window.addEventListener('pagereveal', align, { once: true });
+		document.addEventListener('DOMContentLoaded', () => {
+			align();
+			const initialScroll = window.scrollY;
+			document.fonts.ready.then(() => {
+				if (window.scrollY === initialScroll) align();
+			});
+			if (previous.keyboard) nav.querySelector('[aria-current]').focus({ preventScroll: true });
+			if (!('onpagereveal' in window) && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+				document.querySelector('main').animate({ opacity: [0.5, 1] }, 200);
+			}
+		});
+	})();
+</script>
 
 <style>
 	.series-seg {
