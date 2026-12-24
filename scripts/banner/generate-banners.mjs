@@ -877,12 +877,14 @@ export function setTheme(mode) {
 
 // Faded-photo backdrop: an existing photo (e.g. a retired cdx hero) heavily
 // darkened and desaturated so it reads as environmental texture, with the
-// dark-mode atmosphere layered over it. scene.photo = { src, darken?, sat? }.
+// dark-mode atmosphere layered over it. scene.photo = { src, darken?, sat?, blur? }.
+// blur (px at 1600 wide) puts AI-generated and stock-style photos out of focus; keep our own photos sharp.
 async function photoLayer(photo) {
 	const src = path.join(ROOT, photo.src.startsWith('/') ? `public${photo.src}` : photo.src);
 	if (!fs.existsSync(src)) throw new Error(`photo.src not found: ${src}`);
 	const buf = await sharp(src)
 		.resize(W, H, { fit: 'cover' })
+		.blur(photo.blur ?? false)
 		.modulate({ brightness: photo.darken ?? 0.36, saturation: photo.sat ?? 0.22 })
 		.png()
 		.toBuffer();
@@ -1001,7 +1003,7 @@ export async function renderSceneLayers(rawScene) {
 	</svg>`;
 
 	const [background, foregroundResult, composite, smallForeground, card] = await Promise.all([
-		sharp(Buffer.from(backgroundSvg)).webp({ quality: scene.photo ? 70 : 92 }).toBuffer(),
+		sharp(Buffer.from(backgroundSvg)).webp({ quality: scene.photo?.blur ? 85 : 92 }).toBuffer(),
 		foreground
 			.webp(art ? { quality: 89, alphaQuality: 84 } : { lossless: true, effort: 6 })
 			.toBuffer({ resolveWithObject: true }),
