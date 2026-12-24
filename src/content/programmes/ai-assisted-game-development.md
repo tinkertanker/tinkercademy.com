@@ -35,7 +35,7 @@ Tell us your class level and any school rules for installing software or using A
 We ran the [Copilot AI Bootcamp](https://copilotaibootcamp.tk.sg/) in partnership with Unity and Microsoft, with funding from IMDA. In the game development track, students learnt C# by building a platform game in Unity, then designed and presented their own games.
 
 <figure class="programme-partners">
-  <img src="/images/partners/imda.svg" alt="Infocomm Media Development Authority" width="152" height="38" />
+  <img class="imda" src="/images/partners/imda.svg" alt="Infocomm Media Development Authority" width="152" height="38" />
   <img src="/images/partners/unity.png" alt="Unity Authorized Training Partner" width="66" height="80" />
   <img src="/images/partners/microsoft-gtp.png" alt="Microsoft Global Training Partner" width="80" height="80" />
 </figure>

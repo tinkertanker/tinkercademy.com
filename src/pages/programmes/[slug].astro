@@ -864,8 +864,14 @@ const breadcrumbSchema = {
 		align-items: center;
 		justify-content: center;
 		gap: 5%;
-		padding: 1rem;
-		background: white;
+	}
+
+	/* Desktop: the credit line sits at the end of its section, flush right;
+	   phones centre it so the full badge row stays balanced at 390px. */
+	@media (min-width: 810px) {
+		.prog-body :global(.programme-partners) {
+			justify-content: flex-end;
+		}
 	}
 
 	.prog-body :global(.programme-partners img) {
@@ -874,10 +880,23 @@ const breadcrumbSchema = {
 		margin: 0;
 	}
 
+	@media screen {
+		:global(html[data-theme='dark']) .prog-body :global(.programme-partners img.imda) {
+			filter: brightness(0) invert(1);
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:global(html:not([data-theme])) .prog-body :global(.programme-partners img.imda) {
+				filter: brightness(0) invert(1);
+			}
+		}
+	}
+
 	/* ─── Tables (fees, schedules, etc.) ────────────────────── */
 	/* Constrain the wrapping <figure> so wide tables scroll locally
-	   instead of expanding the page and causing horizontal overflow. */
-	.prog-body :global(figure) {
+	   instead of expanding the page and causing horizontal overflow.
+	   The partner credit line is a bare logo row, not a card. */
+	.prog-body :global(figure:not(.programme-partners)) {
 		margin: 0 0 1rem;
 		overflow-x: auto;
 		max-width: 100%;

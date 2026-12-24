@@ -34,7 +34,7 @@ Tell us your class level and whether students have a topic they'd like to build 
 We ran the [Copilot AI Bootcamp](https://copilotaibootcamp.tk.sg/) in partnership with Unity and Microsoft, with funding from IMDA. In the web development track, students learnt how HTML structures a page, CSS styles it and JavaScript makes it respond to clicks. They then built and presented their own web apps.
 
 <figure class="programme-partners">
-  <img src="/images/partners/imda.svg" alt="Infocomm Media Development Authority" width="152" height="38" />
+  <img class="imda" src="/images/partners/imda.svg" alt="Infocomm Media Development Authority" width="152" height="38" />
   <img src="/images/partners/unity.png" alt="Unity Authorized Training Partner" width="66" height="80" />
   <img src="/images/partners/microsoft-gtp.png" alt="Microsoft Global Training Partner" width="80" height="80" />
 </figure>
