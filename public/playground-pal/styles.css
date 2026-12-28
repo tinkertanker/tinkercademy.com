@@ -18,6 +18,7 @@
   --radius-card: 14px;
   --radius-chip: 10px;
   --measure: 44rem;
+  --page-width: 62rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -91,7 +92,7 @@ main:focus {
 /* Header */
 
 .site-header {
-  max-width: calc(var(--measure) + 64px);
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 20px 16px 12px;
   display: flex;
@@ -99,12 +100,6 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   gap: 8px 20px;
-}
-
-.site-header.wide,
-.page.wide,
-.site-footer.wide {
-  max-width: 62rem;
 }
 
 .brand {
@@ -164,7 +159,7 @@ main:focus {
 /* Page card: the article sits on the window colour like the app's editor and tutor panes. */
 
 .page {
-  max-width: calc(var(--measure) + 64px);
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 40px 32px 48px;
   background: var(--canvas);
@@ -173,13 +168,9 @@ main:focus {
   box-shadow: var(--shadow);
 }
 
-.page > * {
+/* Boxes, tables and FAQ rows fill the card; text keeps a readable line length. */
+.page :is(h1, h2, h3, p, ol, ul:not(.toc-list, .cards)) {
   max-width: var(--measure);
-}
-
-.page.wide > .cards,
-.page.wide > picture {
-  max-width: none;
 }
 
 /* App icon and screenshots */
@@ -518,7 +509,7 @@ summary:hover {
 /* Footer */
 
 .site-footer {
-  max-width: calc(var(--measure) + 64px);
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 20px 16px 48px;
   color: var(--muted);
