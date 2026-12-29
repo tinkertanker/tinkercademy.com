@@ -4,52 +4,197 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Playground Pal Support</title>
-  <meta name="description" content="Support information for Playground Pal.">
+  <meta name="description" content="Answers to common questions about Playground Pal on iPad, and how to contact support.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" sizes="32x32" href="/playground-pal/images/app-icon-32.png">
+  <link rel="apple-touch-icon" href="/playground-pal/images/app-icon-180.png">
   <link rel="stylesheet" href="/playground-pal/styles.css">
 </head>
 <body>
-  <main class="shell">
-    <nav class="nav">
-      <a class="brand" href="/playground-pal/support/">playground-pal</a>
-      <div class="nav-links">
-        <a href="/playground-pal/support/">Support</a>
-        <a href="/playground-pal/privacy/">Privacy</a>
-      </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/playground-pal/support/"><img class="brand-icon" src="/playground-pal/images/app-icon-64.png" srcset="/playground-pal/images/app-icon-32.png 1x, /playground-pal/images/app-icon-64.png 2x, /playground-pal/images/app-icon-96.png 3x" width="28" height="28" alt="">Playground Pal</a>
+    <nav class="site-nav" aria-label="Playground Pal">
+      <ul>
+        <li><a href="/playground-pal/support/" aria-current="page">Support</a></li>
+        <li><a href="/playground-pal/privacy/">Privacy</a></li>
+      </ul>
     </nav>
+  </header>
 
-    <section class="hero">
-      <div class="eyebrow">Support</div>
-      <h1>Need help with Playground Pal?</h1>
-      <p>If you run into a bug, import issue, or question about how the app works, use the support options below.</p>
-      <div class="cta-row">
-        <a class="button" href="mailto:hello@tinkercademy.com?subject=Playground%20Pal%20support">Email Playground Pal support</a>
+  <main id="main" tabindex="-1" class="page">
+    <h1>Support</h1>
+
+    <section id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Common questions</h2>
+
+      <div class="faq-group">
+        <h3>Getting started</h3>
+        <details>
+          <summary>Which iPads can use Playground Pal?</summary>
+          <div class="answer">
+            <p>Any iPad with iPadOS 18 or later, with Swift Playgrounds installed to run the apps.</p>
+            <p>The Apple Intelligence tutor needs iPadOS 26 or later on iPad mini (A17 Pro) or later, or an iPad with M1 or later. Other iPads use a personal API key.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What’s the quickest way to try it?</summary>
+          <div class="answer">
+            <ol>
+              <li>Open Playground Pal and tap <strong>Start Tutorial</strong>.</li>
+              <li>Follow the five steps in <strong>Start Here.swift</strong>. They take about two minutes.</li>
+            </ol>
+            <p>The tutorial needs no AI key.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How do students bring in a project?</summary>
+          <div class="answer">
+            <ol>
+              <li>In Swift Playgrounds, tap <strong>More</strong>, tap <strong>Select</strong>, tap the project, then tap <strong>Share</strong>.</li>
+              <li>Tap <strong>Playground Pal</strong>, then <strong>Open in Playground Pal</strong>.</li>
+            </ol>
+            <p>Or tap <strong>Open Playground</strong> in Playground Pal and pick the project in Files.</p>
+            <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/playground-pal/images/faq-open-dark.webp 1x, /playground-pal/images/faq-open-dark@2x.webp 2x">
+            <img class="shot" src="/playground-pal/images/faq-open-light.webp" srcset="/playground-pal/images/faq-open-light@2x.webp 2x" width="314" height="400" alt="Playground Pal’s first screen with the Open Playground, Start Tutorial and Buddy Mode buttons." loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </details>
+        <details>
+          <summary>I see “Sent! Now open Playground Pal to see your project.”</summary>
+          <div class="answer">
+            <p>Sharing worked, but Playground Pal didn’t open by itself. Open Playground Pal, or tap <strong>Try Opening Again</strong>.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can Playground Pal run code?</summary>
+          <div class="answer">
+            <p>No. Students run their app in Swift Playgrounds. Playground Pal shows the code and the tutor.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h3>The AI tutor</h3>
+        <details>
+          <summary>Do students need an AI key?</summary>
+          <div class="answer">
+            <p>Not on an iPad with Apple Intelligence. Other iPads need a personal key from Claude, OpenRouter, OpenAI, DeepSeek or OpenCode:</p>
+            <ol>
+              <li>Tap the gear button (<strong>Settings</strong>) to open the <strong>AI tutor</strong> settings.</li>
+              <li>Tap <strong>I have my own key</strong> (<strong>Add a personal key</strong> once the tutor is set up).</li>
+              <li>Paste the key, read the note about where code is sent, then tap <strong>Agree and save key</strong>.</li>
+            </ol>
+            <p>Each company has its own terms, prices and minimum age. Check them before students add a key.</p>
+            <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/playground-pal/images/faq-key-dark.webp 1x, /playground-pal/images/faq-key-dark@2x.webp 2x">
+            <img class="shot" src="/playground-pal/images/faq-key-light.webp" srcset="/playground-pal/images/faq-key-light@2x.webp 2x" width="565" height="550" alt="AI tutor settings with a pasted key, the company set to DeepSeek, the note about where code is sent, and Agree and save key." loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </details>
+        <details>
+          <summary>Does the App Store version accept class codes?</summary>
+          <div class="answer">
+            <p>No. The class tutor is only in versions of Playground Pal made for a school’s class tutor pilot. In other versions, scanning a class code shows “Class AI access is not available in this version.” To ask about class tutor access, <a href="#contact">contact support</a>.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Where does a student’s code go when they ask a question?</summary>
+          <div class="answer">
+            <p>The question and the project’s code go to the AI that answers. On <strong>Automatic</strong>, Apple Intelligence answers first. If it can’t, Playground Pal uses a personal key the student has agreed to, or, in class tutor pilot versions, the class tutor. With a personal key, nothing goes to that company until the student agrees to the note that names it.</p>
+            <p>The <a href="/playground-pal/privacy/">Privacy Policy</a> lists exactly what is sent and to whom.</p>
+          </div>
+        </details>
+        <details>
+          <summary>The tutor says “Couldn’t reach the model.”</summary>
+          <div class="answer">
+            <ol>
+              <li>Check the Wi-Fi.</li>
+              <li>Tap <strong>Try Again</strong>.</li>
+              <li>If it keeps happening, open <strong>Details</strong> and include that text when you <a href="#contact">contact support</a>.</li>
+            </ol>
+          </div>
+        </details>
+        <details>
+          <summary>Can I change how the tutor teaches?</summary>
+          <div class="answer">
+            <p>Yes. In the <strong>AI tutor</strong> settings, open <strong>Skills &amp; instructions</strong> to add a short note, such as a year group, or turn on skills like <strong>Socratic Coach</strong>. Settings are saved per iPad, so set them on each one.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h3>Projects in class</h3>
+        <details>
+          <summary>Why does the tutor show old code?</summary>
+          <div class="answer">
+            <p>Look at the Buddy Mode strip. <strong>Copy</strong> means the project was shared, so share it again after changes. <strong>Linked</strong> means it was opened from Files, so tap the round arrow button (<strong>Reload from Files</strong>).</p>
+            <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/playground-pal/images/faq-buddy-dark.webp 1x, /playground-pal/images/faq-buddy-dark@2x.webp 2x">
+            <img class="shot" src="/playground-pal/images/faq-buddy-light.webp" srcset="/playground-pal/images/faq-buddy-light@2x.webp 2x" width="334" height="150" alt="The Buddy Mode strip showing the file name, Linked and the round Reload from Files button." loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </details>
+        <details>
+          <summary>How do students use the tutor’s code?</summary>
+          <div class="answer">
+            <ol>
+              <li>Tap <strong>Copy</strong> on the code card, or drag it.</li>
+              <li>In Swift Playgrounds, open the file named under <strong>Where to add this</strong> and paste the code there.</li>
+              <li>Run the app in Swift Playgrounds.</li>
+            </ol>
+            <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/playground-pal/images/faq-answer-dark.webp 1x, /playground-pal/images/faq-answer-dark@2x.webp 2x">
+            <img class="shot" src="/playground-pal/images/faq-answer-light.webp" srcset="/playground-pal/images/faq-answer-light@2x.webp 2x" width="375" height="545" alt="A tutor answer with Where to add this, Changes needed, and a Swift code card with a Copy button." loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </details>
+        <details>
+          <summary>How do students work next to Swift Playgrounds?</summary>
+          <div class="answer">
+            <ol>
+              <li>On iPadOS 26 or later, turn on <strong>Windowed Apps</strong> in Settings → Multitasking &amp; Gestures.</li>
+              <li>Tap <strong>Buddy Mode</strong>, then <strong>Open Swift Playgrounds</strong>.</li>
+              <li>Drag Playground Pal from the Dock onto the right edge of Swift Playgrounds.</li>
+              <li>Drag the divider so Playground Pal takes a third of the screen.</li>
+            </ol>
+            <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/playground-pal/images/faq-pair-dark.webp 1x, /playground-pal/images/faq-pair-dark@2x.webp 2x">
+            <img class="shot" src="/playground-pal/images/faq-pair-light.webp" srcset="/playground-pal/images/faq-pair-light@2x.webp 2x" width="580" height="650" alt="The Pair with Swift Playgrounds sheet with the Open Swift Playgrounds button." loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </details>
+        <details>
+          <summary>Can students share an iPad?</summary>
+          <div class="answer">
+            <p>Playground Pal has no student accounts. On a shared iPad, the next student can see <strong>Recents</strong> and chat history.</p>
+            <p>To remove a project, touch and hold it in <strong>Recents</strong>, then tap <strong>Remove…</strong>. Its tutor chats are deleted with it. A linked project’s original file stays in Files.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact support</h2>
+      <p>Email <a href="mailto:hello@tinkercademy.com?subject=Playground%20Pal%20support">hello@tinkercademy.com</a> with “Playground Pal” in the subject. Please include:</p>
+      <ul>
+        <li>the version of Playground Pal</li>
+        <li>whether the project was a <code>.playground</code> or <code>.swiftpm</code> project</li>
+        <li>the exact error message, and the text under <strong>Details</strong> if there is one</li>
+        <li>the steps that cause the problem</li>
+      </ul>
+      <div class="actions">
+        <a class="button" href="mailto:hello@tinkercademy.com?subject=Playground%20Pal%20support">Email Support</a>
         <a class="button secondary" href="/playground-pal/privacy/">Privacy Policy</a>
       </div>
-      <p>Email <a href="mailto:hello@tinkercademy.com?subject=Playground%20Pal%20support">hello@tinkercademy.com</a> with "Playground Pal" in the subject.</p>
-    </section>
-
-    <section class="content">
-      <article class="panel">
-        <h2>Before you report a problem</h2>
-        <ul>
-          <li>Confirm which version of Playground Pal you are using</li>
-          <li>Note whether the issue happened with a <code>.playground</code> or <code>.swiftpm</code> project</li>
-          <li>Include any error message shown in the app</li>
-          <li>Describe the exact steps needed to reproduce the issue</li>
-        </ul>
-      </article>
-
-      <article class="panel">
-        <h2>Common support topics</h2>
-        <ul>
-          <li>Importing playground files from the iPad share sheet</li>
-          <li>Understanding AI responses and code suggestions</li>
-          <li>Setting up an AI provider API key</li>
-          <li>Exporting updated playground files back to storage</li>
-        </ul>
-      </article>
-
     </section>
   </main>
+
+  <footer class="site-footer">
+    <p>Playground Pal is made by Tinkertanker.</p>
+  </footer>
 </body>
 </html>
