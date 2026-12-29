@@ -112,7 +112,9 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 			<h1 class="home-hero__title">
 				<span class="home-hero__glow">
 					<canvas class="home-hero__motes" aria-hidden="true"></canvas>
-					<span class="home-hero__highlight" data-text={heroHighlight}>{heroHighlight}</span>
+					<span class="home-hero__highlight" data-text={heroHighlight}>
+						<span class="home-hero__shadows" data-text={heroHighlight} aria-hidden="true"></span>{heroHighlight}
+					</span>
 				</span>
 				<span class="home-hero__rest" data-highlight={heroHighlight}> your journey into tech & AI</span>
 			</h1>
@@ -517,19 +519,42 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 		position: relative;
 		display: inline-block;
 		color: #fff;
-		text-shadow: 0 0 1px rgba(255, 255, 255, 0.35), 0 0 20px rgba(240, 93, 87, 0.5), 0 0 40px rgba(240, 93, 87, 0.3);
+		text-shadow: none;
 		animation: highlight-pulse 2s ease-in-out infinite;
 	}
 
 	@keyframes highlight-pulse {
-		0%, 100% {
-			text-shadow: 0 0 1px rgba(255, 255, 255, 0.3), 0 0 16px rgba(240, 93, 87, 0.45), 0 0 34px rgba(240, 93, 87, 0.24);
-			filter: brightness(1);
-		}
-		50% {
-			text-shadow: 0 0 2px rgba(255, 255, 255, 0.55), 0 0 34px rgba(240, 93, 87, 0.85), 0 0 64px rgba(240, 93, 87, 0.5);
-			filter: brightness(1.12);
-		}
+		0%, 100% { filter: brightness(1); }
+		50% { filter: brightness(1.12); }
+	}
+
+	/* Paint each endpoint once instead of changing the blur every frame.
+	   A little extra overlap keeps the middle of the pulse from dimming. */
+	.home-hero__shadows {
+		animation-play-state: inherit;
+	}
+
+	.home-hero__shadows::before,
+	.home-hero__shadows::after {
+		content: attr(data-text);
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		color: transparent;
+		text-shadow: 0 0 1px rgba(255, 255, 255, 0.3), 0 0 16px rgba(240, 93, 87, 0.45), 0 0 34px rgba(240, 93, 87, 0.24);
+		animation: highlight-fade 1s cubic-bezier(0.46, 0, 0.62, 1) infinite alternate;
+		animation-play-state: inherit;
+	}
+
+	.home-hero__shadows::after {
+		text-shadow: 0 0 2px rgba(255, 255, 255, 0.55), 0 0 34px rgba(240, 93, 87, 0.85), 0 0 64px rgba(240, 93, 87, 0.5);
+		animation-direction: alternate-reverse;
+	}
+
+	@keyframes highlight-fade {
+		from { opacity: 1; }
+		to { opacity: 0; }
 	}
 
 	.home-hero__highlight::after {
@@ -558,25 +583,19 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 		32%, 100% { background-position: -30% 0; }
 	}
 
-	/* Word-locked spotlight: a pool of warm light sweeping I→E,
-	   measured in the span's own coordinates so it never drifts. */
-	@property --sx {
-		syntax: '<percentage>';
-		inherits: false;
-		initial-value: 28.95%;
-	}
-
+	/* Move the painted spotlight instead of redrawing the gradient. On the
+	   same 220%-wide box, 50% ± 21.05% keeps the original I→E sweep. */
 	.home-hero__highlight::before {
 		content: '';
 		position: absolute;
-		top: -250%;
-		bottom: -250%;
+		top: calc(50% - 100px);
+		height: 200px; /* transparent beyond 72% of 135px (97.2px) */
 		left: -60%;
 		right: -60%;
 		z-index: -1;
 		pointer-events: none;
 		mix-blend-mode: screen;
-		background: radial-gradient(135px circle at var(--sx) 50%,
+		background: radial-gradient(135px circle,
 			rgba(255, 236, 220, 0.34) 0%,
 			rgba(240, 93, 87, 0.15) 45%,
 			transparent 72%);
@@ -586,20 +605,25 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 	}
 
 	@keyframes highlight-spot {
-		0% { --sx: 28.95%; opacity: 0; }
+		0% { transform: translateX(-21.05%); opacity: 0; }
 		15% { opacity: var(--home-hero-spot-peak); }
-		55% { --sx: 71.05%; opacity: var(--home-hero-spot-peak); }
-		70%, 100% { --sx: 71.05%; opacity: 0; }
+		55% { transform: translateX(21.05%); opacity: var(--home-hero-spot-peak); }
+		70%, 100% { transform: translateX(21.05%); opacity: 0; }
 	}
 
-	.home-hero__highlight[data-obscured],
-	.home-hero__highlight[data-obscured]::before,
-	.home-hero__highlight[data-obscured]::after {
+	.home-hero__highlight[data-obscured] {
 		animation-play-state: paused;
 	}
 
+	@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+		.home-hero__shadows { display: none; }
+	}
+
 	@media (prefers-reduced-motion: reduce) {
-		.home-hero__highlight,
+		.home-hero__highlight {
+			animation: none;
+			text-shadow: 0 0 1px rgba(255, 255, 255, 0.35), 0 0 20px rgba(240, 93, 87, 0.5), 0 0 40px rgba(240, 93, 87, 0.3);
+		}
 		.home-hero__highlight::after { animation: none; }
 		.home-hero__highlight::before { animation: none; opacity: 0; }
 		.home-hero__motes { display: none; }
