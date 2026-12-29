@@ -12,6 +12,7 @@ const canonical = 'https://tinkercademy.com/tinker-x/';
 // Illustrated in the same palette as "What's in the room", rather than the
 // shared T Krobot banner system. The site theme picks the day or dusk art.
 const hero = {
+	title: 'Tinker X',
 	day: '/images/tinker-x/hero-day.webp',
 	dusk: '/images/tinker-x/hero-dusk.webp',
 	width: 1600,
@@ -266,7 +267,7 @@ const isExternal = (url: string) => url.startsWith('http');
 		/>
 		<div class="tx-hero__content shell">
 			<p class="tx-hero__eyebrow">Saturdays, 10am–4pm · Jalan Pemimpin</p>
-			<h1 class="tx-hero__title">Tinker X</h1>
+			<h1 class="tx-hero__title" data-glow={hero.title}>{hero.title}</h1>
 			<p class="tx-hero__lead">
 				An open makerspace for kids (and grown-ups) who want to build their own projects. Drop
 				in on a Saturday, pick something to make, and work on it with a mentor in the room and
@@ -618,13 +619,33 @@ const isExternal = (url: string) => url.startsWith('http');
 		font-weight: 500;
 		line-height: 1;
 		color: var(--hero-ink);
+		text-shadow: none;
 		margin: 0;
 	}
 
-	/* The shared red title glow is tuned for dark heroes; dark theme restores it. */
-	.tx-hero__title {
+	/* Let the shared title styles choose the pulse or phone fade at dusk.
+	   Daylight needs neither, including when the system theme runs without JS. */
+	:global(:root[data-theme='light']) .tx-hero__title {
 		animation: none;
-		text-shadow: none;
+	}
+
+	/* WebKit can keep the fades running even with content: none. */
+	:global(:root[data-theme='light']) .tx-hero__title::before,
+	:global(:root[data-theme='light']) .tx-hero__title::after {
+		content: none;
+		animation: none;
+	}
+
+	@media not all and (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme])) .tx-hero__title {
+			animation: none;
+		}
+
+		:global(:root:not([data-theme])) .tx-hero__title::before,
+		:global(:root:not([data-theme])) .tx-hero__title::after {
+			content: none;
+			animation: none;
+		}
 	}
 
 	.tx-hero__lead {
@@ -709,10 +730,6 @@ const isExternal = (url: string) => url.startsWith('http');
 		display: block;
 	}
 
-	:global(:root[data-theme='dark']) .tx-hero__title {
-		animation: hero-title-glow-pulse 4.5s ease-in-out infinite;
-	}
-
 	@media (prefers-color-scheme: dark) {
 		:global(:root:not([data-theme])) .tx-hero {
 			--hero-bg: #2a2622;
@@ -738,10 +755,6 @@ const isExternal = (url: string) => url.startsWith('http');
 
 		:global(:root:not([data-theme])) .tx-hero__art--dusk {
 			display: block;
-		}
-
-		:global(:root:not([data-theme])) .tx-hero__title {
-			animation: hero-title-glow-pulse 4.5s ease-in-out infinite;
 		}
 	}
 
