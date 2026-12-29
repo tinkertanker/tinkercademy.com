@@ -307,6 +307,30 @@ test('oversized blog stills offer smaller WebPs without replacing the original',
 	assert.ok(python('.blog-article__body img[width="1910"]').is(':not(picture img)'), 'keep the lightweight Flask screenshot lossless');
 });
 
+test('dense blog PNGs offer one smaller WebP with every original pixel for pinch zoom', async () => {
+	const kit = load(await read('blog/2020/my-exciting-and-fulfilling-internship-at-tinkertanker/index.html'));
+	const apps = load(await read('blog/2023/unveiling-the-top-ai-based-apps-made-by-regular-teens/index.html'));
+	const profiles = load(await read('blog/2023/a-sneak-peek-into-how-a-global-finance-firm-discovers-hidden-gems/index.html'));
+	const hero = apps('.blog-article__body img').first();
+	assert.equal(apps('meta[property="og:image"]').attr('content'), `https://tinkercademy.com${hero.attr('src')}`);
+	assert.ok(profiles('.blog-article__body img[width="994"]').is(':not(picture img)'), 'leave the lighter profile screenshot alone');
+	for (const image of [kit('.blog-article__body img[width="1408"]'), hero, profiles('.blog-article__body img[width="816"]')]) {
+		const src = image.attr('src');
+		assert.match(src, /\.png$/);
+		const webp = image.prev('picture > source[type="image/webp"]').attr('srcset');
+		assert.match(webp, /^\/blog-media\/[^,\s]+\.webp$/, src);
+		const original = await readFile(new URL(`../../dist${src}`, import.meta.url));
+		const variant = await readFile(new URL(`../../dist${webp}`, import.meta.url));
+		assert.ok(variant.length < original.length, src);
+		const { format, width, height } = await sharp(variant).metadata();
+		assert.equal(format, 'webp');
+		assert.equal(width, Number(image.attr('width')));
+		assert.equal(height, Number(image.attr('height')));
+		const rgba = (input) => sharp(input).ensureAlpha().raw().toBuffer();
+		assert.ok((await rgba(original)).equals(await rgba(variant)), src);
+	}
+});
+
 test('articles expose their actual publication date and Article schema', async () => {
 	const articles = JSON.parse(await readFile(new URL('../../src/data/pages/articles.json', import.meta.url), 'utf8'));
 	for (const article of articles) {

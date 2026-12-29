@@ -2,6 +2,7 @@
 import { statSync } from 'node:fs';
 import { getImage } from 'astro:assets';
 import { load } from 'cheerio';
+import { articleImageWidth, losslessBlogPngs } from '../../lib/blog-images';
 
 interface Props {
 	card?: boolean;
@@ -11,16 +12,23 @@ interface Props {
 // dimensions. Process the rendered slot so Markdown and MDX share the same path.
 const { card } = Astro.props;
 const $ = load(await Astro.slots.render('default'), {}, false);
-const width = card ? 416 : 832;
+const width = card ? 416 : articleImageWidth;
 const sizes = card ? 'auto, 26rem' : 'min(52rem, 100vw - 1.5rem)';
 for (const image of $('img[src^="/blog-media/"]').not('picture img').toArray()) {
 	const img = $(image);
 	const src = img.attr('src')!;
 	const originalWidth = Number(img.attr('width'));
 	const originalHeight = Number(img.attr('height'));
-	if (!/^\/blog-media\/[a-f0-9]{64}\.(jpg|png)$/.test(src) || !(originalWidth > width * 2 && originalHeight > 0)) continue;
+	if (!/^\/blog-media\/[a-f0-9]{64}\.(jpg|png)$/.test(src) || !(originalWidth > 0 && originalHeight > 0)) continue;
+	// Pinch zoom doesn't necessarily request a larger srcset candidate. Keep every pixel.
+	const hash = !card && losslessBlogPngs.get(src);
+	if (hash) {
+		const source = $('<source>').attr({ type: 'image/webp', srcset: `/blog-media/${hash}_lossless.webp` });
+		img.wrap('<picture></picture>').before(source);
+		continue;
+	}
 	// Wide but already lightweight screenshots don't warrant two lossy re-encodes.
-	if (statSync(`public${src}`).size < 48 * 1024) continue;
+	if (originalWidth <= width * 2 || statSync(`public${src}`).size < 48 * 1024) continue;
 	const { srcSet } = await getImage({
 		src: { src, width: originalWidth, height: originalHeight, format: src.endsWith('.png') ? 'png' : 'jpg' },
 		widths: [width, width * 2],
