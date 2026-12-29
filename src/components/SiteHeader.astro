@@ -267,6 +267,8 @@ function toNavHref(href: string) {
 					<input
 						id="site-search-input"
 						type="search"
+						aria-label="Search courses"
+						aria-describedby="site-search-status"
 						placeholder="Search courses"
 						autocomplete="off"
 						data-site-search-input
@@ -279,7 +281,7 @@ function toNavHref(href: string) {
 				</button>
 			</div>
 			<ul class="search-overlay__results" data-site-search-results></ul>
-			<p class="search-overlay__empty" data-site-search-empty hidden>No matching courses.</p>
+			<p class="search-overlay__status" id="site-search-status" role="status"></p>
 		</div>
 	</div>
 </header>
@@ -305,27 +307,6 @@ function toNavHref(href: string) {
 		public: 'var(--accent-dark)',
 	};
 
-	let programmesCache: ProgrammeSearchEntry[] | null = null;
-	let programmesLoad: Promise<ProgrammeSearchEntry[]> | null = null;
-
-	function loadProgrammes(): Promise<ProgrammeSearchEntry[]> {
-		if (programmesCache !== null) return Promise.resolve(programmesCache);
-		if (!programmesLoad) {
-			programmesLoad = fetch(SEARCH_INDEX_URL)
-				.then((r) => (r.ok ? r.json() : []))
-				.then((data) => {
-					const list = Array.isArray(data) ? (data as ProgrammeSearchEntry[]) : [];
-					programmesCache = list;
-					return list;
-				})
-				.catch(() => {
-					programmesCache = [];
-					return programmesCache;
-				});
-		}
-		return programmesLoad;
-	}
-
 	function badgeColour(audienceId: string) {
 		return AUDIENCE_COLOURS[audienceId] ?? 'var(--accent-dark)';
 	}
@@ -333,14 +314,35 @@ function toNavHref(href: string) {
 	const openBtn = document.querySelector('.nav-search');
 	const input = document.querySelector('[data-site-search-input]') as HTMLInputElement | null;
 	const resultsEl = document.querySelector('[data-site-search-results]') as HTMLUListElement | null;
-	const emptyEl = document.querySelector('[data-site-search-empty]') as HTMLElement | null;
+	const statusEl = document.getElementById('site-search-status');
 
+	let programmes: ProgrammeSearchEntry[] | null = null;
+	let loading = false;
 	let previouslyFocusedElement: HTMLElement | null = null;
+
+	async function loadProgrammes() {
+		if (loading || !statusEl) return;
+		loading = true;
+		statusEl.textContent = 'Loading courses…';
+		try {
+			const response = await fetch(SEARCH_INDEX_URL);
+			const data = response.ok ? await response.json() : null;
+			if (!Array.isArray(data)) throw new Error('Invalid course index');
+			programmes = data;
+		} catch {
+			if (!overlay?.hidden) statusEl.textContent = 'Couldn’t load courses. Close and reopen search to try again.';
+			return;
+		} finally {
+			loading = false;
+		}
+		renderResults();
+	}
 
 	function getFocusableElements(container: HTMLElement): HTMLElement[] {
 		const sel =
 			'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 		return Array.from(container.querySelectorAll<HTMLElement>(sel)).filter((el) => {
+			if (el.tabIndex < 0) return false;
 			if (el.hasAttribute('hidden')) return false;
 			if (el.getAttribute('aria-hidden') === 'true') return false;
 			if (el.closest('[hidden]')) return false;
@@ -403,11 +405,10 @@ function toNavHref(href: string) {
 		document.body.style.overflow = open ? 'hidden' : '';
 
 		if (open) {
-			requestAnimationFrame(() => {
-				const focusTarget = input ?? getFocusableElements(overlay)[0] ?? overlay;
-				focusTarget.focus();
-			});
-			void renderResults(input?.value ?? '');
+			if (programmes) renderResults();
+			else void loadProgrammes();
+			const focusTarget = input ?? getFocusableElements(overlay)[0] ?? overlay;
+			focusTarget.focus();
 		} else {
 			if (input) {
 				input.value = '';
@@ -417,22 +418,16 @@ function toNavHref(href: string) {
 					? previouslyFocusedElement
 					: openBtn;
 			previouslyFocusedElement = null;
-			requestAnimationFrame(() => focusTarget.focus());
+			focusTarget.focus();
 		}
 	}
 
-	async function renderResults(query: string) {
-		if (!resultsEl || !emptyEl) return;
-		const programmes = await loadProgrammes();
-		const q = query.trim().toLowerCase();
-		const max = 12;
-		let list = programmes;
-		if (q) {
-			list = programmes.filter((p) => p.searchText.toLowerCase().includes(q));
-		}
-		const slice = list.slice(0, max);
-		resultsEl.innerHTML = '';
-		for (const p of slice) {
+	function renderResults() {
+		if (!programmes || overlay?.hidden || !resultsEl || !statusEl) return;
+		const q = input?.value.trim().toLowerCase();
+		resultsEl.replaceChildren();
+		for (const p of programmes) {
+			if (q && !p.searchText.toLowerCase().includes(q)) continue;
 			const li = document.createElement('li');
 			const a = document.createElement('a');
 			a.href = `/programmes/${p.slug}/`;
@@ -452,25 +447,18 @@ function toNavHref(href: string) {
 			li.append(a);
 			resultsEl.append(li);
 			a.addEventListener('click', () => setOpen(false));
+			if (resultsEl.childElementCount === 12) break;
 		}
-		emptyEl.hidden = slice.length > 0 || programmes.length === 0;
+		statusEl.textContent = resultsEl.childElementCount ? '' : 'No matching courses.';
 	}
 
-	openBtn?.addEventListener('click', async () => {
-		const isOpen = overlay && !overlay.hidden;
-		if (isOpen) {
-			setOpen(false);
-			return;
-		}
-		await loadProgrammes();
-		setOpen(true);
-	});
+	openBtn?.addEventListener('click', () => setOpen(overlay?.hidden ?? false));
 
 	document.querySelectorAll('[data-search-close]').forEach((btn) => {
 		btn.addEventListener('click', () => setOpen(false));
 	});
 
-	input?.addEventListener('input', () => void renderResults(input.value));
+	input?.addEventListener('input', renderResults);
 
 	document.addEventListener('keydown', handleSearchOverlayKeydown);
 
@@ -912,7 +900,8 @@ function toNavHref(href: string) {
 		align-self: flex-start;
 	}
 
-	.search-overlay__results:empty {
+	.search-overlay__results:empty,
+	.search-overlay__status:empty {
 		display: none;
 	}
 
@@ -1000,7 +989,7 @@ function toNavHref(href: string) {
 		white-space: nowrap;
 	}
 
-	.search-overlay__empty {
+	.search-overlay__status {
 		margin: 0;
 		padding: 1.5rem 1.25rem;
 		background: var(--theme-surface, rgba(255, 255, 255, 0.9));

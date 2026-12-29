@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 
 // Decimal KB of built files requested before scrolling, without HTTP compression.
@@ -15,6 +15,48 @@ const budgets = {
 	'/programmes/physical-computing-with-microbit/': [350, 450],
 	'/programmes/microsoft-copilot/': [330, 400],
 };
+
+async function checkSearch(page) {
+	const open = page.locator('.nav-search');
+	const status = page.locator('#site-search-overlay [role="status"]');
+	const results = page.locator('.search-result');
+	const indexPath = '/programme-search-index.json';
+	assert.ok(!(await page.requests()).some(r => r.url().endsWith(indexPath)), 'Search must load on first open');
+
+	// Hold each response rather than testing against a time limit.
+	const drop = Promise.withResolvers();
+	const retry = Promise.withResolvers();
+	let requests = 0;
+	await page.route(`**${indexPath}`, async route => {
+		if (++requests === 1) {
+			await drop.promise;
+			return route.abort('connectionreset');
+		}
+		await retry.promise;
+		await route.fallback();
+	});
+	await open.click();
+	assert.ok(await page.locator('#site-search-input:focus').isVisible(), 'Search must focus before the index arrives');
+	await page.keyboard.press('Shift+Tab');
+	assert.ok(await page.locator('.search-overlay__close:focus').isVisible(), 'Tab must stay in the loading dialog');
+	drop.resolve();
+	await status.filter({ hasText: /try again/i }).waitFor();
+	await page.keyboard.press('Escape');
+	await page.locator('.nav-search:focus').waitFor();
+
+	await open.click();
+	await page.keyboard.type('Python');
+	assert.match(await status.innerText(), /loading/i);
+	retry.resolve();
+	await results.first().waitFor();
+	const index = JSON.parse(await readFile(`dist${indexPath}`, 'utf8'));
+	const matches = index.filter(p => p.searchText.toLowerCase().includes('python')).slice(0, 12);
+	const hrefs = await results.evaluateAll(links => links.map(a => a.getAttribute('href')));
+	assert.deepEqual(hrefs, matches.map(p => `/programmes/${p.slug}/`));
+	await page.locator('#site-search-input').fill('');
+	assert.equal(await results.count(), 12);
+	assert.equal(requests, 2);
+}
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 try {
@@ -53,6 +95,7 @@ try {
 			console.log(`${path} ${mobile ? 'mobile' : 'desktop'}: ${Math.ceil(bytes / 1000)} / ${limit} KB, fonts ${Math.ceil(fontBytes / 1000)} KB`);
 			if (fontBytes > 90_000) errors.push('Fonts exceed 90 KB');
 			if (bytes > limit * 1000) errors.push(`Page exceeds ${limit} KB`);
+			if (path === '/schools/') await checkSearch(page);
 			if (errors.length) {
 				console.error(errors.join('\n'));
 				process.exitCode = 1;
