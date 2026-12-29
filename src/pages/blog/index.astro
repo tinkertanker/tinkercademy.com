@@ -1,4 +1,5 @@
 ---
+import BlogImages from '../../components/articles/BlogImages.astro';
 import ContentLayout from '../../layouts/ContentLayout.astro';
 import {
 	BLOG_DESCRIPTION,
@@ -63,14 +64,16 @@ const blogSchema = {
 				<li>
 					<a class="story-card" href={blogHref(blogStoryPath(story))}>
 						{story.data.heroImage && (
-							<img
-								src={story.data.heroImage}
-								alt={story.data.heroAlt ?? ''}
-								width={story.data.heroImageWidth}
-								height={story.data.heroImageHeight}
-								loading="lazy"
-								decoding="async"
-							/>
+							<BlogImages card>
+								<img
+									src={story.data.heroImage}
+									alt={story.data.heroAlt ?? ''}
+									width={story.data.heroImageWidth}
+									height={story.data.heroImageHeight}
+									loading="lazy"
+									decoding="async"
+								/>
+							</BlogImages>
 						)}
 						<div class="story-card__copy">
 							<span class="story-card__meta">

@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, sharpImageService } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -26,6 +26,8 @@ export default defineConfig({
 	output: 'static',
 	trailingSlash: 'always',
 	compressHTML: true,
+	/* Keep cold builds of the blog's responsive stills cheap. */
+	image: { service: sharpImageService({ webp: { effort: 1 } }) },
 	/* Amp's portal loads the development server through a cross-origin proxy.
 	   This site is fully static, so allowing proxied dev origins does not expose
 	   server actions or on-demand routes. */
