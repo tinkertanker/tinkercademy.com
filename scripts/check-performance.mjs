@@ -115,9 +115,12 @@ try {
 				await page.locator('link[rel="prefetch"][href="https://tinkercademy.com/"]').waitFor({ state: 'attached' });
 
 				// Leave external scripts pending. Controls must work without waiting for them.
+				const python = await page.locator('[data-programme-card][data-platforms~="python"] h2').allTextContents();
+				assert.ok(python.length > 0);
 				await page.route('**/_astro/*.js', () => {});
 				await page.goto(`${page.url()}?platform=python`, { waitUntil: 'domcontentloaded', timeout: 5000 });
-				assert.ok(await page.locator('[data-course-filters]').isVisible());
+				assert.ok(await page.getByText('Platform: Python', { exact: true }).isVisible());
+				assert.deepEqual(await page.locator('[data-programme-card] h2:visible').allTextContents(), python);
 				await page.locator('.nav-search').click();
 				assert.ok(await page.locator('#site-search-input:focus').isVisible());
 			}
