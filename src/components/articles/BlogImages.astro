@@ -18,16 +18,24 @@ for (const image of $('img[src^="/blog-media/"]').not('picture img').toArray()) 
 	const src = img.attr('src')!;
 	const originalWidth = Number(img.attr('width'));
 	const originalHeight = Number(img.attr('height'));
-	if (!/^\/blog-media\/[a-f0-9]{64}\.(jpg|png)$/.test(src) || !(originalWidth > width * 2 && originalHeight > 0)) continue;
-	// Wide but already lightweight screenshots don't warrant two lossy re-encodes.
-	if (statSync(`public${src}`).size < 48 * 1024) continue;
+	if (!/^\/blog-media\/[a-f0-9]{64}\.(jpg|png)$/.test(src) || !(originalWidth > 0 && originalHeight > 0)) continue;
+	const format = src.endsWith('.png') ? 'png' : 'jpg';
+	const wide = originalWidth > width * 2;
+	// Below the 2× cutoff, only large article PNGs justify a lossy re-encode.
+	if (!wide && (card || format !== 'png')) continue;
+	if (statSync(`public${src}`).size < (wide ? 48 * 1024 : 1024 * 1024)) continue;
+	// Astro caps candidates at the source width. Keep sizes from stretching narrower originals.
 	const { srcSet } = await getImage({
-		src: { src, width: originalWidth, height: originalHeight, format: src.endsWith('.png') ? 'png' : 'jpg' },
+		src: { src, width: originalWidth, height: originalHeight, format },
 		widths: [width, width * 2],
 		format: 'webp',
 		quality: 80,
 	});
-	img.wrap('<picture></picture>').before($('<source>').attr({ type: 'image/webp', sizes, srcset: srcSet.attribute }));
+	img.wrap('<picture></picture>').before($('<source>').attr({
+		type: 'image/webp',
+		sizes: originalWidth < width ? `${originalWidth}px` : sizes,
+		srcset: srcSet.attribute,
+	}));
 }
 ---
 
