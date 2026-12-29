@@ -2,7 +2,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
+import socialVideo from '../../src/generated/social-video.json' with { type: 'json' };
 import worker from '../../worker.mjs';
+
+const socialPath = '/videos/tinkercademy-v1.mp4';
 
 function assetEnvironment() {
 	const requestedPaths = [];
@@ -40,7 +43,9 @@ test('does not expose the blog 404 namespace on the apex host', async () => {
 });
 
 test('social video serves exact byte ranges even when Assets omits Content-Length', async () => {
-	const bytes = await readFile(new URL('../../public/videos/tinkercademy-v1.mp4', import.meta.url));
+	const bytes = await readFile(new URL(`../../public${socialPath}`, import.meta.url));
+	assert.deepEqual(socialVideo, { src: socialPath, byteLength: bytes.length },
+		'commit the metadata generated alongside the social clip');
 	const env = { ASSETS: { fetch: async () => new Response(bytes, {
 		headers: { 'Content-Type': 'video/mp4', ETag: '"social-v1"' },
 	}) } };
@@ -52,7 +57,7 @@ test('social video serves exact byte ranges even when Assets omits Content-Lengt
 		[`bytes=${bytes.length - 3}-999999999999999999999`, bytes.length - 3, bytes.length - 1],
 		['bytes=-999999999999999999999', 0, bytes.length - 1],
 	]) {
-		const response = await worker.fetch(new Request('https://tinkercademy.com/videos/tinkercademy-v1.mp4', {
+		const response = await worker.fetch(new Request(`https://tinkercademy.com${socialPath}`, {
 			headers: { Range: range },
 		}), env);
 		assert.equal(response.status, 206, range);
@@ -63,6 +68,49 @@ test('social video serves exact byte ranges even when Assets omits Content-Lengt
 		assert.equal(response.headers.get('ETag'), '"social-v1"');
 		assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes.subarray(start, end + 1));
 	}
+});
+
+test('video ranges stop reading and cancel Assets once the requested bytes are available', async () => {
+	const clip = await readFile(new URL(`../../public${socialPath}`, import.meta.url));
+	const chunkSize = 16 * 1024;
+	for (const [path, bytes, withLength, start, end] of [
+		[`${socialPath}?share=1`, clip, false, 0, 1],
+		['/videos/other.mp4', clip, true, chunkSize + 12, 2 * chunkSize + 7],
+		[socialPath, clip.subarray(0, chunkSize * 2), true, 42, 99],
+		[socialPath, clip, false, clip.length, clip.length + 1],
+	]) {
+		let pulls = 0;
+		let cancelled = false;
+		const body = new ReadableStream({
+			pull(controller) {
+				const offset = pulls++ * chunkSize;
+				if (offset >= bytes.length) return controller.close();
+				controller.enqueue(bytes.subarray(offset, offset + chunkSize));
+			},
+			cancel() { cancelled = true; },
+		}, { highWaterMark: 0 });
+		const headers = new Headers({ 'Content-Type': 'video/mp4', ETag: '"clip"' });
+		if (withLength) headers.set('Content-Length', String(bytes.length));
+		const env = { ASSETS: { fetch: async () => new Response(body, { headers }) } };
+		const response = await worker.fetch(new Request(`https://tinkercademy.com${path}`, {
+			headers: { Range: `bytes=${start}-${end}`, 'If-Range': '"clip"' },
+		}), env);
+		const valid = start < bytes.length;
+		assert.equal(response.status, valid ? 206 : 416);
+		assert.equal(response.headers.get('Content-Range'), `bytes ${valid ? `${start}-${end}` : '*'}/${bytes.length}`);
+		assert.equal(response.headers.get('Content-Length'), String(valid ? end - start + 1 : 0));
+		assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes.subarray(start, end + 1));
+		assert.equal(pulls, valid ? Math.ceil((end + 1) / chunkSize) : 0, path);
+		assert.equal(cancelled, true, path);
+	}
+});
+
+test('video ranges never pad a truncated stream to its declared length', async () => {
+	const env = { ASSETS: { fetch: async () => new Response('123', {
+		headers: { 'Content-Type': 'video/mp4', 'Content-Length': '10' },
+	}) } };
+	const request = new Request('https://tinkercademy.com/videos/test.mp4', { headers: { Range: 'bytes=1-5' } });
+	await assert.rejects(worker.fetch(request, env), /Unexpected end of video/);
 });
 
 test('video ranges preserve full responses, validators and unsatisfiable-range semantics', async () => {

@@ -2,7 +2,7 @@
 // Homepage share card + silent MP4, composed from the locked sticker pack.
 // Run: node scripts/banner/generate-social.mjs (requires ffmpeg and woff2_decompress).
 // Ordinary site builds use the checked-in outputs; no browser or image model needed.
-import { copyFile, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdtemp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +14,8 @@ import { LOGO_BLACK } from '../../src/lib/site-media.js';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const W = 1200, H = 630, FPS = 30, SECONDS = 8;
 const imagePath = path.join(ROOT, 'public/images/social/tinkercademy-v1.jpg');
-const videoPath = path.join(ROOT, 'public/videos/tinkercademy-v1.mp4');
+const videoSrc = '/videos/tinkercademy-v1.mp4';
+const videoPath = path.join(ROOT, 'public', videoSrc);
 const fonts = {
 	heading: ['IBM Plex Serif Medium', 'ibmplexserif/v20/ibm-plex-serif-500-latin.woff2'],
 	body: ['Rubik', 'rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-B4i1VU80V4bVkA.woff2'],
@@ -165,6 +166,8 @@ async function generate() {
 		'-i', path.join(scratch, '%03d.png'), '-an', '-c:v', 'libx264',
 		'-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', videoPath,
 	], { stdio: 'inherit' });
+	const metadata = { src: videoSrc, byteLength: (await stat(videoPath)).size };
+	await writeFile(path.join(ROOT, 'src/generated/social-video.json'), `${JSON.stringify(metadata, null, 2)}\n`);
 	console.log(`Created ${W}×${H} JPEG and ${SECONDS}s silent H.264 MP4.`);
 }
 

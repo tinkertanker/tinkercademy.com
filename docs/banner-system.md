@@ -83,9 +83,14 @@ system fonts. Ordinary builds need neither tool and use the checked-in assets.
 
 `worker.mjs` supplies byte-range responses for `/videos/*.mp4`, because the
 Assets binding can ignore Range and omit Content-Length. Full downloads remain
-streamed; range requests buffer the small social clip to derive its size and
-return exact bytes with 206 (or 416 for an unsatisfiable range). Keep these clips
-within the SEO test's size budget; large media needs a streaming range service.
+streamed. When the size is known, the Worker reads through the requested end
+byte, cancels the rest and returns the exact range with 206 (or 416 for an
+unsatisfiable range). If Content-Length is missing, it uses the clip size from
+`src/generated/social-video.json` or buffers other clips to measure them.
+Commit this file with the MP4: `generate-social.mjs` writes the path and size
+after encoding, and the homepage build and routing tests check them against
+the clip. Keep these clips within the SEO test's size budget; large media needs
+a streaming range service.
 
 The default image and its dimensions/alt text live in
 `src/data/pages/site-settings.json`. Only `src/pages/index.astro` opts into

@@ -1,3 +1,4 @@
+import socialVideo from './src/generated/social-video.json' with { type: 'json' };
 import { BLOG_404_PATH, BLOG_PATH, LEGACY_BLOG_HOST, planHostRequest } from './src/lib/blog-host-routing.js';
 
 function withAssetPath(request, pathname) {
@@ -11,7 +12,25 @@ async function blogNotFound(request, env) {
 	return new Response(page.body, { status: 404, statusText: 'Not Found', headers: page.headers });
 }
 
-async function videoResponse(request, assets) {
+async function readVideoRange(body, start, end) {
+	// Workers needs a fixed-size body to send the exact partial Content-Length.
+	const bytes = new Uint8Array(end - start + 1);
+	const reader = body.getReader();
+	let offset = 0;
+	while (offset <= end) {
+		const { value, done } = await reader.read();
+		if (done) throw new Error('Unexpected end of video');
+		const first = Math.max(start, offset);
+		const next = Math.min(end + 1, offset + value.byteLength);
+		if (first < next) bytes.set(value.subarray(first - offset, next - offset), first - start);
+		offset += value.byteLength;
+	}
+	// A slow or broken tail must not hold up an already complete range.
+	reader.cancel().catch(() => {});
+	return bytes.buffer;
+}
+
+async function videoResponse(request, assets, pathname) {
 	// Workers Assets can ignore Range, so request the complete representation.
 	const assetRequest = new Request(request);
 	assetRequest.headers.delete('Range');
@@ -38,21 +57,28 @@ async function videoResponse(request, assets) {
 		if (!matches) return fullResponse();
 	}
 
-	// These small social clips are size-limited by the SEO tests. Buffer only
-	// range requests to derive the real size: Assets can omit Content-Length.
-	// An ArrayBuffer also lets Workers emit the exact partial Content-Length.
-	const bytes = await response.arrayBuffer();
-	const size = bytes.byteLength;
+	// Assets can omit Content-Length. Use the size generated with the social
+	// clip; for unknown clips measure the whole body.
+	const length = headers.get('Content-Length');
+	let size = /^\d+$/.test(length) ? Number(length) : NaN;
+	if (length === null && pathname === socialVideo.src) size = socialVideo.byteLength;
+	let full;
+	if (!Number.isSafeInteger(size) || !response.body) {
+		full = await response.arrayBuffer();
+		size = full.byteLength;
+	}
 	const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
 	const end = Math.min(range[1] && range[2] ? Number(range[2]) : size - 1, size - 1);
 	if (start >= size || size === 0) {
+		if (!full) response.body.cancel().catch(() => {});
 		headers.set('Content-Range', `bytes */${size}`);
 		headers.set('Content-Length', '0');
 		return new Response(null, { status: 416, headers });
 	}
 	headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
 	headers.set('Content-Length', String(end - start + 1));
-	return new Response(bytes.slice(start, end + 1), { status: 206, headers });
+	const bytes = full ? full.slice(start, end + 1) : await readVideoRange(response.body, start, end);
+	return new Response(bytes, { status: 206, headers });
 }
 
 export default {
@@ -65,7 +91,7 @@ export default {
 		if (plan.action === 'pass') {
 			const pathname = new URL(request.url).pathname;
 			if (pathname.startsWith('/videos/') && pathname.endsWith('.mp4')) {
-				return videoResponse(request, env.ASSETS);
+				return videoResponse(request, env.ASSETS, pathname);
 			}
 			const response = await env.ASSETS.fetch(request);
 			return response.status === 404 && new URL(request.url).pathname.startsWith(`${BLOG_PATH}/`)
