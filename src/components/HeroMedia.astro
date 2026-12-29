@@ -24,24 +24,28 @@ const compact = props.compact ?? false;
 <script>
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 	document.querySelectorAll<HTMLVideoElement>('[data-hero-video]').forEach((video) => {
+		// Without visibility information, keep the poster and native controls.
+		if (typeof IntersectionObserver !== 'function') return;
+
 		let inView = false;
-		let autoPaused = true;
-		let manual = false;
+		let playback: 'playing' | 'paused' | 'manual' = 'paused';
 
 		const syncMotion = () => {
-			// Play/pause events are queued. If the player differs from our last request,
-			// leave playback to the native controls from now on.
-			if (video.paused !== autoPaused) manual = true;
-			if (manual) return;
+			// Events are queued. Never undo a play or pause we didn't request.
+			const current = video.paused ? 'paused' : 'playing';
+			if (playback !== current) {
+				playback = 'manual';
+				return;
+			}
 
 			const presenting = document.pictureInPictureElement === video || document.fullscreenElement === video;
-			const shouldPause = reducedMotion.matches || !(inView || presenting);
-			if (shouldPause === autoPaused) return;
-			autoPaused = shouldPause;
-			if (shouldPause) video.pause();
+			const visible = presenting || (inView && !document.hidden);
+			playback = visible && !reducedMotion.matches ? 'playing' : 'paused';
+			if (playback === current) return;
+			if (playback === 'paused') video.pause();
 			else void video.play().catch((error) => {
 				// A quick scroll out can interrupt play(). Otherwise leave blocked autoplay to the user.
-				if (error.name !== 'AbortError') manual = true;
+				if (error.name !== 'AbortError') playback = 'manual';
 			});
 		};
 
@@ -50,6 +54,7 @@ const compact = props.compact ?? false;
 		video.addEventListener('enterpictureinpicture', syncMotion);
 		video.addEventListener('leavepictureinpicture', syncMotion);
 		video.addEventListener('fullscreenchange', syncMotion);
+		document.addEventListener('visibilitychange', syncMotion);
 		reducedMotion.addEventListener('change', syncMotion);
 		new IntersectionObserver((entries) => {
 			inView = entries[entries.length - 1].isIntersecting;
