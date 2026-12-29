@@ -122,13 +122,59 @@ const otherTutorials = (site.tutorials ?? [])
 		<div class="shell">
 			<h3 class="mb-breakout__eyebrow">Introducing the micro:bit Breakout Board</h3>
 			<div class="mb-breakout__video">
-				<iframe
-					src="https://www.youtube.com/embed/bzm4zepbGAc"
-					title="Introducing the micro:bit Breakout Board"
-					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-					allowfullscreen
-					loading="lazy"
-				></iframe>
+				<noscript>
+					<iframe
+						src="https://www.youtube.com/embed/bzm4zepbGAc"
+						title="Introducing the micro:bit Breakout Board"
+						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+						allowfullscreen
+						loading="lazy"
+					></iframe>
+				</noscript>
+				<script is:inline>
+					{
+						const fallback = document.currentScript.previousElementSibling;
+						// Parse off-document so native lazy loading cannot fetch the player early.
+						const template = document.createElement('template');
+						template.innerHTML = fallback.textContent;
+						const frame = template.content.firstElementChild;
+						if (typeof IntersectionObserver === 'function') {
+							const src = frame.src;
+							frame.removeAttribute('src');
+							// The observer owns the loading threshold, not a second native lazy gate.
+							frame.loading = 'eager';
+							fallback.replaceWith(frame);
+							const observer = new IntersectionObserver((entries) => {
+								if (entries.some((entry) => entry.isIntersecting)) load();
+							}, { rootMargin: '200px 0px' });
+							const load = () => {
+								if (!frame.hasAttribute('src')) frame.src = src;
+								observer.disconnect();
+							};
+							// Listen on about:blank itself. Firefox can focus it without blurring the parent.
+							let focused = false;
+							frame.contentWindow.addEventListener('focus', () => {
+								if (document.activeElement !== frame) return;
+								focused = true;
+								load();
+							});
+							// Navigation can drop focus. Restore it only if the visitor hasn't moved on.
+							const cancelFocus = () => { focused = false; };
+							document.addEventListener('focusin', cancelFocus);
+							document.addEventListener('pointerdown', cancelFocus, true);
+							frame.addEventListener('load', function loaded() {
+								if (!frame.hasAttribute('src')) return;
+								frame.removeEventListener('load', loaded);
+								document.removeEventListener('focusin', cancelFocus);
+								document.removeEventListener('pointerdown', cancelFocus, true);
+								if (focused && document.activeElement === document.body && !document.hidden) frame.focus();
+							});
+							observer.observe(frame);
+						} else {
+							fallback.replaceWith(frame);
+						}
+					}
+				</script>
 			</div>
 			<a class="mb-cta" href="https://gethacking.com/collections/microbit/breakout-board#filter-by" target="_blank" rel="noopener">
 				Buy the micro:bit Breakout Board

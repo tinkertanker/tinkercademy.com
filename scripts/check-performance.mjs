@@ -72,8 +72,38 @@ async function checkSearch(page, mobile) {
 	assert.equal(requests, 3);
 }
 
+async function checkPlayer(browser) {
+	const page = await browser.newPage();
+	const url = 'https://tinkercademy.com/microbit/';
+	const embed = /^https:\/\/www\.youtube\.com\/embed\//;
+	await page.route('**/*', route => {
+		const { origin, pathname } = new URL(route.request().url());
+		if (origin !== 'https://tinkercademy.com') return route.abort();
+		return route.fulfill({ path: `dist${pathname}${pathname.endsWith('/') ? 'index.html' : ''}` });
+	});
+	await page.goto(url, { waitUntil: 'networkidle' });
+	assert.ok(!(await page.requests()).some(r => embed.test(r.url())), 'Offscreen player loaded at startup');
+	const player = page.locator('.mb-breakout__video iframe');
+	const response = Promise.withResolvers();
+	await page.route(embed, async route => {
+		await response.promise;
+		await route.fulfill({ contentType: 'text/html', body: '<button>Play</button>' });
+	});
+	const request = page.waitForRequest(embed);
+	await player.scrollIntoViewIfNeeded();
+	await request;
+	// Tabbing into the player while it loads must not send focus back to the page.
+	await page.locator('.mb-resources__list li:last-child a').focus();
+	await page.keyboard.press('Tab');
+	response.resolve();
+	await player.contentFrame().getByRole('button', { name: 'Play' }).waitFor();
+	await page.waitForFunction(() => document.activeElement === document.querySelector('.mb-breakout__video iframe'));
+	await page.close();
+}
+
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 try {
+	await checkPlayer(browser);
 	for (const [path, limits] of Object.entries(budgets)) {
 		for (const mobile of [true, false]) {
 			const page = await browser.newPage({
