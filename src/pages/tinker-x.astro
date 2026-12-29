@@ -3,6 +3,7 @@
  * /tinker-x — Saturday open makerspace sessions with a mentor.
  */
 import CtaBanner from '../components/CtaBanner.astro';
+import TeamPortrait from '../components/TeamPortrait.astro';
 import ContentLayout from '../layouts/ContentLayout.astro';
 import { serializeJsonLd } from '../lib/seo.ts';
 
@@ -305,7 +306,12 @@ const isExternal = (url: string) => url.startsWith('http');
 
 	<section class="tx-section tx-section--muted">
 		<div class="shell tx-mentor">
-			<img class="tx-mentor__photo" src={mentor.photo} alt={mentor.name} loading="lazy" />
+			<TeamPortrait
+				class="tx-mentor__photo"
+				src={mentor.photo}
+				alt={mentor.name}
+				sizes="auto, 180px"
+			/>
 			<div>
 				<p class="tx-kicker">Your mentor</p>
 				<h2 class="tx-h2">{mentor.name}</h2>
