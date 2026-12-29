@@ -1,3 +1,4 @@
+import socialVideo from './src/generated/social-video.json' with { type: 'json' };
 import { BLOG_404_PATH, BLOG_PATH, LEGACY_BLOG_HOST, planHostRequest } from './src/lib/blog-host-routing.js';
 
 function withAssetPath(request, pathname) {
@@ -56,11 +57,11 @@ async function videoResponse(request, assets, pathname) {
 		if (!matches) return fullResponse();
 	}
 
-	// Assets can omit Content-Length. The routing tests check this versioned
-	// size against public/videos; for unknown clips measure the whole body.
+	// Assets can omit Content-Length. Use the size generated with the social
+	// clip; for unknown clips measure the whole body.
 	const length = headers.get('Content-Length');
 	let size = /^\d+$/.test(length) ? Number(length) : NaN;
-	if (length === null && pathname === '/videos/tinkercademy-v1.mp4') size = 475_724;
+	if (length === null && pathname === socialVideo.src) size = socialVideo.byteLength;
 	let full;
 	if (!Number.isSafeInteger(size) || !response.body) {
 		full = await response.arrayBuffer();

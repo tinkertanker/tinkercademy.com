@@ -85,11 +85,12 @@ system fonts. Ordinary builds need neither tool and use the checked-in assets.
 Assets binding can ignore Range and omit Content-Length. Full downloads remain
 streamed. When the size is known, the Worker reads through the requested end
 byte, cancels the rest and returns the exact range with 206 (or 416 for an
-unsatisfiable range). If Content-Length is missing, it uses the versioned clip's
-size in `worker.mjs` or buffers other clips to measure them. Update that path
-and byte count when replacing the clip; `scripts/tests/worker-routing.test.mjs`
-checks them against the file. Keep these clips within the SEO test's size budget;
-large media needs a streaming range service.
+unsatisfiable range). If Content-Length is missing, it uses the clip size from
+`src/generated/social-video.json` or buffers other clips to measure them.
+Commit this file with the MP4: `generate-social.mjs` writes the path and size
+after encoding, and the homepage build and routing tests check them against
+the clip. Keep these clips within the SEO test's size budget; large media needs
+a streaming range service.
 
 The default image and its dimensions/alt text live in
 `src/data/pages/site-settings.json`. Only `src/pages/index.astro` opts into

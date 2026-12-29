@@ -10,9 +10,11 @@
  *   5. Popular Courses — ProgrammeCard grid from featured_programme_slugs
  *   6. Closing CTA banner
  */
+import { statSync } from 'node:fs';
 import CtaBanner from '../components/CtaBanner.astro';
 import HomeProjectInfo from '../components/HomeProjectInfo.astro';
 import ProgrammeCard from '../components/ProgrammeCard.astro';
+import socialVideo from '../generated/social-video.json';
 import ContentLayout from '../layouts/ContentLayout.astro';
 import '../styles/logo-panels.css';
 import { getStaticPage } from '../lib/data.js';
@@ -30,6 +32,11 @@ import {
 
 const page = getStaticPage('/');
 if (!page) return Astro.redirect('/404');
+
+// Workers Builds runs the site build independently of the source tests.
+if (import.meta.env.PROD && statSync(`public${socialVideo.src}`).size !== socialVideo.byteLength) {
+	throw new Error('Social video size changed. Run node scripts/banner/generate-social.mjs and commit the clip and metadata together.');
+}
 
 const canonical = 'https://tinkercademy.com/';
 
@@ -79,7 +86,7 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 	title="Tinkercademy — AI, coding, and making for schools and professionals"
 	description="Singapore-based coders and makers teaching coding and digital making to schools, companies, and individuals. Courses in micro:bit, Swift, Python, and AI."
 	canonical={canonical}
-	video={{ src: '/videos/tinkercademy-v1.mp4', type: 'video/mp4', width: 1200, height: 630 }}
+	video={{ src: socialVideo.src, type: 'video/mp4', width: 1200, height: 630 }}
 	preloadHero={HOME_HERO_AVIF}
 >
 	{/* ═══════════ 1. Hero ═══════════════════════════════════════════════ */}
