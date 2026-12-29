@@ -40,6 +40,7 @@ if (import.meta.env.PROD && statSync(`public${socialVideo.src}`).size !== social
 
 const canonical = 'https://tinkercademy.com/';
 
+const heroHighlight = 'Illuminate';
 const partnerStatement = 'Selected clients and partners';
 
 const allProgrammes = await getAllProgrammes();
@@ -111,8 +112,9 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 			<h1 class="home-hero__title">
 				<span class="home-hero__glow">
 					<canvas class="home-hero__motes" aria-hidden="true"></canvas>
-					<span class="home-hero__highlight" data-text="Illuminate">Illuminate</span>
-				</span> your journey into tech & AI
+					<span class="home-hero__highlight" data-text={heroHighlight}>{heroHighlight}</span>
+				</span>
+				<span class="home-hero__rest" data-highlight={heroHighlight}> your journey into tech & AI</span>
 			</h1>
 			<p class="home-hero__lead">Learn coding, digital making, and agentic engineering from expert teachers and builders.</p>
 			<div class="home-hero__actions">
@@ -473,6 +475,30 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 	.home-hero__glow {
 		position: relative;
 		display: inline-block;
+	}
+
+	/* Give the static text its own line boxes so pulsing the word doesn't
+	   repaint the whole title. Reserve its exact width even as fonts swap. */
+	@supports (content: attr(data-highlight)) {
+		.home-hero__title { position: relative; }
+
+		.home-hero__glow {
+			position: absolute;
+			top: 0;
+			left: 0;
+		}
+
+		.home-hero__rest {
+			display: inline-block;
+			width: 100%;
+			vertical-align: top;
+		}
+
+		.home-hero__rest::before {
+			content: attr(data-highlight);
+			display: inline-block;
+			visibility: hidden;
+		}
 	}
 
 	/* A mote travels at most 85px, with a glow radius of 11px. */
