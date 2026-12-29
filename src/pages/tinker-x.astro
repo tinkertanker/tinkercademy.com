@@ -233,8 +233,14 @@ const isExternal = (url: string) => url.startsWith('http');
 	description="Saturday makerspace sessions in Singapore. Build your own projects with a mentor, a laser cutter, 3D printers, electronics and AI tools. First session free."
 	canonical={canonical}
 	image={hero.day}
-	preloadHero={{ src: hero.day }}
 >
+	{/* Start only the resolved theme's image early. WebKit can fetch a link preload twice
+	    when the matching img is lazy, as both are here to skip the hidden art. */}
+	<script slot="head" is:inline define:vars={{ day: hero.day, dusk: hero.dusk }}>
+		const preload = new Image();
+		preload.fetchPriority = 'high';
+		preload.src = document.documentElement.dataset.theme === 'dark' ? dusk : day;
+	</script>
 	<script type="application/ld+json" set:html={serializeJsonLd(faqSchema)} />
 
 	<section class="tx-hero">
@@ -244,6 +250,7 @@ const isExternal = (url: string) => url.startsWith('http');
 			alt=""
 			width={hero.width}
 			height={hero.height}
+			loading="lazy"
 			fetchpriority="high"
 		/>
 		<img
@@ -253,6 +260,7 @@ const isExternal = (url: string) => url.startsWith('http');
 			width={hero.width}
 			height={hero.height}
 			loading="lazy"
+			fetchpriority="high"
 		/>
 		<div class="tx-hero__content shell">
 			<p class="tx-hero__eyebrow">Saturdays, 10am–4pm · Jalan Pemimpin</p>
