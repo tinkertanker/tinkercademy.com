@@ -1,4 +1,8 @@
 // Offline only: nice -n 5 node scripts/optimize-blog-animations.mjs (FFmpeg 7.1 with libaom).
+// Defaults to GIFs over 10 MB. Pass manifest paths to convert only those GIFs, regardless of size.
+// To reproduce the Unity and Tank conversions in Bash:
+//   gifs=$(rg -oI '/blog-media/[a-f0-9]{64}\.gif' src/content/blog/medium/{unity-amidst-*,tank-tinkerer-*}) &&
+//   nice -n 5 node scripts/optimize-blog-animations.mjs $gifs
 // Commit the derivatives, not changes to the imported media or its manifest.
 import { execFileSync } from 'node:child_process';
 import { mkdir, rename, rm, stat } from 'node:fs/promises';
@@ -6,12 +10,18 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import media from '../docs/migrations/medium/media-manifest.json' with { type: 'json' };
 
+const paths = new Set(process.argv.slice(2));
+const gifs = media.assets.filter(({ animated, localPath }) => animated && localPath.endsWith('.gif'));
+for (const path of paths) {
+	if (!gifs.some(({ localPath }) => localPath === path)) throw new Error(`Unknown animated GIF: ${path}`);
+}
+
 const root = fileURLToPath(new URL('../public', import.meta.url));
 const output = `${root}/images/blog-animations`;
 await mkdir(output, { recursive: true });
 
-for (const { animated, bytes, localPath, sha256, frames } of media.assets) {
-	if (!animated || !localPath.endsWith('.gif') || bytes <= 10_000_000) continue;
+for (const { bytes, localPath, sha256, frames } of gifs) {
+	if (paths.size ? !paths.has(localPath) : bytes <= 10_000_000) continue;
 	const input = `${root}${localPath}`;
 	if ((await sharp(input).metadata()).loop !== 0) continue;
 
