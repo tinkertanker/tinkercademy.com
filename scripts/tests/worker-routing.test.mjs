@@ -65,6 +65,49 @@ test('social video serves exact byte ranges even when Assets omits Content-Lengt
 	}
 });
 
+test('video ranges stop reading and cancel Assets once the requested bytes are available', async () => {
+	const clip = await readFile(new URL('../../public/videos/tinkercademy-v1.mp4', import.meta.url));
+	const chunkSize = 16 * 1024;
+	for (const [path, bytes, withLength, start, end] of [
+		['tinkercademy-v1.mp4?share=1', clip, false, 0, 1],
+		['other.mp4', clip, true, chunkSize + 12, 2 * chunkSize + 7],
+		['tinkercademy-v1.mp4', clip.subarray(0, chunkSize * 2), true, 42, 99],
+		['tinkercademy-v1.mp4', clip, false, clip.length, clip.length + 1],
+	]) {
+		let pulls = 0;
+		let cancelled = false;
+		const body = new ReadableStream({
+			pull(controller) {
+				const offset = pulls++ * chunkSize;
+				if (offset >= bytes.length) return controller.close();
+				controller.enqueue(bytes.subarray(offset, offset + chunkSize));
+			},
+			cancel() { cancelled = true; },
+		}, { highWaterMark: 0 });
+		const headers = new Headers({ 'Content-Type': 'video/mp4', ETag: '"clip"' });
+		if (withLength) headers.set('Content-Length', String(bytes.length));
+		const env = { ASSETS: { fetch: async () => new Response(body, { headers }) } };
+		const response = await worker.fetch(new Request(`https://tinkercademy.com/videos/${path}`, {
+			headers: { Range: `bytes=${start}-${end}`, 'If-Range': '"clip"' },
+		}), env);
+		const valid = start < bytes.length;
+		assert.equal(response.status, valid ? 206 : 416);
+		assert.equal(response.headers.get('Content-Range'), `bytes ${valid ? `${start}-${end}` : '*'}/${bytes.length}`);
+		assert.equal(response.headers.get('Content-Length'), String(valid ? end - start + 1 : 0));
+		assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes.subarray(start, end + 1));
+		assert.equal(pulls, valid ? Math.ceil((end + 1) / chunkSize) : 0, path);
+		assert.equal(cancelled, true, path);
+	}
+});
+
+test('video ranges never pad a truncated stream to its declared length', async () => {
+	const env = { ASSETS: { fetch: async () => new Response('123', {
+		headers: { 'Content-Type': 'video/mp4', 'Content-Length': '10' },
+	}) } };
+	const request = new Request('https://tinkercademy.com/videos/test.mp4', { headers: { Range: 'bytes=1-5' } });
+	await assert.rejects(worker.fetch(request, env), /Unexpected end of video/);
+});
+
 test('video ranges preserve full responses, validators and unsatisfiable-range semantics', async () => {
 	const modified = 'Wed, 21 Oct 2026 07:28:00 GMT';
 	const env = { ASSETS: { fetch: async (request) => {
