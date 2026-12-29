@@ -47,6 +47,13 @@
 	animation: logo-panel-sheen 30s linear infinite, logo-panel-glints 6s ease-in-out infinite;
 }
 
+/* Pass the panel's offscreen pause through the marquee to its track. */
+.logo-panel__marquee,
+.logo-panel::before,
+.logo-panel::after {
+	animation-play-state: inherit;
+}
+
 /* Move the 45%-wide reflection from entirely off the left edge to entirely
    off the right edge, keeping the loop reset outside the panel. */
 @keyframes logo-panel-sheen {

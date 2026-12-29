@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 
+import BlogImages from '../../../components/articles/BlogImages.astro';
 import BlogNav from '../../../components/articles/BlogNav.astro';
 import HeadingOutline from '../../../components/HeadingOutline.astro';
 import ContentLayout from '../../../layouts/ContentLayout.astro';
@@ -72,7 +73,7 @@ const articleSchema = {
 		</header>
 
 		<div class="blog-article__body prose shell">
-			<HeadingOutline><Content /></HeadingOutline>
+			<BlogImages><HeadingOutline><Content /></HeadingOutline></BlogImages>
 		</div>
 
 		<footer class="blog-article__footer shell">

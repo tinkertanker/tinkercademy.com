@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import test from 'node:test';
 import { load } from 'cheerio';
+import sharp from 'sharp';
 import { parse } from 'yaml';
 
 const read = (path) => readFile(new URL(`../../dist/${path}`, import.meta.url), 'utf8');
@@ -235,6 +236,28 @@ test('blog index freshness follows the latest story change, not publication orde
 	assert.equal(Date.parse(indexDate), Math.max(...storyDates));
 });
 
+test('blog animations offer AVIF sequences with the original lazy GIF fallback in Markdown and MDX', async () => {
+	for (const slug of ['internship-report-unity-forever', 'my-exciting-and-fulfilling-internship-at-tinkertanker']) {
+		const $ = load(await read(`blog/2020/${slug}/index.html`));
+		const gifs = $('.blog-article__body img[src$=".gif"]');
+		assert.ok(gifs.length, slug);
+		for (const image of gifs.toArray()) {
+			const src = $(image).attr('src');
+			const gif = await stat(new URL(`../../dist${src}`, import.meta.url));
+			if (gif.size <= 10_000_000) continue;
+			const srcset = $(image).prev('picture > source[type="image/avif"]').attr('srcset');
+			assert.ok(srcset, `missing animation for ${src}`);
+			const avif = await readFile(new URL(`../../dist${srcset}`, import.meta.url));
+			assert.equal(avif.toString('ascii', 8, 12), 'avis', `${srcset} must be animated`);
+			assert.equal($(image).attr('loading'), 'lazy');
+			assert.ok(avif.length < gif.size);
+			const original = $(image).parent().next('.medium-image-caption').find(`a[href="${src}"]`);
+			assert.match(original.text(), /GIF/, `still-only decoders need a link to ${src}`);
+			assert.equal(original.attr('data-astro-prefetch'), 'false');
+		}
+	}
+});
+
 test('blog index preserves reviewed decorative hero images', async () => {
 	const medium = new URL('../../src/content/blog/medium/', import.meta.url);
 	const files = (await readdir(medium)).filter((path) => /\.mdx?$/.test(path));
@@ -253,6 +276,35 @@ test('blog index preserves reviewed decorative hero images', async () => {
 		assert.equal(image.length, 1, `${story.slug}: blog index hero image`);
 		assert.equal(image.attr('alt'), '', `${story.slug}: decorative alt`);
 	}
+});
+
+test('oversized blog stills offer smaller WebPs without replacing the original', async () => {
+	const index = load(await read('blog/index.html'));
+	const story = load(await read('blog/2017/learning-from-teaching/index.html'));
+	const maker = load(await read('blog/2017/making-it-to-maker-faire-singapore-2017/index.html'));
+	const card = index('.story-card[href="/blog/2017/learning-from-teaching/"] img');
+	const photo = story('.blog-article__body img').first();
+	const file = (src) => new URL(`../../dist${src}`, import.meta.url);
+	assert.equal(card.attr('src'), photo.attr('src'));
+	assert.equal(story('meta[property="og:image"]').attr('content'), `https://tinkercademy.com${photo.attr('src')}`);
+	for (const [image, cap] of [[card, 832], [photo, 1664], [maker('.blog-article__body img').first(), 1664]]) {
+		const original = await stat(file(image.attr('src')));
+		const source = image.prev('picture > source[type="image/webp"][sizes]');
+		const candidates = source.attr('srcset')?.split(',').map((part) => part.trim().split(/\s+/));
+		assert.deepEqual(candidates?.map(([, descriptor]) => descriptor), [`${cap / 2}w`, `${cap}w`], image.attr('src'));
+		for (const [url, descriptor] of candidates) {
+			const bytes = await readFile(file(url));
+			const { format, width, height } = await sharp(bytes).metadata();
+			assert.equal(format, 'webp');
+			assert.equal(descriptor, `${width}w`);
+			assert.ok(bytes.length < original.size / 5, url);
+			assert.ok(Math.abs(height - width * image.attr('height') / image.attr('width')) <= 1, url);
+		}
+	}
+	const small = load(await read('blog/2019/laser-cutting-for-dummies/index.html'));
+	assert.ok(small('.blog-article__body img[width="114"]').is(':not(picture img)'), 'leave small diagrams alone');
+	const python = load(await read('blog/2020/a-python-focused-internship/index.html'));
+	assert.ok(python('.blog-article__body img[width="1910"]').is(':not(picture img)'), 'keep the lightweight Flask screenshot lossless');
 });
 
 test('articles expose their actual publication date and Article schema', async () => {

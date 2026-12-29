@@ -188,6 +188,27 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 			internalLinkOrigin={internalLinkOrigin}
 			externalEnquiries={externalEnquiries}
 		/>
+		<script>
+			function observeEffects(selector: string, rootMargin: string) {
+				const effects = document.querySelectorAll(selector);
+				if (!effects.length || !('IntersectionObserver' in window)) return;
+
+				const observer = new IntersectionObserver((entries) => {
+					for (const { target, isIntersecting } of entries) {
+						(target as HTMLElement).style.animationPlayState = isIntersecting ? '' : 'paused';
+					}
+				}, { rootMargin });
+				for (const effect of effects) observer.observe(effect);
+			}
+
+			// Tracks are clipped to their wrappers. Inherit the pause so hover still wins.
+			observeEffects('.logo-panel, .home-certs__marquee, .sc-carousel__track-wrapper', '0px');
+			// The shadows and spotlight can still be visible beyond the text box.
+			observeEffects(`
+				.home-hero__highlight, h1[data-glow], .about-hero__title, .contact-hero__title,
+				.ic-hero__title, .mb-hero__title, .sc-hero__title, .tx-hero__title
+			`, '100px');
+		</script>
 	</body>
 </html>
 
@@ -408,6 +429,7 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 				color: transparent;
 				text-shadow: var(--hero-title-glow);
 				animation: hero-fade 2.25s ease-in-out infinite alternate;
+				animation-play-state: inherit;
 			}
 
 			h1[data-glow]::after {

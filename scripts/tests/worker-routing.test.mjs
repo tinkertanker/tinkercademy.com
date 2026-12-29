@@ -2,7 +2,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
+import socialVideo from '../../src/generated/social-video.json' with { type: 'json' };
 import worker from '../../worker.mjs';
+
+const socialPath = '/videos/tinkercademy-v1.mp4';
 
 function assetEnvironment() {
 	const requestedPaths = [];
@@ -39,8 +42,47 @@ test('does not expose the blog 404 namespace on the apex host', async () => {
 	assert.deepEqual(requestedPaths, []);
 });
 
+test('hashed blog images and their Astro variants stay fresh, including after revalidation', async () => {
+	const hash = 'a1'.repeat(32);
+	for (const [file, type, method, status] of [
+		[`${hash}.png?source=feed`, 'image/png', 'GET', 200],
+		[`${hash}.jpg`, 'image/jpeg', 'HEAD', 200],
+		[`${hash}.gif`, 'image/gif', 'GET', 304],
+		[`${hash}_Z2j3XJw.webp`, 'image/webp', 'GET', 200],
+	]) {
+		const body = status === 304 || method === 'HEAD' ? null : 'image';
+		const headers = { 'Content-Type': type, ETag: '"v1"', 'Cache-Control': 'public, max-age=0, must-revalidate' };
+		const env = { ASSETS: { fetch: async () => new Response(body, { status, headers }) } };
+		const response = await worker.fetch(new Request(`https://tinkercademy.com/blog-media/${file}`, { method }), env);
+		assert.equal(response.headers.get('Cache-Control'), 'public, max-age=31536000, immutable', file);
+		assert.equal(response.status, status);
+		assert.equal(response.headers.get('ETag'), '"v1"');
+		assert.equal(await response.text(), body ?? '');
+	}
+});
+
+test('blog media caching excludes errors, HTML, authored names and other directories', async () => {
+	const hash = 'a1'.repeat(32);
+	for (const [path, status, type] of [
+		[`/blog-media/${hash}.png`, 404, 'text/html'],
+		[`/blog-media/${hash}.png`, 304, 'text/html'],
+		[`/blog-media/${hash}.png`, 500, 'image/png'],
+		['/blog-media/cardboard-controller.jpg', 200, 'image/jpeg'],
+		[`/blog-media/${hash.slice(1)}.jpg`, 200, 'image/jpeg'],
+		[`/images/${hash}.png`, 200, 'image/png'],
+	]) {
+		const headers = { 'Content-Type': type, 'Cache-Control': 'max-age=0' };
+		const env = { ASSETS: { fetch: async () => new Response(null, { status, headers }) } };
+		const response = await worker.fetch(new Request(`https://tinkercademy.com${path}`), env);
+		assert.equal(response.status, status);
+		assert.equal(response.headers.get('Cache-Control'), 'max-age=0', path);
+	}
+});
+
 test('social video serves exact byte ranges even when Assets omits Content-Length', async () => {
-	const bytes = await readFile(new URL('../../public/videos/tinkercademy-v1.mp4', import.meta.url));
+	const bytes = await readFile(new URL(`../../public${socialPath}`, import.meta.url));
+	assert.deepEqual(socialVideo, { src: socialPath, byteLength: bytes.length },
+		'commit the metadata generated alongside the social clip');
 	const env = { ASSETS: { fetch: async () => new Response(bytes, {
 		headers: { 'Content-Type': 'video/mp4', ETag: '"social-v1"' },
 	}) } };
@@ -52,7 +94,7 @@ test('social video serves exact byte ranges even when Assets omits Content-Lengt
 		[`bytes=${bytes.length - 3}-999999999999999999999`, bytes.length - 3, bytes.length - 1],
 		['bytes=-999999999999999999999', 0, bytes.length - 1],
 	]) {
-		const response = await worker.fetch(new Request('https://tinkercademy.com/videos/tinkercademy-v1.mp4', {
+		const response = await worker.fetch(new Request(`https://tinkercademy.com${socialPath}`, {
 			headers: { Range: range },
 		}), env);
 		assert.equal(response.status, 206, range);
@@ -63,6 +105,49 @@ test('social video serves exact byte ranges even when Assets omits Content-Lengt
 		assert.equal(response.headers.get('ETag'), '"social-v1"');
 		assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes.subarray(start, end + 1));
 	}
+});
+
+test('video ranges stop reading and cancel Assets once the requested bytes are available', async () => {
+	const clip = await readFile(new URL(`../../public${socialPath}`, import.meta.url));
+	const chunkSize = 16 * 1024;
+	for (const [path, bytes, withLength, start, end] of [
+		[`${socialPath}?share=1`, clip, false, 0, 1],
+		['/videos/other.mp4', clip, true, chunkSize + 12, 2 * chunkSize + 7],
+		[socialPath, clip.subarray(0, chunkSize * 2), true, 42, 99],
+		[socialPath, clip, false, clip.length, clip.length + 1],
+	]) {
+		let pulls = 0;
+		let cancelled = false;
+		const body = new ReadableStream({
+			pull(controller) {
+				const offset = pulls++ * chunkSize;
+				if (offset >= bytes.length) return controller.close();
+				controller.enqueue(bytes.subarray(offset, offset + chunkSize));
+			},
+			cancel() { cancelled = true; },
+		}, { highWaterMark: 0 });
+		const headers = new Headers({ 'Content-Type': 'video/mp4', ETag: '"clip"' });
+		if (withLength) headers.set('Content-Length', String(bytes.length));
+		const env = { ASSETS: { fetch: async () => new Response(body, { headers }) } };
+		const response = await worker.fetch(new Request(`https://tinkercademy.com${path}`, {
+			headers: { Range: `bytes=${start}-${end}`, 'If-Range': '"clip"' },
+		}), env);
+		const valid = start < bytes.length;
+		assert.equal(response.status, valid ? 206 : 416);
+		assert.equal(response.headers.get('Content-Range'), `bytes ${valid ? `${start}-${end}` : '*'}/${bytes.length}`);
+		assert.equal(response.headers.get('Content-Length'), String(valid ? end - start + 1 : 0));
+		assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes.subarray(start, end + 1));
+		assert.equal(pulls, valid ? Math.ceil((end + 1) / chunkSize) : 0, path);
+		assert.equal(cancelled, true, path);
+	}
+});
+
+test('video ranges never pad a truncated stream to its declared length', async () => {
+	const env = { ASSETS: { fetch: async () => new Response('123', {
+		headers: { 'Content-Type': 'video/mp4', 'Content-Length': '10' },
+	}) } };
+	const request = new Request('https://tinkercademy.com/videos/test.mp4', { headers: { Range: 'bytes=1-5' } });
+	await assert.rejects(worker.fetch(request, env), /Unexpected end of video/);
 });
 
 test('video ranges preserve full responses, validators and unsatisfiable-range semantics', async () => {

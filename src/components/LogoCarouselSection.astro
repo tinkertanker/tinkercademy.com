@@ -95,6 +95,7 @@ const durationSeconds = Math.max(34, logos.length * secondsPerLogo);
 		width: max-content;
 		align-items: center;
 		animation: logo-marquee var(--marquee-duration, 80s) linear infinite;
+		animation-play-state: inherit;
 		will-change: transform;
 	}
 

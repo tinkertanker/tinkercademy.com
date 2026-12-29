@@ -3,6 +3,7 @@
  * /tinker-x — Saturday open makerspace sessions with a mentor.
  */
 import CtaBanner from '../components/CtaBanner.astro';
+import TeamPortrait from '../components/TeamPortrait.astro';
 import ContentLayout from '../layouts/ContentLayout.astro';
 import { serializeJsonLd } from '../lib/seo.ts';
 
@@ -232,8 +233,14 @@ const isExternal = (url: string) => url.startsWith('http');
 	description="Saturday makerspace sessions in Singapore. Build your own projects with a mentor, a laser cutter, 3D printers, electronics and AI tools. First session free."
 	canonical={canonical}
 	image={hero.day}
-	preloadHero={{ src: hero.day }}
 >
+	{/* Start only the resolved theme's image early. WebKit can fetch a link preload twice
+	    when the matching img is lazy, as both are here to skip the hidden art. */}
+	<script slot="head" is:inline define:vars={{ day: hero.day, dusk: hero.dusk }}>
+		const preload = new Image();
+		preload.fetchPriority = 'high';
+		preload.src = document.documentElement.dataset.theme === 'dark' ? dusk : day;
+	</script>
 	<script type="application/ld+json" set:html={serializeJsonLd(faqSchema)} />
 
 	<section class="tx-hero">
@@ -243,7 +250,9 @@ const isExternal = (url: string) => url.startsWith('http');
 			alt=""
 			width={hero.width}
 			height={hero.height}
+			loading="lazy"
 			fetchpriority="high"
+			onload="this.dataset.ready = ''"
 		/>
 		<img
 			class="tx-hero__art tx-hero__art--dusk"
@@ -252,6 +261,8 @@ const isExternal = (url: string) => url.startsWith('http');
 			width={hero.width}
 			height={hero.height}
 			loading="lazy"
+			fetchpriority="high"
+			onload="this.dataset.ready = ''"
 		/>
 		<div class="tx-hero__content shell">
 			<p class="tx-hero__eyebrow">Saturdays, 10am–4pm · Jalan Pemimpin</p>
@@ -305,7 +316,12 @@ const isExternal = (url: string) => url.startsWith('http');
 
 	<section class="tx-section tx-section--muted">
 		<div class="shell tx-mentor">
-			<img class="tx-mentor__photo" src={mentor.photo} alt={mentor.name} loading="lazy" />
+			<TeamPortrait
+				class="tx-mentor__photo"
+				src={mentor.photo}
+				alt={mentor.name}
+				sizes="auto, 180px"
+			/>
 			<div>
 				<p class="tx-kicker">Your mentor</p>
 				<h2 class="tx-h2">{mentor.name}</h2>
@@ -554,6 +570,25 @@ const isExternal = (url: string) => url.startsWith('http');
 
 	.tx-hero__art--dusk {
 		display: none;
+	}
+
+	/* Keep the loaded art in place while the next theme's image loads, or if it fails.
+	   The incoming image still needs a box for native lazy loading. */
+	.tx-hero:has(.tx-hero__art:not([data-ready])) .tx-hero__art[data-ready] {
+		display: block;
+	}
+
+	.tx-hero:has(.tx-hero__art[data-ready]) .tx-hero__art:not([data-ready]) {
+		position: absolute;
+		visibility: hidden;
+	}
+
+	/* Keep opposite-theme artwork clear of the text until the switch completes. */
+	@media (min-width: 810px) {
+		:global(:root[data-theme='light']) .tx-hero__art--dusk,
+		:global(:root[data-theme='dark']) .tx-hero__art--day {
+			mask-image: linear-gradient(to left, #000 min(40vw, 78%), transparent min(50vw, 100%));
+		}
 	}
 
 	.tx-hero__content {

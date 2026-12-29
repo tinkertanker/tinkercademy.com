@@ -1,0 +1,46 @@
+---
+import { readFile } from 'node:fs/promises';
+import { getImage } from 'astro:assets';
+import { imageMetadata } from 'astro/assets/utils';
+
+interface Props {
+	src: string;
+	kind: 'tool' | 'spotlight' | 'tutorial';
+}
+
+const { src, kind } = Astro.props;
+// Lazy images use their actual grid width; older browsers use the breakpoint fallback.
+const { sizes, widths } = {
+	tool: {
+		sizes: 'auto, (max-width: 599px) calc(100vw - 26px), (max-width: 999px) 50vw, 273px',
+		widths: [560, 736, 1152],
+	},
+	spotlight: { sizes: 'auto, (max-width: 899px) 352px, 420px', widths: [420, 736, 840] },
+	tutorial: {
+		sizes: 'auto, (max-width: 499px) calc(100vw - 26px), (max-width: 899px) 50vw, (max-width: 1199px) 33vw, 275px',
+		widths: [560, 736, 960],
+	},
+}[kind];
+
+async function getPreviewSet() {
+	if (!/^\/images\/(?:open-source\/)?[\w-]+\.(?:jpe?g|png)$/.test(src)) return;
+	const input = await readFile(`public${src}`);
+	// APNGs have an animation control chunk even when the extension is .png.
+	if (input.length < 80 * 1024 || input.includes('acTL')) return;
+	const metadata = await imageMetadata(input, src);
+	if (metadata.width <= 736) return;
+
+	const image = await getImage({
+		src: { src, ...metadata },
+		widths,
+		format: 'webp',
+		quality: 75,
+		// Only the tutorial grid has a fixed, centred 5:4 crop at every breakpoint.
+		...(kind === 'tutorial' && { width: 560, height: 448, fit: 'cover' }),
+	});
+	return image.srcSet.attribute;
+}
+const srcset = await getPreviewSet();
+---
+
+{srcset && <source type="image/webp" srcset={srcset} sizes={sizes} />}

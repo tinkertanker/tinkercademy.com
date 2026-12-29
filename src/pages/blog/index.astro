@@ -1,4 +1,5 @@
 ---
+import BlogImages from '../../components/articles/BlogImages.astro';
 import ContentLayout from '../../layouts/ContentLayout.astro';
 import {
 	BLOG_DESCRIPTION,
@@ -60,17 +61,19 @@ const blogSchema = {
 	<section class="blog-list shell" aria-label="Stories">
 		<ul>
 			{stories.map((story) => (
-				<li>
-					<a class="story-card" href={blogHref(blogStoryPath(story))}>
+				<li><a class="story-card" href={blogHref(blogStoryPath(story))}>
+					<div class="story-card__inner">
 						{story.data.heroImage && (
-							<img
-								src={story.data.heroImage}
-								alt={story.data.heroAlt ?? ''}
-								width={story.data.heroImageWidth}
-								height={story.data.heroImageHeight}
-								loading="lazy"
-								decoding="async"
-							/>
+							<BlogImages card>
+								<img
+									src={story.data.heroImage}
+									alt={story.data.heroAlt ?? ''}
+									width={story.data.heroImageWidth}
+									height={story.data.heroImageHeight}
+									loading="lazy"
+									decoding="async"
+								/>
+							</BlogImages>
 						)}
 						<div class="story-card__copy">
 							<span class="story-card__meta">
@@ -81,8 +84,8 @@ const blogSchema = {
 							{story.data.subtitle && <span class="story-card__summary">{story.data.subtitle}</span>}
 							<span class="story-card__author">By {story.data.author.name}</span>
 						</div>
-					</a>
-				</li>
+					</div>
+				</a></li>
 			))}
 		</ul>
 	</section>
@@ -217,25 +220,34 @@ const blogSchema = {
 		list-style: none;
 	}
 
+	/* Lift the surface without moving the clickable edge out from under the pointer. */
 	.story-card {
 		display: grid;
-		grid-template-rows: auto 1fr;
 		height: 100%;
+		border-radius: 1rem;
+		text-decoration: none;
+	}
+
+	.story-card:focus-visible {
+		outline: none;
+	}
+
+	.story-card__inner {
+		display: grid;
+		grid-template-rows: auto 1fr;
 		overflow: hidden;
 		border: 1px solid var(--theme-border, rgba(0, 0, 0, 0.11));
-		border-radius: 1rem;
+		border-radius: inherit;
 		background: var(--theme-surface, #fff);
-		text-decoration: none;
 		box-shadow: 0 0.6rem 1.8rem rgba(55, 35, 25, 0.05);
 		transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 	}
 
-	.story-card:hover,
-	.story-card:focus-visible {
+	.story-card:hover .story-card__inner,
+	.story-card:focus-visible .story-card__inner {
 		border-color: var(--theme-link, rgba(189, 58, 52, 0.5));
 		box-shadow: 0 1rem 2.4rem rgba(55, 35, 25, 0.1);
 		transform: translateY(-0.2rem);
-		outline: none;
 	}
 
 	.story-card img {

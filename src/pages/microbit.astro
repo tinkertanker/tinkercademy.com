@@ -4,6 +4,7 @@
  */
 import CtaBanner from '../components/CtaBanner.astro';
 import BannerLayers from '../components/BannerLayers.astro';
+import PreviewSource from '../components/PreviewSource.astro';
 import ContentLayout from '../layouts/ContentLayout.astro';
 import { getBannerAsset } from '../lib/banner-assets';
 import { getSiteData, getStaticPage } from '../lib/data.js';
@@ -145,7 +146,16 @@ const otherTutorials = (site.tutorials ?? [])
 						<a class="mb-tutorial-card" href={`/tutorials/${tut.slug}/`}>
 							<div class="mb-tutorial-card__image">
 								{tut.heroImage ? (
-									<img src={tut.heroImage} alt={tut.title} loading="lazy" />
+									<picture>
+										<PreviewSource src={tut.heroImage} kind="tutorial" />
+										<img
+											src={tut.heroImage}
+											alt={tut.title}
+											loading="lazy"
+											sizes="auto"
+											onerror="this.previousElementSibling?.remove()"
+										/>
+									</picture>
 								) : (
 									<div class="mb-tutorial-card__placeholder"></div>
 								)}
@@ -167,7 +177,16 @@ const otherTutorials = (site.tutorials ?? [])
 							<a class="mb-tutorial-card" href={`/tutorials/${tut.slug}/`}>
 								<div class="mb-tutorial-card__image">
 									{tut.heroImage ? (
-										<img src={tut.heroImage} alt={tut.title} loading="lazy" />
+										<picture>
+											<PreviewSource src={tut.heroImage} kind="tutorial" />
+											<img
+												src={tut.heroImage}
+												alt={tut.title}
+												loading="lazy"
+												sizes="auto"
+												onerror="this.previousElementSibling?.remove()"
+											/>
+										</picture>
 									) : (
 										<div class="mb-tutorial-card__placeholder"></div>
 									)}

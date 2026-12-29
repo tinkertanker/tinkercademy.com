@@ -10,9 +10,11 @@
  *   5. Popular Courses — ProgrammeCard grid from featured_programme_slugs
  *   6. Closing CTA banner
  */
+import { statSync } from 'node:fs';
 import CtaBanner from '../components/CtaBanner.astro';
 import HomeProjectInfo from '../components/HomeProjectInfo.astro';
 import ProgrammeCard from '../components/ProgrammeCard.astro';
+import socialVideo from '../generated/social-video.json';
 import ContentLayout from '../layouts/ContentLayout.astro';
 import '../styles/logo-panels.css';
 import { getStaticPage } from '../lib/data.js';
@@ -31,8 +33,14 @@ import {
 const page = getStaticPage('/');
 if (!page) return Astro.redirect('/404');
 
+// Workers Builds runs the site build independently of the source tests.
+if (import.meta.env.PROD && statSync(`public${socialVideo.src}`).size !== socialVideo.byteLength) {
+	throw new Error('Social video size changed. Run node scripts/banner/generate-social.mjs and commit the clip and metadata together.');
+}
+
 const canonical = 'https://tinkercademy.com/';
 
+const heroHighlight = 'Illuminate';
 const partnerStatement = 'Selected clients and partners';
 
 const allProgrammes = await getAllProgrammes();
@@ -79,7 +87,7 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 	title="Tinkercademy — AI, coding, and making for schools and professionals"
 	description="Singapore-based coders and makers teaching coding and digital making to schools, companies, and individuals. Courses in micro:bit, Swift, Python, and AI."
 	canonical={canonical}
-	video={{ src: '/videos/tinkercademy-v1.mp4', type: 'video/mp4', width: 1200, height: 630 }}
+	video={{ src: socialVideo.src, type: 'video/mp4', width: 1200, height: 630 }}
 	preloadHero={HOME_HERO_AVIF}
 >
 	{/* ═══════════ 1. Hero ═══════════════════════════════════════════════ */}
@@ -104,8 +112,9 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 			<h1 class="home-hero__title">
 				<span class="home-hero__glow">
 					<canvas class="home-hero__motes" aria-hidden="true"></canvas>
-					<span class="home-hero__highlight" data-text="Illuminate">Illuminate</span>
-				</span> your journey into tech & AI
+					<span class="home-hero__highlight" data-text={heroHighlight}>{heroHighlight}</span>
+				</span>
+				<span class="home-hero__rest" data-highlight={heroHighlight}> your journey into tech & AI</span>
 			</h1>
 			<p class="home-hero__lead">Learn coding, digital making, and agentic engineering from expert teachers and builders.</p>
 			<div class="home-hero__actions">
@@ -468,6 +477,30 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 		display: inline-block;
 	}
 
+	/* Give the static text its own line boxes so pulsing the word doesn't
+	   repaint the whole title. Reserve its exact width even as fonts swap. */
+	@supports (content: attr(data-highlight)) {
+		.home-hero__title { position: relative; }
+
+		.home-hero__glow {
+			position: absolute;
+			top: 0;
+			left: 0;
+		}
+
+		.home-hero__rest {
+			display: inline-block;
+			width: 100%;
+			vertical-align: top;
+		}
+
+		.home-hero__rest::before {
+			content: attr(data-highlight);
+			display: inline-block;
+			visibility: hidden;
+		}
+	}
+
 	/* A mote travels at most 85px, with a glow radius of 11px. */
 	.home-hero__motes {
 		position: absolute;
@@ -517,6 +550,7 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 		-webkit-text-fill-color: transparent;
 		text-shadow: none;
 		animation: highlight-sheen 7s ease-in-out infinite;
+		animation-play-state: inherit;
 	}
 
 	@keyframes highlight-sheen {
@@ -548,6 +582,7 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 			transparent 72%);
 		opacity: 0;
 		animation: highlight-spot 10.5s ease-in-out infinite;
+		animation-play-state: inherit;
 	}
 
 	@keyframes highlight-spot {
@@ -555,6 +590,12 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 		15% { opacity: var(--home-hero-spot-peak); }
 		55% { --sx: 71.05%; opacity: var(--home-hero-spot-peak); }
 		70%, 100% { --sx: 71.05%; opacity: 0; }
+	}
+
+	.home-hero__highlight[data-obscured],
+	.home-hero__highlight[data-obscured]::before,
+	.home-hero__highlight[data-obscured]::after {
+		animation-play-state: paused;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -709,6 +750,7 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 		/* Trailing margin, not gap: flex gap has one fewer slot than items,
 		   so translateX(-50%) is short by half a gap and the loop snaps. */
 		animation: home-marquee 52s linear infinite;
+		animation-play-state: inherit;
 		will-change: transform;
 	}
 
@@ -916,6 +958,7 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 		width: max-content;
 		align-items: center;
 		animation: home-marquee 63s linear infinite;
+		animation-play-state: inherit;
 		will-change: transform;
 	}
 
@@ -1261,14 +1304,32 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 			}
 			requestAnimationFrame(tick);
 		};
-		/* only animate while the hero is on screen */
-		const io = new IntersectionObserver((entries) => {
-			visible = entries[0]?.isIntersecting ?? true;
+
+		/* Intersection alone misses the search backdrop and the project photo.
+		   Let the word and motes finish fading out, but resume as soon as the fade reverses. */
+		const content = word.closest<HTMLElement>('.home-hero__content')!;
+		const search = document.getElementById('site-search-overlay');
+		let inView = false;
+		const syncVisibility = () => {
+			const obscured = search?.hidden === false ||
+				(content.hasAttribute('aria-hidden') && getComputedStyle(content).opacity === '0');
+			word.toggleAttribute('data-obscured', obscured);
+			visible = inView && !obscured;
 			if (visible && !running) {
 				running = true;
 				last = performance.now();
 				requestAnimationFrame(tick);
 			}
+		};
+		const covers = new MutationObserver(syncVisibility);
+		if (search) covers.observe(search, { attributeFilter: ['hidden'] });
+		covers.observe(content, { attributeFilter: ['aria-hidden'] });
+		content.addEventListener('transitionend', (event) => {
+			if (event.target === content && event.propertyName === 'opacity') syncVisibility();
+		});
+		const io = new IntersectionObserver((entries) => {
+			inView = entries.at(-1)?.isIntersecting ?? false;
+			syncVisibility();
 		});
 		io.observe(canvas);
 	}

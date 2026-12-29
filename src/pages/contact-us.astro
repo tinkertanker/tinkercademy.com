@@ -89,25 +89,34 @@ const heroBanner = getBannerAsset(heroImage);
 					<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Walking directions to L&amp;Y Building">
 						<ul class="carousel__track">
 							<li class="carousel__slide">
-								<img
-									src="/images/Y5ckhN7Nwo504xYtcd1f4y6Wy78.png"
-									alt="Approaching the L&amp;Y Building entrance"
-									loading="lazy"
-								/>
+								<picture>
+									<source type="image/avif" srcset="/images/contact/walk-1.avif" />
+									<img
+										src="/images/Y5ckhN7Nwo504xYtcd1f4y6Wy78.png"
+										alt="Approaching the L&amp;Y Building entrance"
+										loading="lazy"
+									/>
+								</picture>
 							</li>
 							<li class="carousel__slide">
-								<img
-									src="/images/b0uc8kk9c3m8176vXRgsJwEWk.png"
-									alt="Walking path towards the entrance"
-									loading="lazy"
-								/>
+								<picture>
+									<source type="image/avif" srcset="/images/contact/walk-2.avif" />
+									<img
+										src="/images/b0uc8kk9c3m8176vXRgsJwEWk.png"
+										alt="Walking path towards the entrance"
+										loading="lazy"
+									/>
+								</picture>
 							</li>
 							<li class="carousel__slide">
-								<img
-									src="/images/ruSDPHaMjLP5DCdMnqVrqSp0Fs.png"
-									alt="Entrance doors at the L&amp;Y Building"
-									loading="lazy"
-								/>
+								<picture>
+									<source type="image/avif" srcset="/images/contact/walk-3.avif" />
+									<img
+										src="/images/ruSDPHaMjLP5DCdMnqVrqSp0Fs.png"
+										alt="Entrance doors at the L&amp;Y Building"
+										loading="lazy"
+									/>
+								</picture>
 							</li>
 						</ul>
 						<button type="button" class="carousel__btn carousel__btn--prev" aria-label="Previous image">
@@ -144,13 +153,16 @@ const heroBanner = getBannerAsset(heroImage);
 						The car park is accessible from the front entrance, beside Jackie&apos;s yellow
 						and blue building.
 					</p>
-					<div class="visit-gallery visit-gallery--single">
+					<picture class="visit-gallery visit-gallery--single">
+						<source type="image/avif" srcset="/images/contact/parking.avif" />
 						<img
 							src="/images/GcgNecJtTyHUa4L23kutskeQQ.png"
 							alt="Parking access guide with nearby landmarks and lift lobby"
+							width="2257"
+							height="1009"
 							loading="lazy"
 						/>
-					</div>
+					</picture>
 					<div class="parking-rates">
 						<p>Parking rates:</p>
 						<p>Mon – Sat</p>
@@ -319,9 +331,14 @@ const heroBanner = getBannerAsset(heroImage);
 		border: 0;
 	}
 
+	.visit-card picture {
+		display: block;
+	}
+
 	.visit-gallery--single img {
 		display: block;
 		width: 100%;
+		height: auto;
 	}
 
 	.carousel {
