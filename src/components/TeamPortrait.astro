@@ -1,0 +1,28 @@
+---
+import { readFile } from 'node:fs/promises';
+import { getImage } from 'astro:assets';
+import { imageMetadata } from 'astro/assets/utils';
+
+interface Props {
+	src: string;
+	alt: string;
+	class: string;
+	sizes: string;
+}
+
+const { src, sizes, ...attributes } = Astro.props;
+// Keep the full frame for the card and circle crops. Astro caps widths at the original.
+const metadata = await imageMetadata(await readFile(`public${src}`), src);
+const { srcSet } = await getImage({
+	src: { src, ...metadata },
+	widths: [512, 640, 896, 1280],
+	format: 'webp',
+	quality: 90,
+});
+---
+
+<picture>
+	<source type="image/webp" srcset={srcSet.attribute} sizes={sizes} />
+	{/* A failed request, unlike an unsupported format, needs an explicit fallback. */}
+	<img {...attributes} src={src} loading="lazy" sizes="auto" onerror="this.previousElementSibling?.remove()" />
+</picture>
