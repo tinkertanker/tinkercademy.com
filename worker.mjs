@@ -80,6 +80,11 @@ async function videoResponse(request, assets, pathname) {
 	}
 	headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
 	headers.set('Content-Length', String(end - start + 1));
+	// Players often start with bytes=0-. Workers strips Content-Length from
+	// ordinary streams. pipeThrough forwards both errors and cancellation.
+	if (!full && start === 0 && end === size - 1 && typeof FixedLengthStream === 'function') {
+		return new Response(response.body.pipeThrough(new FixedLengthStream(size)), { status: 206, headers });
+	}
 	const bytes = full ? full.slice(start, end + 1) : await readVideoRange(response.body, start, end);
 	return new Response(bytes, { status: 206, headers });
 }

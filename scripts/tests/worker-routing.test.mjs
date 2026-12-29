@@ -107,6 +107,38 @@ test('social video serves exact byte ranges even when Assets omits Content-Lengt
 	}
 });
 
+test('full-span ranges stream the first chunk and forward cancellation to Assets', async (t) => {
+	const size = socialVideo.byteLength;
+	// Stand in for the Workers primitive with a real Web Streams pipe in Node.
+	if (!globalThis.FixedLengthStream) {
+		globalThis.FixedLengthStream = class extends TransformStream {
+			constructor(length) {
+				super();
+				assert.equal(length, size);
+			}
+		};
+		t.after(() => { delete globalThis.FixedLengthStream; });
+	}
+	for (const range of ['bytes=0-', `bytes=0-${size - 1}`, `bytes=-${size + 1}`]) {
+		const cancelled = Promise.withResolvers();
+		const body = new ReadableStream({
+			start(controller) { controller.enqueue(Uint8Array.of(42)); },
+			cancel: cancelled.resolve,
+		});
+		const env = { ASSETS: { fetch: async () => new Response(body, { headers: { 'Content-Type': 'video/mp4' } }) } };
+		const response = await worker.fetch(new Request(`https://tinkercademy.com${socialPath}`, {
+			headers: { Range: range },
+		}), env);
+		assert.equal(response.status, 206, range);
+		assert.equal(response.headers.get('Content-Range'), `bytes 0-${size - 1}/${size}`);
+		assert.equal(response.headers.get('Content-Length'), String(size));
+		const reader = response.body.getReader();
+		assert.deepEqual((await reader.read()).value, Uint8Array.of(42));
+		await reader.cancel('stopped');
+		assert.equal(await cancelled.promise, 'stopped');
+	}
+});
+
 test('video ranges stop reading and cancel Assets once the requested bytes are available', async () => {
 	const clip = await readFile(new URL(`../../public${socialPath}`, import.meta.url));
 	const chunkSize = 16 * 1024;
