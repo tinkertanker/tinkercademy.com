@@ -24,13 +24,37 @@ const compact = props.compact ?? false;
 <script>
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 	document.querySelectorAll<HTMLVideoElement>('[data-hero-video]').forEach((video) => {
+		let inView = false;
+		let autoPaused = true;
+		let manual = false;
+
 		const syncMotion = () => {
-			video.muted = true;
-			if (reducedMotion.matches) video.pause();
-			else void video.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
+			// Play/pause events are queued. If the player differs from our last request,
+			// leave playback to the native controls from now on.
+			if (video.paused !== autoPaused) manual = true;
+			if (manual) return;
+
+			const presenting = document.pictureInPictureElement === video || document.fullscreenElement === video;
+			const shouldPause = reducedMotion.matches || !(inView || presenting);
+			if (shouldPause === autoPaused) return;
+			autoPaused = shouldPause;
+			if (shouldPause) video.pause();
+			else void video.play().catch((error) => {
+				// A quick scroll out can interrupt play(). Otherwise leave blocked autoplay to the user.
+				if (error.name !== 'AbortError') manual = true;
+			});
 		};
-		syncMotion();
+
+		video.addEventListener('play', syncMotion);
+		video.addEventListener('pause', syncMotion);
+		video.addEventListener('enterpictureinpicture', syncMotion);
+		video.addEventListener('leavepictureinpicture', syncMotion);
+		video.addEventListener('fullscreenchange', syncMotion);
 		reducedMotion.addEventListener('change', syncMotion);
+		new IntersectionObserver((entries) => {
+			inView = entries[entries.length - 1].isIntersecting;
+			syncMotion();
+		}).observe(video);
 	});
 </script>
 
