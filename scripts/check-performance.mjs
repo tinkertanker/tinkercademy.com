@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { hash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 
@@ -16,22 +17,28 @@ const budgets = {
 	'/programmes/microsoft-copilot/': [330, 400],
 };
 
+const publicIndex = '/programme-search-index.json';
+const json = await readFile(`dist${publicIndex}`, 'utf8');
+const indexPath = `/programme-search-index.${hash('sha256', json)}.json`;
+assert.equal(await readFile(`dist${indexPath}`, 'utf8'), json, 'Cache key must identify the exact public index');
+const index = JSON.parse(json);
+const isIndex = url => url.pathname.startsWith('/programme-search-index.');
+
 async function checkSearch(page, mobile) {
 	const open = page.locator('.nav-search');
 	const input = page.getByRole('searchbox', { name: 'Search courses' });
 	const status = page.locator('#site-search-overlay [role="status"]');
 	const tryAgain = page.getByRole('button', { name: 'Try again' });
 	const results = page.locator('.search-result');
-	const indexPath = '/programme-search-index.json';
-	assert.ok(!(await page.requests()).some(r => r.url().endsWith(indexPath)), 'Search must load on first open');
 
 	// Test reopening after a failure, then hold the next two responses until after typing.
 	const drop = Promise.withResolvers();
 	const retry = Promise.withResolvers();
-	let requests = 0;
-	await page.route(`**${indexPath}`, async route => {
-		if (++requests <= 2) {
-			if (requests === 2) await drop.promise;
+	const requests = [];
+	await page.route(isIndex, async route => {
+		requests.push(new URL(route.request().url()).pathname);
+		if (requests.length <= 2) {
+			if (requests.length === 2) await drop.promise;
 			return route.abort('connectionreset');
 		}
 		await retry.promise;
@@ -63,13 +70,31 @@ async function checkSearch(page, mobile) {
 	retry.resolve();
 	await results.first().waitFor();
 	assert.equal(await input.inputValue(), '  PyThon  ');
-	const index = JSON.parse(await readFile(`dist${indexPath}`, 'utf8'));
 	const matches = index.filter(p => p.searchText.toLowerCase().includes('python')).slice(0, 12);
 	const hrefs = await results.evaluateAll(links => links.map(a => a.getAttribute('href')));
 	assert.deepEqual(hrefs, matches.map(p => `/programmes/${p.slug}/`));
 	await input.fill('');
 	assert.equal(await results.count(), 12);
-	assert.equal(requests, 3);
+	await page.keyboard.press('Escape');
+	await open.click();
+	assert.equal(await results.count(), 12);
+	assert.deepEqual(requests, [indexPath, indexPath, indexPath]);
+}
+
+// An old tab may first open search after a deploy has removed its version.
+async function checkMissingIndex(page) {
+	const requests = [];
+	await page.route(isIndex, route => {
+		const path = new URL(route.request().url()).pathname;
+		requests.push(path);
+		return path === indexPath ? route.fulfill({ status: 404 }) : route.fallback();
+	});
+	await page.locator('.nav-search').click();
+	const results = page.locator('.search-result');
+	await results.first().waitFor();
+	assert.deepEqual(requests, [indexPath, publicIndex]);
+	assert.deepEqual(await results.evaluateAll(links => links.map(a => a.getAttribute('href'))),
+		index.slice(0, 12).map(p => `/programmes/${p.slug}/`));
 }
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
@@ -98,6 +123,8 @@ try {
 			});
 			await page.goto(`https://tinkercademy.com${path}`, { waitUntil: 'networkidle' });
 			assert.ok(await page.locator('h1').first().isVisible(), path);
+			assert.equal(await page.locator('.site-header').getAttribute('data-search-index-url'), indexPath);
+			assert.ok(!(await page.requests()).some(r => isIndex(new URL(r.url()))), 'Search must load on first open');
 			// Check even the logos beyond Chrome's lazy-load distance.
 			const logos = await page.locator('img[src^="/images/partners/"]').evaluateAll(images =>
 				images.map(image => new URL(image.src).pathname));
@@ -110,6 +137,7 @@ try {
 			if (fontBytes > 90_000) errors.push('Fonts exceed 90 KB');
 			if (bytes > limit * 1000) errors.push(`Page exceeds ${limit} KB`);
 			if (path === '/schools/') await checkSearch(page, mobile);
+			if (path === '/individuals/') await checkMissingIndex(page);
 			if (errors.length) {
 				console.error(errors.join('\n'));
 				process.exitCode = 1;

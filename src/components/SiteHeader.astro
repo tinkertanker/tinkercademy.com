@@ -1,5 +1,6 @@
 ---
 import { toSiteHref } from '../lib/links.js';
+import { getSearchIndex } from '../lib/programmes.ts';
 import { LOGO_BLACK, LOGO_BLACK_SIZE, LOGO_WHITE, LOGO_WHITE_SIZE } from '../lib/site-media.js';
 
 type NavLink = { label: string; href: string };
@@ -10,9 +11,12 @@ const internalLinkOrigin = props.internalLinkOrigin ?? null;
 const showSearch = props.showSearch ?? true;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const brandHref = internalLinkOrigin ? new URL('/', internalLinkOrigin).toString() : '/';
-const searchIndexUrl = internalLinkOrigin
-	? new URL('/programme-search-index.json', internalLinkOrigin).toString()
+const searchIndexPath = import.meta.env.PROD && showSearch
+	? `/programme-search-index.${(await getSearchIndex()).version}.json`
 	: '/programme-search-index.json';
+const searchIndexUrl = internalLinkOrigin
+	? new URL(searchIndexPath, internalLinkOrigin).toString()
+	: searchIndexPath;
 
 /* Dropdown sub-links for COURSES */
 const coursesDropdown = [
@@ -301,7 +305,8 @@ function toNavHref(href: string) {
 	};
 
 	const siteHeader = document.querySelector<HTMLElement>('.site-header');
-	const SEARCH_INDEX_URL = siteHeader?.dataset.searchIndexUrl ?? '/programme-search-index.json';
+	const PUBLIC_INDEX = '/programme-search-index.json';
+	const SEARCH_INDEX_URL = siteHeader?.dataset.searchIndexUrl ?? PUBLIC_INDEX;
 
 	const AUDIENCE_COLOURS: Record<string, string> = {
 		students: 'var(--accent-dark)',
@@ -330,7 +335,11 @@ function toNavHref(href: string) {
 		retryBtn.hidden = true;
 		statusEl.textContent = 'Loading courses…';
 		try {
-			const response = await fetch(SEARCH_INDEX_URL);
+			let response = await fetch(SEARCH_INDEX_URL);
+			// A tab opened before a deploy may reference a file no longer on the server.
+			if ((response.status === 404 || response.status === 410) && !SEARCH_INDEX_URL.endsWith(PUBLIC_INDEX)) {
+				response = await fetch(new URL(PUBLIC_INDEX, response.url));
+			}
 			const data = response.ok ? await response.json() : null;
 			if (!Array.isArray(data)) throw new Error('Invalid course index');
 			programmes = data;

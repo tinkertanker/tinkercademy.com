@@ -79,6 +79,24 @@ test('blog media caching excludes errors, HTML, authored names and other directo
 	}
 });
 
+test('only successful content-addressed search indexes are immutable', async () => {
+	const versioned = `/programme-search-index.${'a1'.repeat(32)}.json`;
+	for (const [path, status, type, immutable] of [
+		[versioned, 200, 'application/json; charset=utf-8', true],
+		[versioned, 304, 'application/json', true],
+		[versioned, 404, 'application/json', false],
+		[versioned, 304, 'text/html', false],
+		['/programme-search-index.json', 200, 'application/json', false],
+		['/programme-search-index.latest.json', 200, 'application/json', false],
+	]) {
+		const headers = { 'Content-Type': type, 'Cache-Control': 'max-age=0' };
+		const env = { ASSETS: { fetch: async () => new Response(null, { status, headers }) } };
+		const response = await worker.fetch(new Request(`https://tinkercademy.com${path}`), env);
+		assert.equal(response.status, status);
+		assert.equal(response.headers.get('Cache-Control'), immutable ? 'public, max-age=31536000, immutable' : 'max-age=0', path);
+	}
+});
+
 test('social video serves exact byte ranges even when Assets omits Content-Length', async () => {
 	const bytes = await readFile(new URL(`../../public${socialPath}`, import.meta.url));
 	assert.deepEqual(socialVideo, { src: socialPath, byteLength: bytes.length },
