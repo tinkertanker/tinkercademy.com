@@ -557,6 +557,12 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 		70%, 100% { --sx: 71.05%; opacity: 0; }
 	}
 
+	.home-hero__highlight[data-obscured],
+	.home-hero__highlight[data-obscured]::before,
+	.home-hero__highlight[data-obscured]::after {
+		animation-play-state: paused;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.home-hero__highlight,
 		.home-hero__highlight::after { animation: none; }
@@ -1261,14 +1267,32 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 			}
 			requestAnimationFrame(tick);
 		};
-		/* only animate while the hero is on screen */
-		const io = new IntersectionObserver((entries) => {
-			visible = entries[0]?.isIntersecting ?? true;
+
+		/* Intersection alone misses the search backdrop and the project photo.
+		   Let the word and motes finish fading out, but resume as soon as the fade reverses. */
+		const content = word.closest<HTMLElement>('.home-hero__content')!;
+		const search = document.getElementById('site-search-overlay');
+		let inView = false;
+		const syncVisibility = () => {
+			const obscured = search?.hidden === false ||
+				(content.hasAttribute('aria-hidden') && getComputedStyle(content).opacity === '0');
+			word.toggleAttribute('data-obscured', obscured);
+			visible = inView && !obscured;
 			if (visible && !running) {
 				running = true;
 				last = performance.now();
 				requestAnimationFrame(tick);
 			}
+		};
+		const covers = new MutationObserver(syncVisibility);
+		if (search) covers.observe(search, { attributeFilter: ['hidden'] });
+		covers.observe(content, { attributeFilter: ['aria-hidden'] });
+		content.addEventListener('transitionend', (event) => {
+			if (event.target === content && event.propertyName === 'opacity') syncVisibility();
+		});
+		const io = new IntersectionObserver((entries) => {
+			inView = entries.at(-1)?.isIntersecting ?? false;
+			syncVisibility();
 		});
 		io.observe(canvas);
 	}
