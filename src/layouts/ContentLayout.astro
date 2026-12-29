@@ -188,6 +188,21 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 			internalLinkOrigin={internalLinkOrigin}
 			externalEnquiries={externalEnquiries}
 		/>
+		<script>
+			const effects = document.querySelectorAll(`
+				.logo-panel, .home-hero__highlight, h1[data-glow], .about-hero__title, .contact-hero__title,
+				.ic-hero__title, .mb-hero__title, .sc-hero__title, .tx-hero__title
+			`);
+			if (effects.length && 'IntersectionObserver' in window) {
+				// The shadows and spotlight can still be visible beyond the text box.
+				const observer = new IntersectionObserver((entries) => {
+					for (const { target, isIntersecting } of entries) {
+						(target as HTMLElement).style.animationPlayState = isIntersecting ? '' : 'paused';
+					}
+				}, { rootMargin: '100px' });
+				for (const effect of effects) observer.observe(effect);
+			}
+		</script>
 	</body>
 </html>
 

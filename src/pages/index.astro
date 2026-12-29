@@ -517,6 +517,7 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 		-webkit-text-fill-color: transparent;
 		text-shadow: none;
 		animation: highlight-sheen 7s ease-in-out infinite;
+		animation-play-state: inherit;
 	}
 
 	@keyframes highlight-sheen {
@@ -548,6 +549,7 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 			transparent 72%);
 		opacity: 0;
 		animation: highlight-spot 10.5s ease-in-out infinite;
+		animation-play-state: inherit;
 	}
 
 	@keyframes highlight-spot {
