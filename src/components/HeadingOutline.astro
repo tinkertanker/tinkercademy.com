@@ -1,10 +1,33 @@
 ---
+import { existsSync } from 'node:fs';
 import { load } from 'cheerio';
 
 // These bodies sit beneath a page H1. Compact skipped ranks while retaining
 // the source's sibling/parent relationships, anchors, and visual heading style.
 // Working on rendered HTML also covers raw HTML and MDX legacy blocks.
 const $ = load(await Astro.slots.render('default'), {}, false);
+
+// Keep the original, lazy GIF as the fallback for each offline conversion.
+if (Astro.url.pathname.startsWith('/blog/')) {
+	$('img[src$=".gif"]').not('picture img').each((_, img) => {
+		const hash = img.attribs.src.match(/^\/blog-media\/([a-f0-9]{64})\.gif$/)?.[1];
+		if (!hash) return;
+		const srcset = `/images/blog-animations/${hash}.avif`;
+		const caption = $(img).next('.medium-image-caption');
+		if (!caption.length || !existsSync(`public${srcset}`)) return;
+
+		// Still and animated AVIF share a MIME type. Firefox added the scripting query
+		// alongside animated AVIF in 113. Match both JS states; older engines get GIF.
+		const source = $('<source>').attr({ type: 'image/avif', media: '(scripting), (scripting: none)', srcset });
+		$(img).wrap('<picture></picture>').before(source);
+
+		// Still-only decoders can accept AVIF without animating or triggering fallback.
+		// Make the original available without prefetching it on hover or focus.
+		const original = $('<a>').attr({ href: img.attribs.src, 'data-astro-prefetch': 'false' }).text('View GIF');
+		caption.append(' · ', original);
+	});
+}
+
 const ancestors: number[] = [];
 
 $('h1, h2, h3, h4, h5, h6').each((_, heading) => {
