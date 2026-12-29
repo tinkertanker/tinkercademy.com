@@ -2,6 +2,8 @@
 /**
  * /showcase — Astro-native rebuild: student + intern spotlights.
  */
+import { statSync } from 'node:fs';
+import { getImage } from 'astro:assets';
 import CtaBanner from '../components/CtaBanner.astro';
 import BannerLayers from '../components/BannerLayers.astro';
 import ContentLayout from '../layouts/ContentLayout.astro';
@@ -80,18 +82,35 @@ const internTestimonials = [
 const jiaChenQuote =
 	'Meet Jia Chen, a young visionary from Singapore whose journey into the world of technology began with childhood exploration and the transformative power of mobile apps. Inspired by the seamless fusion of science and technology, Jia Chen embarked on a swift learning curve, mastering the Swift programming language and unveiling his debut iOS app on the App Store at a remarkably young age. An Information Technology diploma graduate from Ngee Ann Polytechnic, Jia Chen\'s creative process is seamlessly integrated into the Apple ecosystem, from sketching app designs on iPad to bringing them to life with Xcode on Mac. With six apps already gracing the App Store and two Swift Student Challenge triumphs under his belt, Jia Chen epitomises the next generation of creators and innovators.';
 
-const blogArticles = (await getBlogStories()).slice(0, 10).map((story) => {
+const latestStories = (await getBlogStories()).slice(0, 10);
+const blogArticles = await Promise.all(latestStories.map(async (story) => {
 	const excerpt = [story.data.subtitle, story.data.description]
 		.find((value) => value && value.trim() !== story.data.title.trim());
+	const { heroImage: src, heroImageWidth: width = 0, heroImageHeight: height } = story.data;
+	let srcset: string | undefined;
+	if (
+		src && /^\/blog-media\/[a-f0-9]{64}\.(jpg|png)$/.test(src) &&
+		width > 640 && height && statSync(`public${src}`).size >= 48 * 1024
+	) {
+		// Keep the full frame: object-fit crops differently on 260px and 320px cards.
+		const image = await getImage({
+			src: { src, width, height, format: src.endsWith('.png') ? 'png' : 'jpg' },
+			widths: [260, 320, 520, 640],
+			format: 'webp',
+			quality: 80,
+		});
+		srcset = image.srcSet.attribute;
+	}
 	return {
 		title: story.data.title,
 		link: blogHref(blogStoryPath(story)),
 		author: story.data.author.name,
 		date: formatBlogDate(story.data.publishedAt, story.data.publishedAtPrecision),
 		excerpt,
-		featureImage: story.data.heroImage,
+		featureImage: src,
+		srcset,
 	};
-});
+}));
 
 const featuredOpenSourceTools = openSourceTools.slice(0, 4);
 ---
@@ -133,16 +152,21 @@ const featuredOpenSourceTools = openSourceTools.slice(0, 4);
 						aria-hidden={i >= blogArticles.length ? 'true' : undefined}
 						tabindex={i >= blogArticles.length ? -1 : undefined}
 					>
-						<div class="sc-carousel__media">
-							{article.featureImage && (
+						{article.featureImage ? (
+							<picture class="sc-carousel__media">
+								{article.srcset && (
+									<source type="image/webp" srcset={article.srcset} sizes="(max-width: 699px) 260px, 320px" />
+								)}
 								<img
 									class="sc-carousel__img"
 									src={article.featureImage}
 									alt={`${article.title} story image`}
 									loading="lazy"
 								/>
-							)}
-						</div>
+							</picture>
+						) : (
+							<div class="sc-carousel__media"></div>
+						)}
 						<div class="sc-carousel__body">
 							<p class="sc-carousel__title">{article.title}</p>
 							{article.excerpt && <p class="sc-carousel__excerpt">{article.excerpt}</p>}
