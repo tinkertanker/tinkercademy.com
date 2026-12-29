@@ -26,6 +26,8 @@ const {
 	preloadHero = null,
 } = Astro.props;
 
+// Blog titles use the semibold face; only some stories need medium for body headings.
+const preloadHeadingWeight = Astro.url.pathname.startsWith('/blog/') ? 600 : 500;
 const siteUrl = site.siteSettings?.base_url ?? Astro.site?.href ?? 'https://tinkercademy.com';
 const gaMeasurementId = 'G-8PXL6RTPR4';
 const socialLinks = (site.socialLinks ?? []) as Array<{ url?: unknown }>;
@@ -94,7 +96,7 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 			rel="preload"
 			as="font"
 			type="font/woff2"
-			href="/fonts/s/ibmplexserif/v20/ibm-plex-serif-500-latin.woff2"
+			href={`/fonts/s/ibmplexserif/v20/ibm-plex-serif-${preloadHeadingWeight}-latin.woff2`}
 			crossorigin
 		/>
 		<link
