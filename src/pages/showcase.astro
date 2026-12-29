@@ -7,6 +7,7 @@ import { getImage } from 'astro:assets';
 import CtaBanner from '../components/CtaBanner.astro';
 import BannerLayers from '../components/BannerLayers.astro';
 import ContentLayout from '../layouts/ContentLayout.astro';
+import PreviewSource from '../components/PreviewSource.astro';
 import { blogHref, blogStoryPath, formatBlogDate, getBlogStories } from '../lib/blog';
 import { getBannerAsset } from '../lib/banner-assets';
 import { getStaticPage } from '../lib/data.js';
@@ -194,9 +195,20 @@ const featuredOpenSourceTools = openSourceTools.slice(0, 4);
 			<div class="sc-projects">
 				{featuredOpenSourceTools.map((tool) => (
 					<article class="sc-project-card">
-						<div class="sc-project-card__media">
-							{tool.image && <img src={tool.image} alt={`${tool.name} screenshot`} loading="lazy" />}
-						</div>
+						<picture class="sc-project-card__media">
+							{tool.image && (
+								<>
+									<PreviewSource src={tool.image} kind="tool" />
+									<img
+										src={tool.image}
+										alt={`${tool.name} screenshot`}
+										loading="lazy"
+										sizes="auto"
+										onerror="this.previousElementSibling?.remove()"
+									/>
+								</>
+							)}
+						</picture>
 						<div class="sc-project-card__body">
 							<h3 class="sc-project-card__name">
 								<a href={tool.primaryHref} target="_blank" rel="noopener">{tool.name}</a>
@@ -247,7 +259,18 @@ const featuredOpenSourceTools = openSourceTools.slice(0, 4);
 	<section class="sc-spotlight">
 		<div class="shell sc-spotlight__inner">
 			<figure class="sc-spotlight__figure">
-				<img src={jiaChenImage} alt="Jia Chen" />
+				<picture>
+					<PreviewSource src={jiaChenImage} kind="spotlight" />
+					<img
+						src={jiaChenImage}
+						alt="Jia Chen"
+						width="1384"
+						height="800"
+						loading="lazy"
+						sizes="auto"
+						onerror="this.previousElementSibling?.remove()"
+					/>
+				</picture>
 				<figcaption>Image from apple.com</figcaption>
 			</figure>
 			<div class="sc-spotlight__content">
