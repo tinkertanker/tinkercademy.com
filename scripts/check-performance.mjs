@@ -16,46 +16,60 @@ const budgets = {
 	'/programmes/microsoft-copilot/': [330, 400],
 };
 
-async function checkSearch(page) {
+async function checkSearch(page, mobile) {
 	const open = page.locator('.nav-search');
+	const input = page.getByRole('searchbox', { name: 'Search courses' });
 	const status = page.locator('#site-search-overlay [role="status"]');
+	const tryAgain = page.getByRole('button', { name: 'Try again' });
 	const results = page.locator('.search-result');
 	const indexPath = '/programme-search-index.json';
 	assert.ok(!(await page.requests()).some(r => r.url().endsWith(indexPath)), 'Search must load on first open');
 
-	// Hold each response rather than testing against a time limit.
+	// Test reopening after a failure, then hold the next two responses until after typing.
 	const drop = Promise.withResolvers();
 	const retry = Promise.withResolvers();
 	let requests = 0;
 	await page.route(`**${indexPath}`, async route => {
-		if (++requests === 1) {
-			await drop.promise;
+		if (++requests <= 2) {
+			if (requests === 2) await drop.promise;
 			return route.abort('connectionreset');
 		}
 		await retry.promise;
 		await route.fallback();
 	});
 	await open.click();
-	assert.ok(await page.locator('#site-search-input:focus').isVisible(), 'Search must focus before the index arrives');
-	await page.keyboard.press('Shift+Tab');
-	assert.ok(await page.locator('.search-overlay__close:focus').isVisible(), 'Tab must stay in the loading dialog');
-	drop.resolve();
-	await status.filter({ hasText: /try again/i }).waitFor();
+	await status.filter({ hasText: /couldn.t load/i }).waitFor();
+	assert.ok(await tryAgain.isVisible(), 'Retry must be available without closing search');
 	await page.keyboard.press('Escape');
 	await page.locator('.nav-search:focus').waitFor();
 
 	await open.click();
-	await page.keyboard.type('Python');
+	assert.ok(await page.locator('#site-search-input:focus').isVisible(), 'Search must focus before the index arrives');
+	await page.keyboard.press('Shift+Tab');
+	assert.ok(await page.locator('.search-overlay__close:focus').isVisible(), 'Tab must stay in the loading dialog');
+	await page.keyboard.press('Tab');
+	await page.keyboard.type('  PyT');
+	drop.resolve();
+	await tryAgain.waitFor();
+	if (mobile) await tryAgain.tap();
+	else {
+		await page.keyboard.press('Shift+Tab');
+		assert.ok(await tryAgain.evaluate(button => button.matches(':focus')));
+		await page.keyboard.press('Enter');
+	}
+	assert.equal(await input.inputValue(), '  PyT');
 	assert.match(await status.innerText(), /loading/i);
+	await page.keyboard.type('hon  ');
 	retry.resolve();
 	await results.first().waitFor();
+	assert.equal(await input.inputValue(), '  PyThon  ');
 	const index = JSON.parse(await readFile(`dist${indexPath}`, 'utf8'));
 	const matches = index.filter(p => p.searchText.toLowerCase().includes('python')).slice(0, 12);
 	const hrefs = await results.evaluateAll(links => links.map(a => a.getAttribute('href')));
 	assert.deepEqual(hrefs, matches.map(p => `/programmes/${p.slug}/`));
-	await page.locator('#site-search-input').fill('');
+	await input.fill('');
 	assert.equal(await results.count(), 12);
-	assert.equal(requests, 2);
+	assert.equal(requests, 3);
 }
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
@@ -95,7 +109,7 @@ try {
 			console.log(`${path} ${mobile ? 'mobile' : 'desktop'}: ${Math.ceil(bytes / 1000)} / ${limit} KB, fonts ${Math.ceil(fontBytes / 1000)} KB`);
 			if (fontBytes > 90_000) errors.push('Fonts exceed 90 KB');
 			if (bytes > limit * 1000) errors.push(`Page exceeds ${limit} KB`);
-			if (path === '/schools/') await checkSearch(page);
+			if (path === '/schools/') await checkSearch(page, mobile);
 			if (errors.length) {
 				console.error(errors.join('\n'));
 				process.exitCode = 1;

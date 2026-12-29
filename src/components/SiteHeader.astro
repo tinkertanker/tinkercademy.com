@@ -281,7 +281,10 @@ function toNavHref(href: string) {
 				</button>
 			</div>
 			<ul class="search-overlay__results" data-site-search-results></ul>
-			<p class="search-overlay__status" id="site-search-status" role="status"></p>
+			<p class="search-overlay__status">
+				<span id="site-search-status" role="status"></span>
+				<button type="button" class="search-overlay__retry" hidden>Try again</button>
+			</p>
 		</div>
 	</div>
 </header>
@@ -315,14 +318,16 @@ function toNavHref(href: string) {
 	const input = document.querySelector('[data-site-search-input]') as HTMLInputElement | null;
 	const resultsEl = document.querySelector('[data-site-search-results]') as HTMLUListElement | null;
 	const statusEl = document.getElementById('site-search-status');
+	const retryBtn = document.querySelector<HTMLButtonElement>('.search-overlay__retry');
 
 	let programmes: ProgrammeSearchEntry[] | null = null;
 	let loading = false;
 	let previouslyFocusedElement: HTMLElement | null = null;
 
 	async function loadProgrammes() {
-		if (loading || !statusEl) return;
+		if (loading || !statusEl || !retryBtn) return;
 		loading = true;
+		retryBtn.hidden = true;
 		statusEl.textContent = 'Loading courses…';
 		try {
 			const response = await fetch(SEARCH_INDEX_URL);
@@ -330,7 +335,10 @@ function toNavHref(href: string) {
 			if (!Array.isArray(data)) throw new Error('Invalid course index');
 			programmes = data;
 		} catch {
-			if (!overlay?.hidden) statusEl.textContent = 'Couldn’t load courses. Close and reopen search to try again.';
+			if (!overlay?.hidden) {
+				statusEl.textContent = 'Couldn’t load courses.';
+				retryBtn.hidden = false;
+			}
 			return;
 		} finally {
 			loading = false;
@@ -453,6 +461,11 @@ function toNavHref(href: string) {
 	}
 
 	openBtn?.addEventListener('click', () => setOpen(overlay?.hidden ?? false));
+
+	retryBtn?.addEventListener('click', () => {
+		void loadProgrammes();
+		input?.focus();
+	});
 
 	document.querySelectorAll('[data-search-close]').forEach((btn) => {
 		btn.addEventListener('click', () => setOpen(false));
@@ -901,7 +914,7 @@ function toNavHref(href: string) {
 	}
 
 	.search-overlay__results:empty,
-	.search-overlay__status:empty {
+	.search-overlay__results:not(:empty) + .search-overlay__status {
 		display: none;
 	}
 
@@ -990,17 +1003,34 @@ function toNavHref(href: string) {
 	}
 
 	.search-overlay__status {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 0.75rem;
 		margin: 0;
-		padding: 1.5rem 1.25rem;
+		min-height: 68px;
+		padding: 0.75rem;
 		background: var(--theme-surface, rgba(255, 255, 255, 0.9));
 		border-radius: 16px;
 		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
 		font-family: 'Rubik', sans-serif;
 		font-size: 0.95rem;
-		color: var(--theme-muted, rgb(120, 120, 120));
+		color: var(--theme-text, rgb(51, 51, 51));
 		text-align: center;
 		width: calc(100% - 44px - 0.6rem);
 		align-self: flex-start;
+	}
+
+	.search-overlay__retry {
+		min-height: 44px;
+		padding: 0 1rem;
+		border: 1px solid currentColor;
+		border-radius: 10px;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
 	}
 
 	@media (max-width: 620px) {
