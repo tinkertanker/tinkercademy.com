@@ -3684,8 +3684,9 @@
       {
         "type": "image",
         "src": "/images/v1ToX2ZqYxUJfNqiIRJCeK6oYd0.png",
-        "width": 1920,
-        "height": 1080
+        "webp_srcset": "/images/tutorials/game-bit-1-700.webp 700w, /images/tutorials/game-bit-1-1050.webp 1050w",
+        "width": 1400,
+        "height": 788
       },
       {
         "type": "richtext",
@@ -3696,8 +3697,9 @@
       {
         "type": "image",
         "src": "/images/9DEMPvtdTMo3y3fhSuVB31fzBg.png",
-        "width": 1920,
-        "height": 1080
+        "webp_srcset": "/images/tutorials/game-bit-2-700.webp 700w, /images/tutorials/game-bit-2-1050.webp 1050w",
+        "width": 1400,
+        "height": 788
       },
       {
         "type": "richtext",
@@ -3708,8 +3710,9 @@
       {
         "type": "image",
         "src": "/images/xgu5Vv7loVfHF6jgDMo7qGd0c6Q.png",
-        "width": 1920,
-        "height": 1080
+        "webp_srcset": "/images/tutorials/game-bit-3-700.webp 700w, /images/tutorials/game-bit-3-1050.webp 1050w",
+        "width": 1400,
+        "height": 788
       },
       {
         "type": "richtext",
@@ -3720,8 +3723,9 @@
       {
         "type": "image",
         "src": "/images/ln1M4JAeynNVgcQhYJGH1JSqv5c.png",
-        "width": 1920,
-        "height": 1080
+        "webp_srcset": "/images/tutorials/game-bit-4-700.webp 700w, /images/tutorials/game-bit-4-1050.webp 1050w",
+        "width": 1400,
+        "height": 788
       },
       {
         "type": "richtext",
@@ -3732,8 +3736,9 @@
       {
         "type": "image",
         "src": "/images/7BSVj6Q4r7YRJqFN8xjGfbBWA4g.png",
-        "width": 1920,
-        "height": 1080
+        "webp_srcset": "/images/tutorials/game-bit-5-700.webp 700w, /images/tutorials/game-bit-5-1050.webp 1050w",
+        "width": 1400,
+        "height": 788
       },
       {
         "type": "richtext",
@@ -3744,8 +3749,9 @@
       {
         "type": "image",
         "src": "/images/lPQZYr0nOr4RSweCf4hkpaUWQY.png",
-        "width": 1920,
-        "height": 1080
+        "webp_srcset": "/images/tutorials/game-bit-6-700.webp 700w, /images/tutorials/game-bit-6-1050.webp 1050w",
+        "width": 1400,
+        "height": 788
       },
       {
         "type": "richtext",
@@ -3756,8 +3762,9 @@
       {
         "type": "image",
         "src": "/images/AQPG4X31UkdSLjpdxRHHyOs.png",
-        "width": 1920,
-        "height": 1080
+        "webp_srcset": "/images/tutorials/game-bit-7-700.webp 700w, /images/tutorials/game-bit-7-1050.webp 1050w",
+        "width": 1400,
+        "height": 788
       },
       {
         "type": "richtext",
@@ -3768,8 +3775,9 @@
       {
         "type": "image",
         "src": "/images/tQMXZzeeF5PPOWKEr5eFageszWU.png",
-        "width": 1920,
-        "height": 1080
+        "webp_srcset": "/images/tutorials/game-bit-8-700.webp 700w, /images/tutorials/game-bit-8-1050.webp 1050w",
+        "width": 1400,
+        "height": 788
       },
       {
         "type": "richtext",

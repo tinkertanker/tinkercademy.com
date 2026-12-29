@@ -6,6 +6,7 @@ type ContentItem = {
 	label?: string | null;
 	html?: string;
 	src?: string;
+	webp_srcset?: string;
 	width?: number | null;
 	height?: number | null;
 };
@@ -18,6 +19,8 @@ type StorySection = {
 const props = Astro.props as { items?: ContentItem[]; imageAltFallback?: string };
 const items = props.items ?? [];
 const imageAltFallback = props.imageAltFallback ?? 'Tutorial illustration';
+// The media column gets 40% of the grid. Stacked 16:9 photos reach 640px at the 360px height cap.
+const photoSizes = '(min-width: 920px) min(40vw - 50px, 424px), min(100vw - 52px, 640px)';
 const sections: StorySection[] = [];
 let current: StorySection | null = null;
 
@@ -53,8 +56,8 @@ if (current?.copy || current?.images.length) sections.push(current);
 			{
 				section.images.length > 0 && (
 					<div class="tutorial-section__media">
-						{section.images.map((image, imageIndex) => (
-							<figure class:list={['tutorial-media', imageIndex === 0 && section.images.length > 1 && 'tutorial-media--lead']}>
+						{section.images.map((image, imageIndex) => {
+							const img = (
 								<img
 									src={image.src}
 									alt={section.copy?.label ?? imageAltFallback}
@@ -63,8 +66,18 @@ if (current?.copy || current?.images.length) sections.push(current);
 									width={image.width ?? undefined}
 									height={image.height ?? undefined}
 								/>
-							</figure>
-						))}
+							);
+							return (
+								<figure class:list={['tutorial-media', imageIndex === 0 && section.images.length > 1 && 'tutorial-media--lead']}>
+									{image.webp_srcset ? (
+										<picture>
+											<source type="image/webp" srcset={image.webp_srcset} sizes={photoSizes} />
+											{img}
+										</picture>
+									) : img}
+								</figure>
+							);
+						})}
 					</div>
 				)
 			}
