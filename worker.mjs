@@ -1,5 +1,8 @@
 import { BLOG_404_PATH, BLOG_PATH, LEGACY_BLOG_HOST, planHostRequest } from './src/lib/blog-host-routing.js';
 
+// SHA-256 originals and Astro's WebP variants with a transform hash.
+const HASHED_BLOG_MEDIA = /^\/blog-media\/[a-f0-9]{64}(?:\.(?:jpg|png|gif|webp)|_[A-Za-z0-9]+\.webp)$/;
+
 function withAssetPath(request, pathname) {
 	const url = new URL(request.url);
 	url.pathname = pathname;
@@ -68,7 +71,14 @@ export default {
 				return videoResponse(request, env.ASSETS);
 			}
 			const response = await env.ASSETS.fetch(request);
-			return response.status === 404 && new URL(request.url).pathname.startsWith(`${BLOG_PATH}/`)
+			// A wildcard in _headers would also cache misses. Assets can return 304 for the HTML 404 page.
+			if (HASHED_BLOG_MEDIA.test(pathname) && (response.status === 200 || response.status === 304)
+				&& response.headers.get('Content-Type')?.startsWith('image/')) {
+				const image = new Response(response.body, response);
+				image.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+				return image;
+			}
+			return response.status === 404 && pathname.startsWith(`${BLOG_PATH}/`)
 				? blogNotFound(request, env)
 				: response;
 		}
