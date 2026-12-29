@@ -250,6 +250,9 @@ test('blog animations offer AVIF sequences with the original lazy GIF fallback i
 			assert.equal(avif.toString('ascii', 8, 12), 'avis', `${srcset} must be animated`);
 			assert.equal($(image).attr('loading'), 'lazy');
 			assert.ok(avif.length < gif.size);
+			const original = $(image).parent().next('.medium-image-caption').find(`a[href="${src}"]`);
+			assert.match(original.text(), /GIF/, `still-only decoders need a link to ${src}`);
+			assert.equal(original.attr('data-astro-prefetch'), 'false');
 		}
 	}
 });

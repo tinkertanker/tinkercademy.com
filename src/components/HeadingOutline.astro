@@ -13,12 +13,18 @@ if (Astro.url.pathname.startsWith('/blog/')) {
 		const hash = img.attribs.src.match(/^\/blog-media\/([a-f0-9]{64})\.gif$/)?.[1];
 		if (!hash) return;
 		const srcset = `/images/blog-animations/${hash}.avif`;
-		if (!existsSync(`public${srcset}`)) return;
+		const caption = $(img).next('.medium-image-caption');
+		if (!caption.length || !existsSync(`public${srcset}`)) return;
 
 		// Still and animated AVIF share a MIME type. Firefox added the scripting query
 		// alongside animated AVIF in 113. Match both JS states; older engines get GIF.
 		const source = $('<source>').attr({ type: 'image/avif', media: '(scripting), (scripting: none)', srcset });
 		$(img).wrap('<picture></picture>').before(source);
+
+		// Still-only decoders can accept AVIF without animating or triggering fallback.
+		// Make the original available without prefetching it on hover or focus.
+		const original = $('<a>').attr({ href: img.attribs.src, 'data-astro-prefetch': 'false' }).text('View GIF');
+		caption.append(' · ', original);
 	});
 }
 
