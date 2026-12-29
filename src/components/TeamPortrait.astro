@@ -24,5 +24,5 @@ const { srcSet } = await getImage({
 <picture>
 	<source type="image/webp" srcset={srcSet.attribute} sizes={sizes} />
 	{/* A failed request, unlike an unsupported format, needs an explicit fallback. */}
-	<img {...attributes} src={src} loading="lazy" onerror="this.previousElementSibling?.remove()" />
+	<img {...attributes} src={src} loading="lazy" sizes="auto" onerror="this.previousElementSibling?.remove()" />
 </picture>
