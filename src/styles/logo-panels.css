@@ -47,7 +47,8 @@
 	animation: logo-panel-sheen 30s linear infinite, logo-panel-glints 6s ease-in-out infinite;
 }
 
-/* Follow the panel's offscreen pause without stopping the logo track. */
+/* Pass the panel's offscreen pause through the marquee to its track. */
+.logo-panel__marquee,
 .logo-panel::before,
 .logo-panel::after {
 	animation-play-state: inherit;
