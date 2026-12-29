@@ -282,28 +282,16 @@ test('oversized blog stills offer smaller WebPs without replacing the original',
 	const index = load(await read('blog/index.html'));
 	const story = load(await read('blog/2017/learning-from-teaching/index.html'));
 	const maker = load(await read('blog/2017/making-it-to-maker-faire-singapore-2017/index.html'));
-	const apps = load(await read('blog/2023/unveiling-the-top-ai-based-apps-made-by-regular-teens/index.html'));
-	const profiles = load(await read('blog/2023/a-sneak-peek-into-how-a-global-finance-firm-discovers-hidden-gems/index.html'));
 	const card = index('.story-card[href="/blog/2017/learning-from-teaching/"] img');
 	const photo = story('.blog-article__body img').first();
-	const png = apps('.blog-article__body img').first();
-	const narrow = profiles('.blog-article__body img[width="816"]');
 	const file = (src) => new URL(`../../dist${src}`, import.meta.url);
 	assert.equal(card.attr('src'), photo.attr('src'));
 	assert.equal(story('meta[property="og:image"]').attr('content'), `https://tinkercademy.com${photo.attr('src')}`);
-	assert.match(png.attr('src'), /\.png$/);
-	assert.equal(apps('meta[property="og:image"]').attr('content'), `https://tinkercademy.com${png.attr('src')}`);
-	for (const [image, widths] of [
-		[card, ['416w', '832w']],
-		[photo, ['832w', '1664w']],
-		[maker('.blog-article__body img').first(), ['832w', '1664w']],
-		[png, ['832w', '1024w']],
-		[narrow, ['816w']],
-	]) {
+	for (const [image, cap] of [[card, 832], [photo, 1664], [maker('.blog-article__body img').first(), 1664]]) {
 		const original = await stat(file(image.attr('src')));
 		const source = image.prev('picture > source[type="image/webp"][sizes]');
 		const candidates = source.attr('srcset')?.split(',').map((part) => part.trim().split(/\s+/));
-		assert.deepEqual(candidates?.map(([, descriptor]) => descriptor), widths, image.attr('src'));
+		assert.deepEqual(candidates?.map(([, descriptor]) => descriptor), [`${cap / 2}w`, `${cap}w`], image.attr('src'));
 		for (const [url, descriptor] of candidates) {
 			const bytes = await readFile(file(url));
 			const { format, width, height } = await sharp(bytes).metadata();
@@ -313,12 +301,34 @@ test('oversized blog stills offer smaller WebPs without replacing the original',
 			assert.ok(Math.abs(height - width * image.attr('height') / image.attr('width')) <= 1, url);
 		}
 	}
-	assert.equal(narrow.prev('source').attr('sizes'), '816px', 'do not stretch a narrower image to the article width');
-	assert.ok(profiles('.blog-article__body img[width="994"]').is(':not(picture img)'), 'keep the lighter profile screenshot lossless');
 	const small = load(await read('blog/2019/laser-cutting-for-dummies/index.html'));
 	assert.ok(small('.blog-article__body img[width="114"]').is(':not(picture img)'), 'leave small diagrams alone');
 	const python = load(await read('blog/2020/a-python-focused-internship/index.html'));
 	assert.ok(python('.blog-article__body img[width="1910"]').is(':not(picture img)'), 'keep the lightweight Flask screenshot lossless');
+});
+
+test('dense blog PNGs offer one smaller WebP with every original pixel for pinch zoom', async () => {
+	const kit = load(await read('blog/2020/my-exciting-and-fulfilling-internship-at-tinkertanker/index.html'));
+	const apps = load(await read('blog/2023/unveiling-the-top-ai-based-apps-made-by-regular-teens/index.html'));
+	const profiles = load(await read('blog/2023/a-sneak-peek-into-how-a-global-finance-firm-discovers-hidden-gems/index.html'));
+	const hero = apps('.blog-article__body img').first();
+	assert.equal(apps('meta[property="og:image"]').attr('content'), `https://tinkercademy.com${hero.attr('src')}`);
+	assert.ok(profiles('.blog-article__body img[width="994"]').is(':not(picture img)'), 'leave the lighter profile screenshot alone');
+	for (const image of [kit('.blog-article__body img[width="1408"]'), hero, profiles('.blog-article__body img[width="816"]')]) {
+		const src = image.attr('src');
+		assert.match(src, /\.png$/);
+		const webp = image.prev('picture > source[type="image/webp"]').attr('srcset');
+		assert.match(webp, /^\/blog-media\/[^,\s]+\.webp$/, src);
+		const original = await readFile(new URL(`../../dist${src}`, import.meta.url));
+		const variant = await readFile(new URL(`../../dist${webp}`, import.meta.url));
+		assert.ok(variant.length < original.length, src);
+		const { format, width, height } = await sharp(variant).metadata();
+		assert.equal(format, 'webp');
+		assert.equal(width, Number(image.attr('width')));
+		assert.equal(height, Number(image.attr('height')));
+		const rgba = (input) => sharp(input).ensureAlpha().raw().toBuffer();
+		assert.ok((await rgba(original)).equals(await rgba(variant)), src);
+	}
 });
 
 test('articles expose their actual publication date and Article schema', async () => {
