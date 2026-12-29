@@ -189,8 +189,10 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 			externalEnquiries={externalEnquiries}
 		/>
 		<script>
+			// Observe stationary wrappers so moving tracks can inherit the pause without overriding hover.
 			const effects = document.querySelectorAll(`
-				.logo-panel, .home-hero__highlight, h1[data-glow], .about-hero__title, .contact-hero__title,
+				.logo-panel, .home-certs__marquee, .sc-carousel__track-wrapper,
+				.home-hero__highlight, h1[data-glow], .about-hero__title, .contact-hero__title,
 				.ic-hero__title, .mb-hero__title, .sc-hero__title, .tx-hero__title
 			`);
 			if (effects.length && 'IntersectionObserver' in window) {
@@ -423,6 +425,7 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 				color: transparent;
 				text-shadow: var(--hero-title-glow);
 				animation: hero-fade 2.25s ease-in-out infinite alternate;
+				animation-play-state: inherit;
 			}
 
 			h1[data-glow]::after {

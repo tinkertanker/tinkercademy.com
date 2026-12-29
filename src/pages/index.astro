@@ -711,6 +711,7 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 		/* Trailing margin, not gap: flex gap has one fewer slot than items,
 		   so translateX(-50%) is short by half a gap and the loop snaps. */
 		animation: home-marquee 52s linear infinite;
+		animation-play-state: inherit;
 		will-change: transform;
 	}
 
@@ -918,6 +919,7 @@ const popularCourses = (await getHomeFeaturedProgrammes()).map((programme) =>
 		width: max-content;
 		align-items: center;
 		animation: home-marquee 63s linear infinite;
+		animation-play-state: inherit;
 		will-change: transform;
 	}
 
