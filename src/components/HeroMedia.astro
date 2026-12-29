@@ -24,13 +24,42 @@ const compact = props.compact ?? false;
 <script>
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 	document.querySelectorAll<HTMLVideoElement>('[data-hero-video]').forEach((video) => {
+		// Without visibility information, keep the poster and native controls.
+		if (typeof IntersectionObserver !== 'function') return;
+
+		let inView = false;
+		let playback: 'playing' | 'paused' | 'manual' = 'paused';
+
 		const syncMotion = () => {
-			video.muted = true;
-			if (reducedMotion.matches) video.pause();
-			else void video.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
+			// Events are queued. Never undo a play or pause we didn't request.
+			const current = video.paused ? 'paused' : 'playing';
+			if (playback !== current) {
+				playback = 'manual';
+				return;
+			}
+
+			const presenting = document.pictureInPictureElement === video || document.fullscreenElement === video;
+			const visible = presenting || (inView && !document.hidden);
+			playback = visible && !reducedMotion.matches ? 'playing' : 'paused';
+			if (playback === current) return;
+			if (playback === 'paused') video.pause();
+			else void video.play().catch((error) => {
+				// A quick scroll out can interrupt play(). Otherwise leave blocked autoplay to the user.
+				if (error.name !== 'AbortError') playback = 'manual';
+			});
 		};
-		syncMotion();
+
+		video.addEventListener('play', syncMotion);
+		video.addEventListener('pause', syncMotion);
+		video.addEventListener('enterpictureinpicture', syncMotion);
+		video.addEventListener('leavepictureinpicture', syncMotion);
+		video.addEventListener('fullscreenchange', syncMotion);
+		document.addEventListener('visibilitychange', syncMotion);
 		reducedMotion.addEventListener('change', syncMotion);
+		new IntersectionObserver((entries) => {
+			inView = entries[entries.length - 1].isIntersecting;
+			syncMotion();
+		}).observe(video);
 	});
 </script>
 
