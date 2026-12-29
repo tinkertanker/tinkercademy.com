@@ -235,6 +235,25 @@ test('blog index freshness follows the latest story change, not publication orde
 	assert.equal(Date.parse(indexDate), Math.max(...storyDates));
 });
 
+test('blog animations offer AVIF sequences with the original lazy GIF fallback in Markdown and MDX', async () => {
+	for (const slug of ['internship-report-unity-forever', 'my-exciting-and-fulfilling-internship-at-tinkertanker']) {
+		const $ = load(await read(`blog/2020/${slug}/index.html`));
+		const gifs = $('.blog-article__body img[src$=".gif"]');
+		assert.ok(gifs.length, slug);
+		for (const image of gifs.toArray()) {
+			const src = $(image).attr('src');
+			const gif = await stat(new URL(`../../dist${src}`, import.meta.url));
+			if (gif.size <= 10_000_000) continue;
+			const srcset = $(image).prev('picture > source[type="image/avif"]').attr('srcset');
+			assert.ok(srcset, `missing animation for ${src}`);
+			const avif = await readFile(new URL(`../../dist${srcset}`, import.meta.url));
+			assert.equal(avif.toString('ascii', 8, 12), 'avis', `${srcset} must be animated`);
+			assert.equal($(image).attr('loading'), 'lazy');
+			assert.ok(avif.length < gif.size);
+		}
+	}
+});
+
 test('blog index preserves reviewed decorative hero images', async () => {
 	const medium = new URL('../../src/content/blog/medium/', import.meta.url);
 	const files = (await readdir(medium)).filter((path) => /\.mdx?$/.test(path));
