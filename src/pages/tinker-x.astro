@@ -251,6 +251,7 @@ const isExternal = (url: string) => url.startsWith('http');
 			height={hero.height}
 			loading="lazy"
 			fetchpriority="high"
+			onload="this.dataset.ready = ''"
 		/>
 		<img
 			class="tx-hero__art tx-hero__art--dusk"
@@ -260,6 +261,7 @@ const isExternal = (url: string) => url.startsWith('http');
 			height={hero.height}
 			loading="lazy"
 			fetchpriority="high"
+			onload="this.dataset.ready = ''"
 		/>
 		<div class="tx-hero__content shell">
 			<p class="tx-hero__eyebrow">Saturdays, 10am–4pm · Jalan Pemimpin</p>
@@ -562,6 +564,25 @@ const isExternal = (url: string) => url.startsWith('http');
 
 	.tx-hero__art--dusk {
 		display: none;
+	}
+
+	/* Keep the loaded art in place while the next theme's image loads, or if it fails.
+	   The incoming image still needs a box for native lazy loading. */
+	.tx-hero:has(.tx-hero__art:not([data-ready])) .tx-hero__art[data-ready] {
+		display: block;
+	}
+
+	.tx-hero:has(.tx-hero__art[data-ready]) .tx-hero__art:not([data-ready]) {
+		position: absolute;
+		visibility: hidden;
+	}
+
+	/* Keep opposite-theme artwork clear of the text until the switch completes. */
+	@media (min-width: 810px) {
+		:global(:root[data-theme='light']) .tx-hero__art--dusk,
+		:global(:root[data-theme='dark']) .tx-hero__art--day {
+			mask-image: linear-gradient(to left, #000 min(40vw, 78%), transparent min(50vw, 100%));
+		}
 	}
 
 	.tx-hero__content {
