@@ -42,6 +42,43 @@ test('does not expose the blog 404 namespace on the apex host', async () => {
 	assert.deepEqual(requestedPaths, []);
 });
 
+test('hashed blog images and their Astro variants stay fresh, including after revalidation', async () => {
+	const hash = 'a1'.repeat(32);
+	for (const [file, type, method, status] of [
+		[`${hash}.png?source=feed`, 'image/png', 'GET', 200],
+		[`${hash}.jpg`, 'image/jpeg', 'HEAD', 200],
+		[`${hash}.gif`, 'image/gif', 'GET', 304],
+		[`${hash}_Z2j3XJw.webp`, 'image/webp', 'GET', 200],
+	]) {
+		const body = status === 304 || method === 'HEAD' ? null : 'image';
+		const headers = { 'Content-Type': type, ETag: '"v1"', 'Cache-Control': 'public, max-age=0, must-revalidate' };
+		const env = { ASSETS: { fetch: async () => new Response(body, { status, headers }) } };
+		const response = await worker.fetch(new Request(`https://tinkercademy.com/blog-media/${file}`, { method }), env);
+		assert.equal(response.headers.get('Cache-Control'), 'public, max-age=31536000, immutable', file);
+		assert.equal(response.status, status);
+		assert.equal(response.headers.get('ETag'), '"v1"');
+		assert.equal(await response.text(), body ?? '');
+	}
+});
+
+test('blog media caching excludes errors, HTML, authored names and other directories', async () => {
+	const hash = 'a1'.repeat(32);
+	for (const [path, status, type] of [
+		[`/blog-media/${hash}.png`, 404, 'text/html'],
+		[`/blog-media/${hash}.png`, 304, 'text/html'],
+		[`/blog-media/${hash}.png`, 500, 'image/png'],
+		['/blog-media/cardboard-controller.jpg', 200, 'image/jpeg'],
+		[`/blog-media/${hash.slice(1)}.jpg`, 200, 'image/jpeg'],
+		[`/images/${hash}.png`, 200, 'image/png'],
+	]) {
+		const headers = { 'Content-Type': type, 'Cache-Control': 'max-age=0' };
+		const env = { ASSETS: { fetch: async () => new Response(null, { status, headers }) } };
+		const response = await worker.fetch(new Request(`https://tinkercademy.com${path}`), env);
+		assert.equal(response.status, status);
+		assert.equal(response.headers.get('Cache-Control'), 'max-age=0', path);
+	}
+});
+
 test('social video serves exact byte ranges even when Assets omits Content-Length', async () => {
 	const bytes = await readFile(new URL(`../../public${socialPath}`, import.meta.url));
 	assert.deepEqual(socialVideo, { src: socialPath, byteLength: bytes.length },
