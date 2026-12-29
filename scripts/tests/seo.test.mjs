@@ -281,6 +281,8 @@ test('oversized blog stills offer smaller WebPs without replacing the original',
 	}
 	const small = load(await read('blog/2019/laser-cutting-for-dummies/index.html'));
 	assert.ok(small('.blog-article__body img[width="114"]').is(':not(picture img)'), 'leave small diagrams alone');
+	const python = load(await read('blog/2020/a-python-focused-internship/index.html'));
+	assert.ok(python('.blog-article__body img[width="1910"]').is(':not(picture img)'), 'keep the lightweight Flask screenshot lossless');
 });
 
 test('articles expose their actual publication date and Article schema', async () => {

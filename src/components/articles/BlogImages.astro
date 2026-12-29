@@ -1,4 +1,5 @@
 ---
+import { statSync } from 'node:fs';
 import { getImage } from 'astro:assets';
 import { load } from 'cheerio';
 
@@ -18,10 +19,13 @@ for (const image of $('img[src^="/blog-media/"]').not('picture img').toArray()) 
 	const originalWidth = Number(img.attr('width'));
 	const originalHeight = Number(img.attr('height'));
 	if (!/^\/blog-media\/[a-f0-9]{64}\.(jpg|png)$/.test(src) || !(originalWidth > width * 2 && originalHeight > 0)) continue;
+	// Wide but already lightweight screenshots don't warrant two lossy re-encodes.
+	if (statSync(`public${src}`).size < 48 * 1024) continue;
 	const { srcSet } = await getImage({
 		src: { src, width: originalWidth, height: originalHeight, format: src.endsWith('.png') ? 'png' : 'jpg' },
 		widths: [width, width * 2],
 		format: 'webp',
+		quality: 80,
 	});
 	img.wrap('<picture></picture>').before($('<source>').attr({ type: 'image/webp', sizes, srcset: srcSet.attribute }));
 }
