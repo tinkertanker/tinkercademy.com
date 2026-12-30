@@ -395,6 +395,15 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 		animation: hero-title-glow-pulse 4.5s ease-in-out infinite;
 	}
 
+	/* The search backdrop covers these effects without changing their intersection. */
+	.site-header:has(> #site-search-overlay:not([hidden])) ~ main :is(
+		h1[data-glow], .about-hero__title, .contact-hero__title,
+		.ic-hero__title, .mb-hero__title, .sc-hero__title, .tx-hero__title,
+		.logo-panel, .home-certs__marquee, .sc-carousel__track-wrapper
+	) {
+		animation-play-state: paused;
+	}
+
 	@keyframes hero-title-glow-pulse {
 		0%, 100% {
 			text-shadow: var(--hero-title-glow);
