@@ -12,6 +12,7 @@ if (!page) return Astro.redirect('/404');
 const canonical = new URL('/contact-us/', 'https://tinkercademy.com').toString();
 const heroImage = '/images/banners/contact-us.webp';
 const heroBanner = getBannerAsset(heroImage);
+const heroTitle = page.hero_title ?? 'Get in touch';
 
 ---
 
@@ -27,7 +28,7 @@ const heroBanner = getBannerAsset(heroImage);
 		<BannerLayers src={heroImage} alt="Contact Tinkercademy" />
 		<div class="contact-hero__scrim"></div>
 		<div class="contact-hero__content shell">
-			<h1 class="contact-hero__title">{page.hero_title ?? 'Get in touch'}</h1>
+			<h1 class="contact-hero__title" data-glow={heroTitle}>{heroTitle}</h1>
 			<p class="contact-hero__subtitle">
 				We go to your school or company. Or drop by our little Bishan makerspace to 3D print, laser cut, and build something.
 			</p>
@@ -223,7 +224,6 @@ const heroBanner = getBannerAsset(heroImage);
 		color: #fff;
 		max-width: var(--hero-title-max-width);
 		text-wrap: balance;
-		text-shadow: var(--hero-title-glow);
 	}
 
 	.contact-hero__subtitle {
