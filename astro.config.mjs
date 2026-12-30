@@ -36,11 +36,8 @@ export default defineConfig({
 		host: true,
 		allowedHosts: true,
 	},
-	prefetch: {
-		prefetchAll: true,
-		// Wait for hover or keyboard focus instead of fetching every visible course and filter.
-		defaultStrategy: 'hover',
-	},
+	// ContentLayout starts prefetch after the controls, not in a blocking head module.
+	prefetch: false,
 	build: {
 		/* Per-page CSS tops out around ~30 KiB, so inlining everything is
 		   cheaper than the render-blocking request Lighthouse flags. */

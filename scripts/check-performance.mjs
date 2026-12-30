@@ -136,6 +136,21 @@ try {
 			console.log(`${path} ${mobile ? 'mobile' : 'desktop'}: ${Math.ceil(bytes / 1000)} / ${limit} KB, fonts ${Math.ceil(fontBytes / 1000)} KB`);
 			if (fontBytes > 90_000) errors.push('Fonts exceed 90 KB');
 			if (bytes > limit * 1000) errors.push(`Page exceeds ${limit} KB`);
+			if (path === '/courses-all/' && !mobile) {
+				// Keyboard focus still triggers Astro's navigation prefetch.
+				await page.locator('.brand').focus();
+				await page.locator('link[rel="prefetch"][href="https://tinkercademy.com/"]').waitFor({ state: 'attached' });
+
+				// Leave external scripts pending. Controls must work without waiting for them.
+				const python = await page.locator('[data-programme-card][data-platforms~="python"] h2').allTextContents();
+				assert.ok(python.length > 0);
+				await page.route('**/_astro/*.js', () => {});
+				await page.goto(`${page.url()}?platform=python`, { waitUntil: 'domcontentloaded', timeout: 5000 });
+				assert.ok(await page.getByText('Platform: Python', { exact: true }).isVisible());
+				assert.deepEqual(await page.locator('[data-programme-card] h2:visible').allTextContents(), python);
+				await page.locator('.nav-search').click();
+				assert.ok(await page.locator('#site-search-input:focus').isVisible());
+			}
 			if (path === '/schools/') await checkSearch(page, mobile);
 			if (path === '/individuals/') await checkMissingIndex(page);
 			if (errors.length) {

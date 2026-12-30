@@ -209,6 +209,11 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 				.ic-hero__title, .mb-hero__title, .sc-hero__title, .tx-hero__title
 			`, '100px');
 		</script>
+		<script>
+			// Use Astro's own initializer here so a slow prefetch module can't hold up the controls.
+			import { init } from 'astro/virtual-modules/prefetch.js';
+			init({ prefetchAll: true, defaultStrategy: 'hover' });
+		</script>
 	</body>
 </html>
 
