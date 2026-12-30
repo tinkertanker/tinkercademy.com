@@ -21,51 +21,52 @@ const hero = {
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=59+Jalan+Pemimpin+%2304-01+Singapore+577218';
 
 const facts = [
-	{ label: 'When', value: 'Saturdays, 10am–4pm', note: 'Book a day, then arrive any time.' },
+	{ label: 'When', value: 'Saturdays, 10am–4pm', note: 'Book a Saturday, then arrive any time.' },
 	{ label: 'Where', value: '59 Jalan Pemimpin, #04‑01', note: 'Singapore 577218', href: mapsUrl },
-	{ label: 'How long', value: '2–3 hours', note: 'What most members stay for.' },
+	{ label: 'How long', value: '2–3 hours', note: 'Most people stay this long, though you\'re welcome all day.' },
 	{ label: 'Cost', value: 'First session free', note: 'Then $50 a session.' },
 ];
 
 const steps = [
 	{
-		title: 'Talk',
-		body: 'Tell Akmal what you want to make, or what you\'re curious about. If you\'re not sure yet, that\'s the first conversation.',
+		title: 'Pick a project',
+		body: 'Chat with Akmal about what you\'d love to build. If you don\'t have an idea yet, he\'ll help you find one!',
 	},
 	{
-		title: 'Point',
-		body: 'He points you to a tutorial, our course notes, a kit from the library, or the right machine.',
+		title: 'Get set up',
+		body: 'He\'ll point you to the right kit, tutorial, course notes or machine.',
 	},
 	{
 		title: 'Build',
-		body: 'You work on it. He checks in now and then, and you ask when you\'re stuck.',
+		body: 'You spend the rest of your session building and testing. Akmal checks in now and then, and you can grab him whenever you get stuck.',
 	},
 	{
-		title: 'Reflect',
-		body: 'Before you leave, you talk through what you learnt and what comes next.',
+		title: 'Wrap up',
+		body: 'Before you go, talk through what you learnt and what you want to tackle next time.',
 	},
 ];
 
 const mentor = {
 	name: 'Akmal',
+	heading: 'Meet Akmal, your mentor',
 	photo: '/images/Pu1dBwUoLq1avwW9evSZnAQ.jpg',
-	bio: 'Cornell grad (CS & EE) and former MOE Physics and Maths teacher. Co-founded Tinkercademy and runs Tinker X every Saturday. Spends the rest of the week vibe coding side projects, building electronics, and 3D printing and laser cutting on the same machines you\'ll use.',
+	bio: 'Cornell grad (CS & EE) and former MOE Physics and Maths teacher. He co-founded Tinkercademy and runs Tinker X every Saturday. During the week, he vibe codes side projects and builds electronics. He uses the same 3D printers and laser cutter that you\'ll use here.',
 };
 
 const habits = [
-	{ title: 'Curiosity:', body: 'wanting to know why the sensor reads nonsense, not just making it stop.' },
-	{ title: 'Grit:', body: 'staying with a problem through the fourth failed attempt.' },
-	{ title: 'Systematic troubleshooting:', body: 'changing one thing at a time and testing each change.' },
-	{ title: 'Reflective practice:', body: 'looking back at what worked, what didn\'t, and what to try next.' },
-	{ title: 'Documentation:', body: 'writing the project up so someone else could build it.' },
+	{ title: 'Curiosity:', body: 'digging into why a sensor reading is off until they understand the cause.' },
+	{ title: 'Grit:', body: 'sticking with a stubborn problem past the fourth failed attempt.' },
+	{ title: 'Systematic troubleshooting:', body: 'changing one thing at a time and testing after each change.' },
+	{ title: 'Reflection:', body: 'looking at what worked and deciding what to try next.' },
+	{ title: 'Documentation:', body: 'writing up the build clearly enough for someone else to follow.' },
 ];
 
 const practices = [
-	{ title: 'Deciding', body: 'what to build, and cutting it down to something they can finish.' },
-	{ title: 'Developing judgement', body: 'about when and how to use AI: what to hand over, and what to work out themselves.' },
-	{ title: 'Asking good questions', body: 'of a mentor, a datasheet, or an AI.' },
-	{ title: 'Checking the AI\'s work', body: 'instead of trusting it: testing, reading the code, asking why.' },
-	{ title: 'Explaining', body: 'what they built and how it works, out loud, to a person.' },
+	{ title: 'Deciding', body: 'what to build, and cutting it down to something that they can finish.' },
+	{ title: 'Judging', body: 'when to use AI, and what to work out for themselves.' },
+	{ title: 'Asking good questions', body: 'of a mentor or an AI, and finding answers in a datasheet.' },
+	{ title: 'Checking the AI\'s work', body: 'by reading the code and testing it.' },
+	{ title: 'Explaining', body: 'what they built and how it works, out loud, to another person.' },
 ];
 
 const projects = [
@@ -79,35 +80,35 @@ const projects = [
 	{
 		name: 'Raphael',
 		title: 'Arduino coffee machine',
-		body: 'Learnt to solder while wiring an Arduino into a Gaggia coffee machine.',
+		body: 'Came to learn soldering for his Arduino coffee machine, and 3D printed the housing for its control unit.',
 		image: '/images/tinker-x/project-coffee-machine.webp',
 		url: 'https://ghost.tk.sg/arduino-powered-coffee-machine/',
 	},
 	{
 		name: 'Dhruv',
 		title: 'Word clock',
-		body: 'Worked out the hardware and wrote the code for a word clock, with no instructions to follow.',
+		body: 'Worked out how ThinkCrate\'s word clock kit fits together without looking at the instructions, then wrote the code for it.',
 		image: '/images/tinker-x/project-word-clock.webp',
 		url: 'https://ghost.tk.sg/word-clock/',
 	},
 	{
 		name: 'Pin Hua',
 		title: 'Laser-cut alarm clock',
-		body: 'Designed the housing in Inkscape and laser cut it, fixing the file each time the pieces didn\'t fit.',
+		body: 'Designed the housing in Inkscape and laser cut it, then went back to fix the errors in the first version.',
 		image: '/images/tinker-x/project-alarm-clock.webp',
 		url: 'https://ghost.tk.sg/alarm-clock/',
 	},
 	{
 		name: 'Kevin',
 		title: 'Class sign',
-		body: 'An engraved, LED-lit sign for his classroom door.',
+		body: 'An engraved class sign, lit by an LED strip. He finished it at home.',
 		image: '/images/tinker-x/project-class-sign.webp',
 		url: 'https://ghost.tk.sg/class-sign/',
 	},
 	{
 		name: 'Kavi',
 		title: 'Minecraft city builder',
-		body: 'Programmed an agent in Minecraft: Education Edition to build a city for him.',
+		body: 'Learnt to program an agent in Minecraft: Education Edition to build a cityscape.',
 		image: '/images/tinker-x/project-minecraft.webp',
 		url: 'https://ghost.tk.sg/minecraft/',
 	},
@@ -116,12 +117,12 @@ const projects = [
 const room = [
 	{
 		title: 'Laser cutter',
-		body: 'Cuts and engraves wood and acrylic. Most enclosures and signs start here.',
+		body: 'Cuts and engraves wood and acrylic. Most signs and project boxes start here.',
 		image: '/images/tinker-x/room-laser.webp',
 	},
 	{
 		title: 'Electronics library',
-		body: 'Hundreds of labelled boxes of boards, sensors, motors, LEDs and cables.',
+		body: 'Hundreds of labelled boxes packed with boards, sensors, motors, LEDs and cables.',
 		image: '/images/tinker-x/room-parts.webp',
 	},
 	{
@@ -131,17 +132,17 @@ const room = [
 	},
 	{
 		title: '3D printers',
-		body: 'For printing enclosures, mounts and custom parts.',
+		body: 'Great for printing custom parts like cases and mounts.',
 		image: '/images/tinker-x/room-printer-k1.webp',
 	},
 	{
 		title: 'Materials and woodwork',
-		body: 'Sheet materials and the hand and power tools to cut, shape and join them.',
+		body: 'Sheet materials, plus hand and power tools to work with them.',
 		image: '/images/tinker-x/room-materials.webp',
 	},
 	{
 		title: 'Books',
-		body: 'Reference books and magazines on programming, electronics and making.',
+		body: 'Reference books on programming and electronics, plus magazines about making.',
 		image: '/images/tinker-x/room-books.webp',
 	},
 ];
@@ -152,17 +153,17 @@ const pricingSteps = [
 	{
 		label: 'Your first Saturday',
 		price: 'Free',
-		note: 'Write in and we\'ll find a Saturday that suits you.',
-		ctaLabel: 'Book a free trial',
+		note: 'Drop us a note and we\'ll find a Saturday that works for you!',
+		ctaLabel: 'Book a free session',
 		ctaUrl: '/contact-us/',
 		primary: true,
 	},
 	{
 		label: 'Every Saturday after',
 		price: '$50',
-		unit: 'a day',
-		note: 'Book each Saturday online, whenever you want to come.',
-		ctaLabel: 'Book a day pass',
+		unit: 'a session',
+		note: 'Book a spot online whenever you feel like coming down.',
+		ctaLabel: 'Book a session',
 		ctaUrl: 'https://tidycal.com/tinkerx/day-pass',
 		primary: false,
 	},
@@ -170,48 +171,48 @@ const pricingSteps = [
 
 const included = [
 	'A mentor in the room all day',
-	'The laser cutter, 3D printers and electronics bench, after a safety briefing',
-	'The parts library, kits and our course notes',
-	'AI tools, and a laptop to borrow if you need one',
-	'Stay as long as you like, 10am–4pm',
+	'Use of the laser cutter, 3D printers and electronics bench (after a safety briefing)',
+	'Access to our library of parts, kits and course notes',
+	'AI tools, plus a laptop to borrow if you need one',
+	'As much time in the room as you want between 10am and 4pm',
 ];
 
 const faqs = [
 	{
 		question: 'How old does my child need to be?',
 		answer:
-			'There\'s no minimum age. Most members are in secondary school, and the youngest who get a lot out of it are around 11 or 12.',
+			'There\'s no minimum age. Most members are in secondary school, and it tends to work best for kids aged around 11 or 12 and up.',
 	},
 	{
 		question: 'Do they need coding experience?',
-		answer: 'No. Beginners start with a guided project, and experienced members bring their own.',
+		answer: 'Not at all! Beginners start with a guided project, and experienced members can jump straight into their own.',
 	},
 	{
 		question: 'What if they don\'t know what to build?',
 		answer:
-			'That\'s the first conversation of every session. We\'ll suggest something based on what they like and what past members have made.',
+			'That\'s fine. We\'ll suggest a few ideas based on what they\'re into and what past members have made.',
 	},
 	{
 		question: 'Do they need a laptop?',
-		answer: 'Bring one if you can. We can lend one if not.',
+		answer: 'Bring one if you can. If not, we have laptops here that you can borrow.',
 	},
 	{
 		question: 'Do parents stay?',
-		answer: 'Your choice. Stay, drop them off, or let them come on their own.',
+		answer: 'Up to you. You\'re welcome to stay or drop your child off, and older students can come on their own.',
 	},
 	{
 		question: 'How does booking work?',
 		answer:
-			'Book a Saturday, then arrive any time between 10am and 4pm that day. Most people stay 2–3 hours.',
+			'Book a Saturday, then turn up any time between 10am and 4pm. Most people stay 2–3 hours.',
 	},
 	{
 		question: 'Can adults join?',
-		answer: 'Yes. Tinker X isn\'t only for kids.',
+		answer: 'Yes! Adults are welcome too.',
 	},
 	{
 		question: 'How is this different from an enrichment class?',
 		answer:
-			'There\'s no fixed syllabus. Members pick a project and learn what they need to finish it, with help when they get stuck.',
+			'There\'s no fixed syllabus. Members pick a project and learn what they need to finish it, with help whenever they get stuck.',
 	},
 ];
 
@@ -229,8 +230,8 @@ const isExternal = (url: string) => url.startsWith('http');
 ---
 
 <ContentLayout
-	title="Tinker X — Saturday makerspace sessions — Tinkercademy"
-	description="Saturday makerspace sessions in Singapore. Build your own projects with a mentor, a laser cutter, 3D printers, electronics and AI tools. First session free."
+	title="Tinker X: Saturday makerspace sessions — Tinkercademy"
+	description="Saturday makerspace in Singapore. Build your own projects with a mentor, our laser cutter, 3D printers, electronics and AI tools. First session free!"
 	canonical={canonical}
 	image={hero.day}
 >
@@ -265,15 +266,14 @@ const isExternal = (url: string) => url.startsWith('http');
 			onload="this.dataset.ready = ''"
 		/>
 		<div class="tx-hero__content shell">
-			<p class="tx-hero__eyebrow">Saturdays, 10am–4pm · Jalan Pemimpin</p>
 			<h1 class="tx-hero__title">Tinker X</h1>
 			<p class="tx-hero__lead">
-				An open makerspace for kids (and grown-ups) who want to build their own projects. Drop
-				in on a Saturday, pick something to make, and work on it with a mentor in the room and
-				AI tools on hand.
+				An open Saturday makerspace for kids (and grown-ups!) who want to build projects of
+				their own. Bring an idea that you've been itching to try, or work one out when you get
+				here. There's a mentor on hand all day, plus physical and AI tools if you need them.
 			</p>
 			<div class="tx-hero__actions">
-				<a class="tx-btn tx-btn--primary" href="/contact-us/">Try a free session</a>
+				<a class="tx-btn tx-btn--primary" href="/contact-us/">Book a free session</a>
 				<a class="tx-btn tx-btn--ghost" href="#pricing">See prices</a>
 			</div>
 		</div>
@@ -301,7 +301,7 @@ const isExternal = (url: string) => url.startsWith('http');
 
 	<section class="tx-section">
 		<div class="shell">
-			<h2 class="tx-h2">How a Saturday works</h2>
+			<h2 class="tx-h2">What a Saturday looks like</h2>
 			<ol class="tx-steps">
 				{steps.map((step, idx) => (
 					<li class="tx-step">
@@ -323,8 +323,7 @@ const isExternal = (url: string) => url.startsWith('http');
 				sizes="auto, 180px"
 			/>
 			<div>
-				<p class="tx-kicker">Your mentor</p>
-				<h2 class="tx-h2">{mentor.name}</h2>
+				<h2 class="tx-h2">{mentor.heading}</h2>
 				<p class="tx-mentor__bio">{mentor.bio}</p>
 			</div>
 		</div>
@@ -333,41 +332,43 @@ const isExternal = (url: string) => url.startsWith('http');
 	<section class="tx-section">
 		<div class="shell tx-split tx-split--reverse">
 			<div class="tx-split__text">
-				<h2 class="tx-h2">Making real things, and getting them to work</h2>
+				<h2 class="tx-h2">Making real things</h2>
 				<p>
-					Members build what they want to build, not what they're told to. There's no curriculum and
-					no set project, so one member makes a word clock while another wires an Arduino into a
-					coffee machine. Choosing a project, planning it and seeing it through are things most
-					students never get to practise in a classroom.
+					We don't follow a set syllabus or assign projects at Tinker X. One member might wire an
+					Arduino into a coffee machine while another works out how to assemble and code a word
+					clock. Students rarely get the chance to choose their own project in school and see it
+					through from start to finish.
 				</p>
 				<p>
-					Physical computing is code that does something in the room: it lights an LED, turns a
-					motor, reads a sensor, or sounds an alarm at 7am. Digital making covers the rest of the
-					project, like designing a case on a laptop, then laser cutting it from plywood or 3D printing it.
+					You can mix physical computing with digital making in one project. Write code that lights
+					up LEDs, turns a motor, reads a sensor or sounds a 7am alarm, then design a case on a
+					laptop and laser cut it from plywood or 3D print it.
 				</p>
 				<p>
-					Real things don't behave like a screen. Parts don't fit, wires come loose, and a sensor
-					reads nonsense until you find out why. So a good part of every Saturday goes into
-					troubleshooting: checking one thing at a time, measuring instead of guessing, and trying again.
+					You'll rarely get hardware working on the first try. You'll cut a part that's slightly
+					too tight, or track down a loose wire when a sensor gives you strange readings. Expect to
+					spend a good part of each Saturday troubleshooting, changing one thing at a time and
+					measuring carefully until it finally works!
 				</p>
 				<p>
-					For a curious kid, that's the fun part. Each problem is a puzzle, and they pick up the
-					theory (Ohm's law, loops, tolerances) because the project won't work without it.
+					You'll learn Ohm's law when you're wiring a circuit, and loops when you're writing the
+					code for it. And once you've laser cut a box that doesn't fit, you'll see why tolerances
+					matter.
 				</p>
 			</div>
 			<aside class="tx-split__card">
-				<h3>What making builds</h3>
+				<h3>What members pick up</h3>
 				<ul>
 					{habits.map((item) => (
 						<li><strong>{item.title}</strong> {item.body}</li>
 					))}
 				</ul>
 				<p class="tx-split__note">
-					These habits are what a strong maker portfolio shows. MIT, Tufts and Columbia accept maker
+					Members can show these habits in a maker portfolio. MIT, Tufts and Columbia accept maker
 					portfolios with applications, and MIT
 					<a href="https://mitadmissions.org/apply/firstyear/portfolios-additional-material/" target="_blank" rel="noopener noreferrer">tells applicants</a>
-					it's "more interested in your build process than your end results." Members write up each
-					project on the Tinker X blog, so they have a record to build one from.
+					it's "more interested in your build process than your end results." You can browse some
+					past builds on the Tinker X blog.
 				</p>
 			</aside>
 		</div>
@@ -376,24 +377,24 @@ const isExternal = (url: string) => url.startsWith('http');
 	<section class="tx-section tx-section--muted">
 		<div class="shell tx-split">
 			<div class="tx-split__text">
-				<h2 class="tx-h2">Building with AI, thinking for yourself</h2>
+				<h2 class="tx-h2">Working with AI tools</h2>
 				<p>
-					Agentic coding tools (Claude Code, Codex, Cursor) can now build a working app from a
-					paragraph of instructions. Professional developers use them every day, and so do our
-					members. We're still working out, session by session, where they help a learner and
-					where they get in the way.
+					With tools like Claude Code, Codex and Cursor, you can turn a short description into a
+					working app. Professional developers use them every day, and our members do too. We're
+					still figuring out, Saturday by Saturday, when these tools help someone learn and when
+					they get in the way.
 				</p>
 				<p>
-					What we've seen so far: the AI will happily write code a 13-year-old can't read, and fix
-					a bug they never understood. So we let it handle the parts that would stall a project (a
-					library they've never used, an error message that makes no sense) and keep the thinking
-					with the member.
+					It's easy for an AI to spit out code that a 13-year-old can't read, or patch a bug that
+					they never understood. We use it when you'd otherwise get stuck on something like an
+					unfamiliar library or a cryptic error message, but you still make the design choices and
+					make sure you understand the fix.
 				</p>
 				<p>
-					Before ChatGPT, I was the one answering those questions. AI answers most of them now. It
-					won't notice you've been stuck on the same bug for 40 minutes. It won't tell you the
-					project you picked is really three projects. And it won't ask, at the end of the day,
-					what you actually learnt.
+					Before ChatGPT, Akmal helped with all of that himself. AI handles most of it now, though
+					it still won't notice you've been stuck on the same bug for 40 minutes. Akmal will! He'll
+					also flag when your idea is really three projects, and check what you actually learnt
+					before you head off.
 				</p>
 			</div>
 			<aside class="tx-split__card">
@@ -410,7 +411,7 @@ const isExternal = (url: string) => url.startsWith('http');
 	<section class="tx-section">
 		<div class="shell">
 			<h2 class="tx-h2">What members have built</h2>
-			<p class="tx-sub">A few past projects, each written up by the member who made it.</p>
+			<p class="tx-sub">A few builds from past Saturdays, with a link to each write-up.</p>
 			<div class="tx-projects">
 				{projects.map((project) => (
 					<a class="tx-project" href={project.url} target="_blank" rel="noopener">
@@ -424,7 +425,7 @@ const isExternal = (url: string) => url.startsWith('http');
 				))}
 			</div>
 			<p class="tx-more">
-				More past projects on the <a href="https://ghost.tk.sg/" target="_blank" rel="noopener">Tinker X blog</a>.
+				See more past builds on the <a href="https://ghost.tk.sg/" target="_blank" rel="noopener">Tinker X blog</a>.
 			</p>
 		</div>
 	</section>
@@ -433,8 +434,9 @@ const isExternal = (url: string) => url.startsWith('http');
 		<div class="shell">
 			<h2 class="tx-h2">What's in the room</h2>
 			<p class="tx-sub">
-				Members can use everything here (with a safety briefing for the machines), plus our
-				course notes and a library of kits.
+				Most of us don't have space for a laser cutter at home (or are too sensible to keep one).
+				You can use everything here, plus our course notes and library of kits. We'll give you a
+				quick safety briefing before you touch the machines.
 			</p>
 			<div class="tx-room">
 				{room.map((item, idx) => (
@@ -454,7 +456,7 @@ const isExternal = (url: string) => url.startsWith('http');
 		<div class="shell">
 			<h2 class="tx-h2">Try it free, then pay per session</h2>
 			<p class="tx-sub">
-				No membership and no packages. You pay only for the Saturdays you come.
+				No packages to buy. Just pay for the Saturdays you come.
 			</p>
 			<div class="tx-price">
 				<ol class="tx-price__steps">
@@ -486,7 +488,7 @@ const isExternal = (url: string) => url.startsWith('http');
 						{included.map((item) => <li>{item}</li>)}
 					</ul>
 					<p class="tx-price__fine">
-						Prices in SGD. If cost is a barrier, see <a href="#scholars">Tinker X Scholars</a>.
+						All prices are in SGD. Please take a look at <a href="#scholars">Tinker X Scholars</a> if cost is an issue.
 					</p>
 				</div>
 			</div>
@@ -521,10 +523,11 @@ const isExternal = (url: string) => url.startsWith('http');
 				<div>
 					<h2>Tinker X Scholars</h2>
 					<p>
-						If cost is what's stopping a student who already builds things, we offer heavily
-						subsidised membership. Send us a portfolio at
-						<a href="mailto:hello@tinkercademy.com">hello@tinkercademy.com</a> (effort counts more
-						than polish). In return, scholars help newer members or find another way to use their skills for the community.
+						We don't want cost to keep a student away if they already build things, so we offer
+						heavily subsidised membership. Email a portfolio of past work to
+						<a href="mailto:hello@tinkercademy.com">hello@tinkercademy.com</a> - we care more about
+						effort than polish. In return, scholars help newer members or find another way to use
+						their skills for the community.
 					</p>
 				</div>
 			</div>
@@ -532,9 +535,9 @@ const isExternal = (url: string) => url.startsWith('http');
 	</section>
 
 	<CtaBanner
-		text="Come down on a Saturday and build something. Your first session is free."
+		text="Come down on a Saturday and build something! Your first session is free."
 		ctas={[
-			{ label: 'Book a free trial', url: '/contact-us/' },
+			{ label: 'Book a free session', url: '/contact-us/' },
 			{ label: 'See prices', url: '#pricing' },
 		]}
 	/>
@@ -600,15 +603,6 @@ const isExternal = (url: string) => url.startsWith('http');
 		min-height: inherit;
 		padding: 3.5rem 0;
 		gap: 0.75rem;
-	}
-
-	.tx-hero__eyebrow {
-		font-family: 'Rubik', sans-serif;
-		font-size: 0.82rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: var(--hero-ink-soft);
-		margin: 0;
 	}
 
 	.tx-hero__title {
@@ -805,16 +799,6 @@ const isExternal = (url: string) => url.startsWith('http');
 		color: var(--theme-muted, rgb(110, 110, 110));
 		margin: -0.5rem 0 1.75rem;
 		max-width: 62ch;
-	}
-
-	.tx-kicker {
-		font-family: 'Rubik', sans-serif;
-		font-size: 0.75rem;
-		font-weight: 500;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--theme-link, var(--accent-dark));
-		margin: 0 0 0.35rem;
 	}
 
 	/* ── Facts strip ── */
