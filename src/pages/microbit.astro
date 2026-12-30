@@ -62,7 +62,7 @@ const otherTutorials = (site.tutorials ?? [])
 		)}
 		<div class="mb-hero__scrim"></div>
 		<div class="mb-hero__content shell">
-			<h1 class="mb-hero__title">{heroTitle}</h1>
+			<h1 class="mb-hero__title" data-glow={heroTitle}>{heroTitle}</h1>
 			<p class="mb-hero__lead">{heroLead}</p>
 			<div class="mb-hero__actions">
 				<a class="mb-hero__pill mb-hero__pill--primary" href="#tutorials">Tutorials</a>
@@ -252,7 +252,6 @@ const otherTutorials = (site.tutorials ?? [])
 		color: #fff;
 		margin: 0;
 		max-width: var(--hero-title-max-width);
-		text-shadow: var(--hero-title-glow);
 	}
 
 	.mb-hero__lead {

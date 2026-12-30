@@ -1,9 +1,9 @@
 import type { APIRoute } from 'astro';
-import { getSearchableProgrammes } from '../lib/programmes.ts';
+import { getSearchIndex } from '../lib/programmes.ts';
 
 export const GET: APIRoute = async () => {
-	const payload = await getSearchableProgrammes();
-	return new Response(JSON.stringify(payload), {
+	const { json } = await getSearchIndex();
+	return new Response(json, {
 		status: 200,
 		headers: {
 			'Content-Type': 'application/json; charset=utf-8',

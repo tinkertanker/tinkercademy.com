@@ -1,3 +1,4 @@
+import { hash } from 'node:crypto';
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import audiencesData from '../data/pages/audiences.json';
@@ -391,4 +392,16 @@ export async function getSearchableProgrammes() {
 		duration: programme.duration ?? '',
 		searchText: programme.searchText,
 	}));
+}
+
+async function buildSearchIndex() {
+	const json = JSON.stringify(await getSearchableProgrammes());
+	return { json, version: hash('sha256', json) };
+}
+
+// Share the exact ordered bytes across both endpoints and every header in a build.
+let builtIndex: ReturnType<typeof buildSearchIndex> | undefined;
+export function getSearchIndex() {
+	if (import.meta.env.DEV) return buildSearchIndex();
+	return builtIndex ??= buildSearchIndex();
 }

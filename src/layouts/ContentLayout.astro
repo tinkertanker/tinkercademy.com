@@ -209,6 +209,11 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 				.ic-hero__title, .mb-hero__title, .sc-hero__title, .tx-hero__title
 			`, '100px');
 		</script>
+		<script>
+			// Use Astro's own initializer here so a slow prefetch module can't hold up the controls.
+			import { init } from 'astro/virtual-modules/prefetch.js';
+			init({ prefetchAll: true, defaultStrategy: 'hover' });
+		</script>
 	</body>
 </html>
 
@@ -393,6 +398,15 @@ const additionalSchemas = Array.isArray(structuredData) ? structuredData : [stru
 		.tx-hero__title
 	) {
 		animation: hero-title-glow-pulse 4.5s ease-in-out infinite;
+	}
+
+	/* The search backdrop covers these effects without changing their intersection. */
+	.site-header:has(> #site-search-overlay:not([hidden])) ~ main :is(
+		h1[data-glow], .about-hero__title, .contact-hero__title,
+		.ic-hero__title, .mb-hero__title, .sc-hero__title, .tx-hero__title,
+		.logo-panel, .home-certs__marquee, .sc-carousel__track-wrapper
+	) {
+		animation-play-state: paused;
 	}
 
 	@keyframes hero-title-glow-pulse {

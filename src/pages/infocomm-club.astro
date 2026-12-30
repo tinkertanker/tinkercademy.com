@@ -92,7 +92,7 @@ const tracks = [
 		)}
 		<div class="ic-hero__scrim"></div>
 		<div class="ic-hero__content shell">
-			<h1 class="ic-hero__title">{heroTitle}</h1>
+			<h1 class="ic-hero__title" data-glow={heroTitle}>{heroTitle}</h1>
 			<p class="ic-hero__lead">{heroLead}</p>
 			<HeroEmailAction href="mailto:learn@tinkertanker.com" />
 		</div>
@@ -221,7 +221,6 @@ const tracks = [
 		color: #fff;
 		margin: 0;
 		max-width: var(--hero-title-max-width);
-		text-shadow: var(--hero-title-glow);
 	}
 
 	.ic-hero__lead {

@@ -3,6 +3,7 @@ import { BLOG_404_PATH, BLOG_PATH, LEGACY_BLOG_HOST, planHostRequest } from './s
 
 // SHA-256 originals and Astro's WebP variants with a transform hash.
 const HASHED_BLOG_MEDIA = /^\/blog-media\/[a-f0-9]{64}(?:\.(?:jpg|png|gif|webp)|_[A-Za-z0-9]+\.webp)$/;
+const HASHED_SEARCH_INDEX = /^\/programme-search-index\.[a-f0-9]{64}\.json$/;
 
 function withAssetPath(request, pathname) {
 	const url = new URL(request.url);
@@ -98,11 +99,13 @@ export default {
 			}
 			const response = await env.ASSETS.fetch(request);
 			// A wildcard in _headers would also cache misses. Assets can return 304 for the HTML 404 page.
-			if (HASHED_BLOG_MEDIA.test(pathname) && (response.status === 200 || response.status === 304)
-				&& response.headers.get('Content-Type')?.startsWith('image/')) {
-				const image = new Response(response.body, response);
-				image.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
-				return image;
+			if ((response.status === 200 || response.status === 304) && (
+				(HASHED_BLOG_MEDIA.test(pathname) && response.headers.get('Content-Type')?.startsWith('image/')) ||
+				(HASHED_SEARCH_INDEX.test(pathname) && response.headers.get('Content-Type')?.startsWith('application/json'))
+			)) {
+				const asset = new Response(response.body, response);
+				asset.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+				return asset;
 			}
 			return response.status === 404 && pathname.startsWith(`${BLOG_PATH}/`)
 				? blogNotFound(request, env)
