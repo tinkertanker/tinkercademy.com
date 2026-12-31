@@ -156,6 +156,10 @@ Humour is rationed. The rhythm across team bios, good proposal leads, and the ho
 
 When there's no specific detail, *be shorter*. Grace's bio is two sentences, no quirky line, and that's fine. The failure mode is inventing a personality claim to fill the space.
 
+### 11. Curly quotes and apostrophes
+
+Use typographic quotes in all visitor-facing copy: ’ for apostrophes (we’re, Apple’s, teachers’), ‘ ’ for single quotes and “ ” for double quotes. Never type a straight ' or " in page text, titles, descriptions, alt text, FAQ answers or data files. Leave straight quotes in code samples, HTML attributes, JSON or YAML syntax and URLs.
+
 ---
 
 ## Voice-A specific: the website
@@ -360,6 +364,7 @@ Run through this. If any item fails, rewrite.
 - [ ] If there's a humorous line, is it exactly *one* in this block?
 - [ ] If there are credentials, do they name the school/employer/award directly, and then move on?
 - [ ] British spelling consistent?
+- [ ] Curly quotes and apostrophes (’ ‘ ’ “ ”), no straight ' or " in copy?
 - [ ] Contractions in place (`we're`, `you'll`) unless there's a reason not to?
 - [ ] If this is a team bio, does it follow: credential appositive → responsibility verb → optional ongoing-verb detail?
 - [ ] If this is a programme blurb, does it open with *context → what it is → what they'll do*, and end with a named-tools line?

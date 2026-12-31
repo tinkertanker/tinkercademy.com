@@ -50,6 +50,17 @@ Static Astro site (no backend, no database). Production is a Cloudflare Worker s
 - Mascot banners (the preferred direction per `docs/banner-unification-review.md`): use the deterministic compositor described in `docs/banner-system.md`. Edit `src/data/banner-scenes.json` and run `node scripts/banner/generate-banners.mjs`. Do not use image generation for the mascot.
 - `docs/hero-image-brief.md` is the superseded brief for AI-photo rounds. Read it only when generating photographic imagery; its "Confirmed prompt-time pitfalls" section (brand-name leaks, back-of-laptop framing, default tudung, composition uniformity) still applies. When the user rejects an image, check that section before re-rolling and add any new failure mode.
 
+## Website copy rules
+
+Full rules are in `docs/writing-style-guide.md`. The standing ones for any copy edit:
+
+- Use curly quotes and apostrophes in everything a visitor reads, including page text, programme Markdown, frontmatter, SEO titles and descriptions, alt text and `src/data` JSON/YAML: ’ for apostrophes, ‘ ’ and “ ” for quotations. Keep straight quotes only in code, HTML attributes, JSON/YAML syntax and URLs. In Astro string literals, write `'We’re here'` instead of escaping `\'`.
+- British spelling (`programme`, `organisation`); `program` only for software.
+- Contractions by default (`we’re`, `you’ll`).
+- Sentence case for headings.
+- Prefer parentheses for asides; em dashes are allowed in moderation.
+- None of the banned words listed in the style guide (empower, unlock, seamless, world-class and so on).
+
 ## Proposal drafting
 
 - Use `docs/writing-style-guide.md` for tone, but keep proposals slightly more formal than the website.
