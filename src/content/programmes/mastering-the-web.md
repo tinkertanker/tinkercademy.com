@@ -21,7 +21,7 @@ locationShort: "Your office or our campus"
 courseMode: onsite
 fit:
   question: "Do I need to know how to code to take Mastering the Web?"
-  answer: "No. It's for people who work with developers, or want to start building, and need to understand how web apps actually work. Day 1 covers HTML, CSS, and JavaScript in the browser; day 2 covers servers, databases, and APIs with Python and Flask. You can take one day or both. If you'd rather build a working app quickly with AI tools than learn the underlying technologies, Vibe Coding for Digital Builders is the better fit."
+  answer: "No. It’s for people who work with developers, or want to start building, and need to understand how web apps actually work. Day 1 covers HTML, CSS, and JavaScript in the browser; day 2 covers servers, databases, and APIs with Python and Flask. You can take one day or both. If you’d rather build a working app quickly with AI tools than learn the underlying technologies, Vibe Coding for Digital Builders is the better fit."
   compare: ["vibe-coding-for-digital-builders"]
 publishedAt: 2026-04-18
 updatedAt: 2026-12-09
@@ -29,7 +29,7 @@ updatedAt: 2026-12-09
 
 ## Course overview
 
-<p>Mastering the Web is a one- or two-day course on how web applications work, from the page in your browser to the server and database behind it. It answers a simple question: what actually happens between clicking a link and seeing a working web app?</p><p>This programme takes you from the basics of HTML, CSS, and JavaScript on the frontend (day 1), to servers and databases on the backend (day 2). Get a taste of web development, and gain the skills to communicate effectively with tech teams and understand the web's potential.</p><p>It suits founders with a web app idea, and anyone who works with developers and wants to follow the conversation. There's more detail on the <a href="https://webmaster.tk.sg/" target="_blank">Mastering the Web course site</a>.</p>
+<p>Mastering the Web is a one- or two-day course on how web applications work, from the page in your browser to the server and database behind it. It answers a simple question: what actually happens between clicking a link and seeing a working web app?</p><p>This programme takes you from the basics of HTML, CSS, and JavaScript on the frontend (day 1), to servers and databases on the backend (day 2). Get a taste of web development, and gain the skills to communicate effectively with tech teams and understand the web’s potential.</p><p>It suits founders with a web app idea, and anyone who works with developers and wants to follow the conversation. There’s more detail on the <a href="https://webmaster.tk.sg/" target="_blank">Mastering the Web course site</a>.</p>
 
 ## Lesson outcomes
 

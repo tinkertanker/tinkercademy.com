@@ -28,7 +28,7 @@ type Block = { tag?: string; text?: string };
 const blocks: Block[] = (page.blocks ?? []) as Block[];
 const heroLead =
 	blocks.find((b) => b.tag === 'h4' && (b.text ?? '').includes('bright minds'))?.text ??
-	"Meet the bright minds who've learned, built, and grown with us, from classroom projects to professional success.";
+	"Meet the bright minds who’ve learned, built, and grown with us, from classroom projects to professional success.";
 
 const heroTitleHtml = heroTitle
 	.replace(
@@ -58,13 +58,13 @@ const internTestimonials = [
 		name: 'Joelle',
 		role: 'Computer Engineering Intern, 2017',
 		quote:
-			'I am really happy to have worked on several projects that were put to life. It was a little nerve-wrecking and mind boggling but I\'m glad everything turned out okay. Through this experience, I have learnt how to appreciate and enjoy the building process apart from looking at the end product.',
+			'I am really happy to have worked on several projects that were put to life. It was a little nerve-wrecking and mind boggling but I’m glad everything turned out okay. Through this experience, I have learnt how to appreciate and enjoy the building process apart from looking at the end product.',
 	},
 	{
 		name: 'Mark',
 		role: 'Teaching & Curriculum Design Intern, 2023',
 		quote:
-			'Due to the nature of Tinkertanker as a tech education company, it has a wealth of resources you can make use of to expand your technical knowledge. It\'s a different experience from the traditional software engineering job, and I appreciate its role in broadening my horizons.',
+			'Due to the nature of Tinkertanker as a tech education company, it has a wealth of resources you can make use of to expand your technical knowledge. It’s a different experience from the traditional software engineering job, and I appreciate its role in broadening my horizons.',
 	},
 	{
 		name: 'Enric',
@@ -81,7 +81,7 @@ const internTestimonials = [
 ];
 
 const jiaChenQuote =
-	'Meet Jia Chen, a young visionary from Singapore whose journey into the world of technology began with childhood exploration and the transformative power of mobile apps. Inspired by the seamless fusion of science and technology, Jia Chen embarked on a swift learning curve, mastering the Swift programming language and unveiling his debut iOS app on the App Store at a remarkably young age. An Information Technology diploma graduate from Ngee Ann Polytechnic, Jia Chen\'s creative process is seamlessly integrated into the Apple ecosystem, from sketching app designs on iPad to bringing them to life with Xcode on Mac. With six apps already gracing the App Store and two Swift Student Challenge triumphs under his belt, Jia Chen epitomises the next generation of creators and innovators.';
+	'Meet Jia Chen, a young visionary from Singapore whose journey into the world of technology began with childhood exploration and the transformative power of mobile apps. Inspired by the seamless fusion of science and technology, Jia Chen embarked on a swift learning curve, mastering the Swift programming language and unveiling his debut iOS app on the App Store at a remarkably young age. An Information Technology diploma graduate from Ngee Ann Polytechnic, Jia Chen’s creative process is seamlessly integrated into the Apple ecosystem, from sketching app designs on iPad to bringing them to life with Xcode on Mac. With six apps already gracing the App Store and two Swift Student Challenge triumphs under his belt, Jia Chen epitomises the next generation of creators and innovators.';
 
 const latestStories = (await getBlogStories()).slice(0, 10);
 const blogArticles = await Promise.all(latestStories.map(async (story) => {
@@ -118,7 +118,7 @@ const featuredOpenSourceTools = openSourceTools.slice(0, 4);
 
 <ContentLayout
 	title="Showcase — Tinkercademy"
-	description="Meet the coders, tinkerers, and makers who've learned, built, and grown with Tinkercademy — from classroom projects to professional success."
+	description="Meet the coders, tinkerers, and makers who’ve learned, built, and grown with Tinkercademy — from classroom projects to professional success."
 	canonical={canonical}
 	image={heroImage}
 	preloadHero={heroBanner ? { src: heroBanner.background } : null}
@@ -141,7 +141,7 @@ const featuredOpenSourceTools = openSourceTools.slice(0, 4);
 		<div class="shell">
 			<h2 class="sc-section__heading">Latest from the Build Log</h2>
 			<p class="sc-section__lead">
-				What we're building, what we're learning, and the people doing both.
+				What we’re building, what we’re learning, and the people doing both.
 				<a href={buildLogUrl}>Read all stories</a>.
 			</p>
 			<div class="sc-carousel__track-wrapper">

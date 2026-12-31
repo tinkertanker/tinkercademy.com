@@ -13,7 +13,7 @@ signUpLabel: "Enquire for your school"
 seoDescription: "A hands-on Python programming and computational thinking workshop for Singapore school groups."
 fit:
   question: "Is this suitable for students moving on from block coding?"
-  answer: "Yes. We start with short programs students can read and change, then have them write their own. If students already know Python, tell us which topics they've covered so we can start at the right level."
+  answer: "Yes. We start with short programs students can read and change, then have them write their own. If students already know Python, tell us which topics they’ve covered so we can start at the right level."
 updatedAt: 2026-12-09
 ---
 
@@ -26,7 +26,7 @@ A few lines of Python can draw a repeating pattern. But what if it draws one sha
 **School levels:** Secondary, including Secondary 2\
 **Past formats:** 8–18 hours in beginner and intermediate lesson series
 
-Tell us what your students can already code and how long each lesson slot is. If you're moving a class on from blocks, we can build on familiar ideas like loops. If your school limits software installs, let us know so we can discuss the setup.
+Tell us what your students can already code and how long each lesson slot is. If you’re moving a class on from blocks, we can build on familiar ideas like loops. If your school limits software installs, let us know so we can discuss the setup.
 
 ## Learning outcomes
 
@@ -36,4 +36,4 @@ Tell us what your students can already code and how long each lesson slot is. If
 
 ## Curriculum and hands-on
 
-A beginner class might use Python's Turtle drawing tool to trace and fix a loop that draws one shape too many. A class that already writes Python might test how a quiz checks user input and fix it so that capitalising a correct answer doesn't make it wrong.
+A beginner class might use Python’s Turtle drawing tool to trace and fix a loop that draws one shape too many. A class that already writes Python might test how a quiz checks user input and fix it so that capitalising a correct answer doesn’t make it wrong.

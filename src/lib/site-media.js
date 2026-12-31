@@ -53,7 +53,7 @@ export const HOME_PARTNER_LOGOS = [
 		height: 337,
 	},
 	{
-		label: "Raffles Girls' School (Secondary)",
+		label: "Raffles Girls’ School (Secondary)",
 		src: '/images/partners/raffles-girls-school-crest.png',
 		url: 'https://www.rgs.edu.sg/',
 		width: 596,

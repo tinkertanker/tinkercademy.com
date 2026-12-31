@@ -17,7 +17,7 @@ externalEnquiries:
 heroAlt: "Illustration of an M5GO connected to environmental and motion sensors."
 fit:
   question: "Who is this SMU Academy IoT module for?"
-  answer: "It's a module in SMU Academy's Industry Practice Master of Digital Economy for participants who want hands-on experience with connected devices. You'll learn coding concepts in block-based languages and Python and build prototypes with microcontrollers, sensors and output devices. Enquiries and enrolment are handled directly by SMU Academy; check its course page for current availability and eligibility."
+  answer: "It’s a module in SMU Academy’s Industry Practice Master of Digital Economy for participants who want hands-on experience with connected devices. You’ll learn coding concepts in block-based languages and Python and build prototypes with microcontrollers, sensors and output devices. Enquiries and enrolment are handled directly by SMU Academy; check its course page for current availability and eligibility."
 publishedAt: 2026-04-18
 updatedAt: 2026-11-02
 ---

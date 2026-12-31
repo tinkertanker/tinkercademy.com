@@ -107,11 +107,11 @@ migration:
 
 <!-- medium-image:1*z5jcY6teyLYMLAgwpuyuVA.png alt-decision:meaningful -->
 
-<img src="/blog-media/36dce73116a42abb3e69dd221b8f1bca354385e35e3b4bf4daf800bd64fce533.png" alt="Transformations panel showing the cat-hat plane's position, scale and rotation values." width="557" height="249" loading="lazy" decoding="async" />
+<img src="/blog-media/36dce73116a42abb3e69dd221b8f1bca354385e35e3b4bf4daf800bd64fce533.png" alt="Transformations panel showing the cat-hat plane’s position, scale and rotation values." width="557" height="249" loading="lazy" decoding="async" />
 
 <!-- medium-image:1*bBdM8YqoU_U2YNAjxNzqSg.png alt-decision:meaningful -->
 
-<img src="/blog-media/f97d37ed7079521530b8c4e7283aea9f0d38ff325301a1026e838611c4def977.png" alt="AR preview with a pink cartoon cat hat aligned over the user's head." width="322" height="770" loading="lazy" decoding="async" />
+<img src="/blog-media/f97d37ed7079521530b8c4e7283aea9f0d38ff325301a1026e838611c4def977.png" alt="AR preview with a pink cartoon cat hat aligned over the user’s head." width="322" height="770" loading="lazy" decoding="async" />
 
 <h3><strong>STEP 2:</strong> <strong>BACKGROUND AND FOREGROUND DETAILS</strong></h3>
 
@@ -187,7 +187,7 @@ migration:
 
 <!-- medium-image:0*0SRdtTKNCPgE-AdY alt-decision:meaningful -->
 
-<img src="/blog-media/eefcbb51b31bde9629f7f2566f454c3e592a8dc64fce5d74362884a3b8fe0973.gif" alt="AR scene tracking a pink cat-shaped hat above a moving user's head, with a forest background and pixel-art cats in front." width="306" height="752" loading="lazy" decoding="async" />
+<img src="/blog-media/eefcbb51b31bde9629f7f2566f454c3e592a8dc64fce5d74362884a3b8fe0973.gif" alt="AR scene tracking a pink cat-shaped hat above a moving user’s head, with a forest background and pixel-art cats in front." width="306" height="752" loading="lazy" decoding="async" />
 
 <p>We’ve focused on using 2D images for this project, but you can also do the same with 3D objects — just download free .fbx 3D model files online and import them into Meta Spark.</p>
 
@@ -219,4 +219,4 @@ migration:
 
 <!-- medium-image:0*PCBYQji0JVh5LMXL alt-decision:meaningful -->
 
-<img src="/blog-media/5a19df89a92db4355140abcbc88e7ed8edda1036e19dbccb270bfbb28ec3137e.gif" alt="Fruit Catcher AR game with fruit moving around a user's tracked face toward a basket below their chin." width="224" height="480" loading="lazy" decoding="async" />
+<img src="/blog-media/5a19df89a92db4355140abcbc88e7ed8edda1036e19dbccb270bfbb28ec3137e.gif" alt="Fruit Catcher AR game with fruit moving around a user’s tracked face toward a basket below their chin." width="224" height="480" loading="lazy" decoding="async" />

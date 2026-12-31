@@ -11,7 +11,7 @@ signUpLabel: "Enquire now"
 heroAlt: "Illustration of a laptop wired to a phone, beside a code editor."
 fit:
   question: "Do I need programming experience?"
-  answer: "Yes. This course is for people who already code and want to build full-stack mobile apps. You'll work on app interfaces, databases, APIs and web back-ends. If you'd prefer a shorter course focused on building iOS and Android apps with JavaScript and Expo, try Build for Mobile with React Native."
+  answer: "Yes. This course is for people who already code and want to build full-stack mobile apps. You’ll work on app interfaces, databases, APIs and web back-ends. If you’d prefer a shorter course focused on building iOS and Android apps with JavaScript and Expo, try Build for Mobile with React Native."
   compare: ["build-for-mobile-with-react-native"]
 publishedAt: 2026-04-18
 updatedAt: 2026-11-02
@@ -23,7 +23,7 @@ Build mobile apps that connect useful interfaces to real data. Learn to design a
 
 This hands-on course is for people who already code and want to move into mobile development. Bring the pieces together in a full-stack app project.
 
-## What you'll learn
+## What you’ll learn
 
 - Design and prototype mobile app interfaces
 - Set up mobile development tools

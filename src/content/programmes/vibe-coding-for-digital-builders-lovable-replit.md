@@ -6,7 +6,7 @@ heroImage: "/images/banners/vibe-coding-for-digital-builders-lovable-replit.webp
 audienceIds: ["public", "businesses"]
 domainIds: ["ai-engineering"]
 platformIds: ["html-css", "javascript", "chatgpt", "figma"]
-cardBlurb: "Stop writing code line-by-line. This intensive 2-day course is designed for those ready to move beyond \"AI demos\" and into the era of agentic coding. We leverage the symbiotic…"
+cardBlurb: "Stop writing code line-by-line. This intensive 2-day course is designed for those ready to move beyond “AI demos” and into the era of agentic coding. We leverage the symbiotic…"
 weight: 99
 archived: true
 signUpLabel: "Enquire now"
@@ -16,7 +16,7 @@ seoTitle: "Level Up Your Vibe Coding (Lovable and Replit) - Tinkercademy: Coding
 
 ## Course overview
 
-<p dir="auto">Stop writing code line-by-line. This intensive 2-day course is designed for those ready to move beyond "AI demos" and into the era of <strong>agentic coding</strong>. We leverage the symbiotic power of <strong>Lovable</strong> for rapid UI generation and <strong>Replit’s</strong> professional cloud environment to build, secure, and deploy.</p><p dir="auto">You won't just learn to prompt; you’ll learn to manage a fleet of AI agents to handle the heavy lifting of the development lifecycle, from initial scaffold to production release.<br><br>We focus on the <strong>agentic critical path</strong>: moving a project from a conceptual UI into a hardened, data-persistent application. You will learn to transition seamlessly from AI-driven design to professional backend logic, ensuring your "AI-generated" code meets enterprise standards for security and stability.</p><p dir="auto"><br></p>
+<p dir="auto">Stop writing code line-by-line. This intensive 2-day course is designed for those ready to move beyond “AI demos” and into the era of <strong>agentic coding</strong>. We leverage the symbiotic power of <strong>Lovable</strong> for rapid UI generation and <strong>Replit’s</strong> professional cloud environment to build, secure, and deploy.</p><p dir="auto">You won’t just learn to prompt; you’ll learn to manage a fleet of AI agents to handle the heavy lifting of the development lifecycle, from initial scaffold to production release.<br><br>We focus on the <strong>agentic critical path</strong>: moving a project from a conceptual UI into a hardened, data-persistent application. You will learn to transition seamlessly from AI-driven design to professional backend logic, ensuring your “AI-generated” code meets enterprise standards for security and stability.</p><p dir="auto"><br></p>
 
 ## Lesson outcomes
 

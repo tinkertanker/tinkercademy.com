@@ -9,19 +9,19 @@ platformIds: ["3d-printing", "arduino", "scratch"]
 cardBlurb: "A four-year maker programme for Raffles Institution students, from hand tools and electronics to a self-directed project in Year 4."
 weight: 89
 seoTitle: "RI FutureCreate Maker Programme - Tinkercademy: Coding and Making for Schools and Professionals"
-heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, beside a cardboard marble run and a cardboard house."
+heroAlt: "Illustration of T Krobot, Tinkercademy’s robot mascot, beside a cardboard marble run and a cardboard house."
 location: "Raffles Institution, Singapore"
 courseMode: onsite
 fit:
   question: "Can other schools run a programme like RI FutureCreate?"
-  answer: "RI FutureCreate is a four-year maker programme we run for Raffles Institution students. It moves from hand tools and analog fabrication in Year 1, to electronics and digital fabrication in Year 2, focused skill projects in Year 3, and a self-directed project in Year 4. This page describes RI's programme specifically. If your school wants a multi-year maker programme of its own, write in and we'll talk through how it could fit your timetable and facilities."
+  answer: "RI FutureCreate is a four-year maker programme we run for Raffles Institution students. It moves from hand tools and analog fabrication in Year 1, to electronics and digital fabrication in Year 2, focused skill projects in Year 3, and a self-directed project in Year 4. This page describes RI’s programme specifically. If your school wants a multi-year maker programme of its own, write in and we’ll talk through how it could fit your timetable and facilities."
 publishedAt: 2026-04-18
 updatedAt: 2026-10-22
 ---
 
 ## Course overview
 
-<p>The <strong>RI</strong> <strong>FutureCreate Maker Programme</strong> is a hands-on exploration of creativity, design, and engineering, where students transform ideas into tangible creations. Across seven interactive sessions, participants will dive into fabrication techniques, structural design, motion mechanics, and sensory experiences like sound and light. From crafting everyday solutions to building whimsical contraptions, students will experiment with materials, tools, and innovative processes to bring their visions to life. Whether they're shaping, assembling, coding, or telling stories through movement, students practise a maker's habits: trying things first, and mixing art, science, and problem-solving.</p>
+<p>The <strong>RI</strong> <strong>FutureCreate Maker Programme</strong> is a hands-on exploration of creativity, design, and engineering, where students transform ideas into tangible creations. Across seven interactive sessions, participants will dive into fabrication techniques, structural design, motion mechanics, and sensory experiences like sound and light. From crafting everyday solutions to building whimsical contraptions, students will experiment with materials, tools, and innovative processes to bring their visions to life. Whether they’re shaping, assembling, coding, or telling stories through movement, students practise a maker’s habits: trying things first, and mixing art, science, and problem-solving.</p>
 
 ## Lesson outcomes
 

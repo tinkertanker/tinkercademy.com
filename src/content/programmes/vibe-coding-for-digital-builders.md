@@ -22,7 +22,7 @@ locationShort: "Your office or our campus"
 courseMode: onsite
 fit:
   question: "Is Vibe Coding for Digital Builders right for my team?"
-  answer: "It suits people who want to turn ideas into working web prototypes without writing code by hand: product owners, designers, analysts, and managers. Over two days you'll research a problem with ChatGPT, plan how users move between screens, and build a working app in Lovable backed by Supabase. If your team already writes code and wants to work with Git and pull requests, Prompt to Production is a better fit. If you want to automate business processes rather than build apps, look at Agentic Workflows for Businesses."
+  answer: "It suits people who want to turn ideas into working web prototypes without writing code by hand: product owners, designers, analysts, and managers. Over two days you’ll research a problem with ChatGPT, plan how users move between screens, and build a working app in Lovable backed by Supabase. If your team already writes code and wants to work with Git and pull requests, Prompt to Production is a better fit. If you want to automate business processes rather than build apps, look at Agentic Workflows for Businesses."
   compare: ["prompt-to-production", "agentic-workflows-for-businesses"]
 publishedAt: 2026-04-18
 updatedAt: 2026-12-22
@@ -30,7 +30,7 @@ updatedAt: 2026-12-22
 
 ## Course overview
 
-<p>Vibe Coding for Digital Builders is a two-day workshop where non-programmers build and deploy a working web app with AI tools. You'll describe what you want the app to do in plain language instead of writing code by hand.</p><p>In this practical two-day course, you'll explore how generative AI can be effectively integrated into your organisation's workflow. </p><ul><li data-preset-tag="p"><p>Starting with problem discovery and analysis, you'll use ChatGPT for deep research, solution proposals, user persona creation, and user acceptance testing (UAT) writing. </p></li><li data-preset-tag="p"><p>You'll plan what users need to see and do on each screen.</p></li><li data-preset-tag="p"><p>Finally, you'll employ Lovable, a powerful vibe-coding platform, to build and debug a complete web app, backed by Supabase, using natural language prompts.</p></li></ul>
+<p>Vibe Coding for Digital Builders is a two-day workshop where non-programmers build and deploy a working web app with AI tools. You’ll describe what you want the app to do in plain language instead of writing code by hand.</p><p>In this practical two-day course, you’ll explore how generative AI can be effectively integrated into your organisation’s workflow. </p><ul><li data-preset-tag="p"><p>Starting with problem discovery and analysis, you’ll use ChatGPT for deep research, solution proposals, user persona creation, and user acceptance testing (UAT) writing. </p></li><li data-preset-tag="p"><p>You’ll plan what users need to see and do on each screen.</p></li><li data-preset-tag="p"><p>Finally, you’ll employ Lovable, a powerful vibe-coding platform, to build and debug a complete web app, backed by Supabase, using natural language prompts.</p></li></ul>
 
 ## Lesson outcomes
 

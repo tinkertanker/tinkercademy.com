@@ -21,7 +21,7 @@ locationShort: "Your office or our campus"
 courseMode: onsite
 fit:
   question: "Is this Copilot course right for our staff?"
-  answer: "It suits staff who use Microsoft tools at work and want to use Copilot well in everyday tasks: drafting, summarising, analysing information, and automating routine work. You'll start with how AI works and where it falls short, then apply Copilot to real tasks from your own job. It runs over 1 to 2 days and starts with 5 sign-ups. If your team uses ChatGPT rather than Microsoft tools, take Knowledge-Powered AI with ChatGPT instead."
+  answer: "It suits staff who use Microsoft tools at work and want to use Copilot well in everyday tasks: drafting, summarising, analysing information, and automating routine work. You’ll start with how AI works and where it falls short, then apply Copilot to real tasks from your own job. It runs over 1 to 2 days and starts with 5 sign-ups. If your team uses ChatGPT rather than Microsoft tools, take Knowledge-Powered AI with ChatGPT instead."
   compare: ["knowledge-powered-ai-with-chatgpt"]
 publishedAt: 2026-04-18
 updatedAt: 2026-12-09
@@ -29,7 +29,7 @@ updatedAt: 2026-12-09
 
 ## Course overview
 
-<p>AI and Productivity with Microsoft Copilot is a one- or two-day course for staff who want to use Copilot, Microsoft's AI assistant, in their everyday work. Copilot is in use at Singapore's Ministry of Education (MOE) and many companies. You'll learn how it drafts, summarises, and suggests, and use it to take routine tasks off your plate.</p>
+<p>AI and Productivity with Microsoft Copilot is a one- or two-day course for staff who want to use Copilot, Microsoft’s AI assistant, in their everyday work. Copilot is in use at Singapore’s Ministry of Education (MOE) and many companies. You’ll learn how it drafts, summarises, and suggests, and use it to take routine tasks off your plate.</p>
 
 ## Lesson outcomes
 

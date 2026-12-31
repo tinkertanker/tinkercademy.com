@@ -13,7 +13,7 @@ signUpLabel: "Enquire now"
 signUpUrl: "mailto:hello@tk.sg"
 seoTitle: "Agentic Engineering with Claude Code or Codex - Tinkercademy"
 seoDescription: "A two-day workshop for software developers to plan, build, review, and improve useful software with Claude Code or Codex."
-heroAlt: "Illustration of an AI coding agent's terminal window beside a code editor."
+heroAlt: "Illustration of an AI coding agent’s terminal window beside a code editor."
 fee:
   amount: 1780
   basis: "Per participant, before 9% GST"
@@ -23,7 +23,7 @@ locationShort: "Your office or our campus"
 courseMode: onsite
 fit:
   question: "Should I take Agentic Engineering or Prompt to Production?"
-  answer: "It depends on where you're starting. Take Agentic Engineering if you already write software for a living and are comfortable with a terminal, Git, pull requests, and at least one AI coding tool. You'll spend two days directing Claude Code or Codex through five projects, including an unfamiliar codebase and a team AI product. If you've only used chat tools or vibe coding apps so far, start with Prompt to Production, which teaches the terminal, Git, and GitHub first."
+  answer: "It depends on where you’re starting. Take Agentic Engineering if you already write software for a living and are comfortable with a terminal, Git, pull requests, and at least one AI coding tool. You’ll spend two days directing Claude Code or Codex through five projects, including an unfamiliar codebase and a team AI product. If you’ve only used chat tools or vibe coding apps so far, start with Prompt to Production, which teaches the terminal, Git, and GitHub first."
   compare: ["prompt-to-production"]
 publishedAt: 2026-08-13
 updatedAt: 2026-12-12
@@ -40,7 +40,7 @@ quotes:
 
 ## Course overview
 
-<p dir="auto">AI coding agents can now plan, edit, test, and review software inside a development environment. This two-day workshop teaches you how to direct that work, keep it grounded in a real user need, and decide whether the result is ready to ship.</p><p dir="auto">It's for experienced software developers. Through five practical projects with <strong>Claude Code or Codex</strong>, you'll move from small individual builds to an unfamiliar agentic codebase and a team AI product. Along the way, you'll work with live data, persistent project instructions, reusable capabilities, parallel workflows, external tools, and structured review.</p><p dir="auto">The workshop combines product thinking with hands-on engineering. You'll spend less time typing every line and more time framing the problem, setting useful constraints, inspecting the agent's work, testing assumptions, and improving what you build.</p>
+<p dir="auto">AI coding agents can now plan, edit, test, and review software inside a development environment. This two-day workshop teaches you how to direct that work, keep it grounded in a real user need, and decide whether the result is ready to ship.</p><p dir="auto">It’s for experienced software developers. Through five practical projects with <strong>Claude Code or Codex</strong>, you’ll move from small individual builds to an unfamiliar agentic codebase and a team AI product. Along the way, you’ll work with live data, persistent project instructions, reusable capabilities, parallel workflows, external tools, and structured review.</p><p dir="auto">The workshop combines product thinking with hands-on engineering. You’ll spend less time typing every line and more time framing the problem, setting useful constraints, inspecting the agent’s work, testing assumptions, and improving what you build.</p>
 
 ## Lesson outcomes
 
@@ -48,9 +48,9 @@ quotes:
 
 ## Curriculum
 
-<h3>Setup and foundations</h3><p dir="auto">Prepare Claude Code or Codex, GitHub, and the course tools. We'll look at how coding agents work inside a development environment, what changes when implementation becomes faster, and why the developer remains responsible for the outcome.</p>
+<h3>Setup and foundations</h3><p dir="auto">Prepare Claude Code or Codex, GitHub, and the course tools. We’ll look at how coding agents work inside a development environment, what changes when implementation becomes faster, and why the developer remains responsible for the outcome.</p>
 
-<h3>Project 1: From problem to working product</h3><ul dir="auto"><li data-preset-tag="p"><p>Turn a short product brief into a focused application, review the agent's plan, and publish the result.</p></li><li data-preset-tag="p"><p>Practise managing context and recording instructions that should persist across a project.</p></li></ul>
+<h3>Project 1: From problem to working product</h3><ul dir="auto"><li data-preset-tag="p"><p>Turn a short product brief into a focused application, review the agent’s plan, and publish the result.</p></li><li data-preset-tag="p"><p>Practise managing context and recording instructions that should persist across a project.</p></li></ul>
 
 <h3>Project 2: Building with live data</h3><ul dir="auto"><li data-preset-tag="p"><p>Explore a real data source, decide who it could help, and build a small product around it.</p></li><li data-preset-tag="p"><p>Learn how to inspect unfamiliar inputs, recover from an unhelpful direction, and keep the build aligned with its purpose.</p></li></ul>
 

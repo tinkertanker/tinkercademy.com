@@ -226,7 +226,7 @@ len(d[name][tg][0].index) + len(d[name][tg][1].index) + 4,
 len(d[name][tg][0].index) + len(d[name][tg][1].index) + len(d[name][tg][2].index) + 6
 ```
 
-<p>I added the first dataframe to the sheet, I don&#39;t specify a start row for this dataframe since it&#39;s the first dataframe and I want it to be placed at the very top left.</p>
+<p>I added the first dataframe to the sheet, I don’t specify a start row for this dataframe since it’s the first dataframe and I want it to be placed at the very top left.</p>
 
 ```python
 d[name][tg][0].to_excel(writer, sheet_name=tg, index=False)

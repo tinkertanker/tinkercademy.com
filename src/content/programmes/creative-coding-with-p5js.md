@@ -13,13 +13,13 @@ signUpLabel: "Enquire for your school"
 seoDescription: "Two 30-hour levels of p5.js and The Nature of Code for upper secondary, from JavaScript and physics modelling to simulations and game design."
 fit:
   question: "Which level should my students start with?"
-  answer: "Start with Level 1 if students are new to p5.js. Level 2 builds on Level 1: students should be able to organise a sketch using classes and use vectors to model motion. If they learned those skills elsewhere, tell us what they've built so we can suggest where to start."
+  answer: "Start with Level 1 if students are new to p5.js. Level 2 builds on Level 1: students should be able to organise a sketch using classes and use vectors to model motion. If they learned those skills elsewhere, tell us what they’ve built so we can suggest where to start."
 updatedAt: 2026-12-02
 ---
 
 ## Course overview
 
-What makes a ball bounce, a planet orbit or a flock turn together? Students use [p5.js](https://p5js.org/), a JavaScript library for drawing and animation in the browser, to turn those questions into interactive programs they can test. Drawing on Daniel Shiffman's [*The Nature of Code*](https://natureofcode.com/), Level 1 teaches programming through physics. Level 2 uses those foundations to model groups, generate patterns and build games.
+What makes a ball bounce, a planet orbit or a flock turn together? Students use [p5.js](https://p5js.org/), a JavaScript library for drawing and animation in the browser, to turn those questions into interactive programs they can test. Drawing on Daniel Shiffman’s [*The Nature of Code*](https://natureofcode.com/), Level 1 teaches programming through physics. Level 2 uses those foundations to model groups, generate patterns and build games.
 
 ## Planning your course
 
@@ -44,7 +44,7 @@ From there, they model acceleration and forces such as gravity, wind and drag. T
 
 ### Level 2: Advanced simulations and game design (30 hours)
 
-Students build on those motion models to program autonomous agents that steer, follow paths or flock. They use cellular automata to explore what happens when cells follow simple rules, from Conway's Game of Life to falling sand and generated cave maps.
+Students build on those motion models to program autonomous agents that steer, follow paths or flock. They use cellular automata to explore what happens when cells follow simple rules, from Conway’s Game of Life to falling sand and generated cave maps.
 
 The follow-on can also cover recursive fractals, genetic algorithms and constraint-based generation: for example, using wave function collapse to assemble a map from tiles that must fit together. Other extensions include raycasting for line of sight, 3D scenes and networked multiplayer.
 

@@ -6,7 +6,7 @@ heroImage: "/images/banners/no-code-web-design-framer.webp"
 audienceIds: ["businesses", "public"]
 domainIds: ["uiux"]
 platformIds: ["framer"]
-cardBlurb: "In today's digital age, a strong online presence is essential for organisations of all sizes. A well-designed website can captivate your audience, enhance user experience, and…"
+cardBlurb: "In today’s digital age, a strong online presence is essential for organisations of all sizes. A well-designed website can captivate your audience, enhance user experience, and…"
 weight: 0
 archived: true
 signUpLabel: "Enquire now"
@@ -16,7 +16,7 @@ seoTitle: "No-code Web Design (Framer) - Tinkercademy: Coding and Making for Sch
 
 ## Course overview
 
-<p>In today's digital age, a strong online presence is essential for organisations of all sizes. A well-designed website can captivate your audience, enhance user experience, and drive conversions. This course empowers you to create stunning, user-friendly websites without writing a single line of code. Learn the principles of UI/UX design and leverage the power of no-code tools like Framer to bring your digital visions to life.</p>
+<p>In today’s digital age, a strong online presence is essential for organisations of all sizes. A well-designed website can captivate your audience, enhance user experience, and drive conversions. This course empowers you to create stunning, user-friendly websites without writing a single line of code. Learn the principles of UI/UX design and leverage the power of no-code tools like Framer to bring your digital visions to life.</p>
 
 ## Lesson outcomes
 

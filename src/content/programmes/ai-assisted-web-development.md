@@ -20,14 +20,14 @@ updatedAt: 2026-12-13
 
 ## Course overview
 
-Upper-primary and secondary students use vibe coding to build a small web app for a specific user. They explain what the app should help that person do, review the AI tool's plan and build a first version in the browser.
+Upper-primary and secondary students use vibe coding to build a small web app for a specific user. They explain what the app should help that person do, review the AI tool’s plan and build a first version in the browser.
 
 ## Planning your workshop
 
 **School levels:** Upper primary and secondary\
 **Past formats:** A 3-hour workshop or a 32-hour bootcamp over four days
 
-Tell us your class level and whether students have a topic they'd like to build around. Let us know if your school has rules about student accounts or AI tools so we can discuss the setup.
+Tell us your class level and whether students have a topic they’d like to build around. Let us know if your school has rules about student accounts or AI tools so we can discuss the setup.
 
 ### Past programme: IMDA Infocomm Bootcamp
 
@@ -47,4 +47,4 @@ We ran the [Copilot AI Bootcamp](https://copilotaibootcamp.tk.sg/) in partnershi
 
 ## Curriculum and hands-on
 
-Students draft a prompt, then check the tool's proposed screens and features before building. For example, they might make a web app that helps beginners look up unfamiliar terms. If a classmate can't find a definition quickly, students might move the search box to the first screen, then test again. They explain why they made the change and discuss what information should stay out of AI prompts.
+Students draft a prompt, then check the tool’s proposed screens and features before building. For example, they might make a web app that helps beginners look up unfamiliar terms. If a classmate can’t find a definition quickly, students might move the search box to the first screen, then test again. They explain why they made the change and discuss what information should stay out of AI prompts.

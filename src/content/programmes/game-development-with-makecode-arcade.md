@@ -13,7 +13,7 @@ signUpLabel: "Enquire for your school"
 seoDescription: "A Singapore school workshop where students use MakeCode Arcade to build and playtest their own 2D games."
 fit:
   question: "Do students need Minecraft or coding experience?"
-  answer: "No. MakeCode Arcade runs in a browser and doesn't use Minecraft. Beginners start with a guided game. Students who already know block coding can design their own rules or add another level."
+  answer: "No. MakeCode Arcade runs in a browser and doesn’t use Minecraft. Beginners start with a guided game. Students who already know block coding can design their own rules or add another level."
 updatedAt: 2026-12-09
 ---
 
@@ -26,13 +26,13 @@ What should score a point in a beach clean-up game? In Microsoft MakeCode Arcade
 **School levels:** Primary and lower secondary\
 **Past formats:** About 4–10 hours in workshops and short lesson series
 
-Arcade runs in a browser and doesn't use Minecraft. Beginners can start with a guided game. Tell us what devices your class uses and whether you'd like the game to connect to a topic you're teaching.
+Arcade runs in a browser and doesn’t use Minecraft. Beginners can start with a guided game. Tell us what devices your class uses and whether you’d like the game to connect to a topic you’re teaching.
 
 ## Learning outcomes
 
 - Turn a game idea into a playable prototype.
 - Use code to control what happens when players act or characters interact.
-- Use feedback from a playtest to improve the game's rules.
+- Use feedback from a playtest to improve the game’s rules.
 
 ## Curriculum and hands-on
 

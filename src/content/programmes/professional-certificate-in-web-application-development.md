@@ -21,9 +21,9 @@ updatedAt: 2026-11-02
 
 Learn to design and build web applications, from the interface people use to the server and database behind it. Start with UI design and prototypes, then work through front-end code, back-end services and full-stack projects.
 
-You'll use tools such as Framer and Bubble to prototype ideas, write HTML, CSS and JavaScript, and learn how databases and web frameworks fit together.
+You’ll use tools such as Framer and Bubble to prototype ideas, write HTML, CSS and JavaScript, and learn how databases and web frameworks fit together.
 
-## What you'll learn
+## What you’ll learn
 
 - Prototype app interfaces with Framer and Bubble
 - Build front-end pages with HTML, CSS and JavaScript

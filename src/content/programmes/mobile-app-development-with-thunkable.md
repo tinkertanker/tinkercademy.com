@@ -10,7 +10,7 @@ platformIds: ["thunkable"]
 cardBlurb: "Students prototype a mobile app with working buttons and screens, then see if a classmate can use it without their help."
 weight: 82
 signUpLabel: "Enquire for your school"
-seoDescription: "A school app development workshop in Singapore: design, build and test a mobile app with Thunkable's visual editor."
+seoDescription: "A school app development workshop in Singapore: design, build and test a mobile app with Thunkable’s visual editor."
 fit:
   question: "Will students write code or publish to an app store?"
   answer: "Students use code blocks rather than typing a language like Swift. The workshop focuses on prototyping and testing, not app-store publishing."
@@ -26,7 +26,7 @@ Could a new student find their way around school using an app your class designe
 **School levels:** Secondary\
 **Past formats:** Lesson series totalling 4–8 hours
 
-Tell us what devices your students can use and whether your school restricts sign-ins. We'll discuss how the class can build and preview its prototypes.
+Tell us what devices your students can use and whether your school restricts sign-ins. We’ll discuss how the class can build and preview its prototypes.
 
 ## Learning outcomes
 

@@ -13,7 +13,7 @@ signUpLabel: "Enquire for your school"
 seoDescription: "A school digital making workshop in Singapore: code a micro:bit, work with sensors and outputs, and build a physical prototype."
 fit:
   question: "Do our students need to have coded before?"
-  answer: "No. Beginners can drag blocks together in Microsoft MakeCode. Students who've coded before can work with more sensors and components, or try text-based code where it suits the class."
+  answer: "No. Beginners can drag blocks together in Microsoft MakeCode. Students who’ve coded before can work with more sensors and components, or try text-based code where it suits the class."
 updatedAt: 2026-12-09
 ---
 
@@ -26,13 +26,13 @@ Shade a micro:bit with your hand. Can your code tell when it gets darker? The BB
 **School levels:** Upper primary, secondary and junior college\
 **Past formats:** A 2-hour taster or a 6–14-hour lesson series
 
-The project can use just the board's built-in sensors and lights, or add components like a buzzer. Tell us whether you're planning a taster or a series, which kits your school has and what students have already made.
+The project can use just the board’s built-in sensors and lights, or add components like a buzzer. Tell us whether you’re planning a taster or a series, which kits your school has and what students have already made.
 
 ## Learning outcomes
 
 - Explain how a physical input can trigger a device to respond.
 - Write code that makes a device respond differently when conditions change.
-- Test a prototype in different situations and explain what they'd change.
+- Test a prototype in different situations and explain what they’d change.
 
 ## Curriculum and hands-on
 

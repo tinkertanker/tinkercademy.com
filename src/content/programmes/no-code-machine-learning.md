@@ -11,7 +11,7 @@ weight: 0
 signUpLabel: "Enquire now"
 signUpUrl: "https://form.jotform.com/232050520776450"
 seoTitle: "No-Code Machine Learning - Tinkercademy: Coding and Making for Schools and Professionals"
-heroAlt: "Illustration of T Krobot, Tinkercademy's robot mascot, with hands on hips beside a visual workflow that goes from a dataset to a decision tree to a chart."
+heroAlt: "Illustration of T Krobot, Tinkercademy’s robot mascot, with hands on hips beside a visual workflow that goes from a dataset to a decision tree to a chart."
 fee:
   amount: 1600
   basis: "Per participant for an individual sign-up, before 9% GST"
@@ -28,7 +28,7 @@ updatedAt: 2026-12-09
 
 ## Course overview
 
-<p>No-Code Machine Learning is a one- or two-day course on how machine learning works, taught without programming. You'll use Orange, a free visual tool, to prepare data, then build, train, and evaluate models by connecting blocks on screen, all the way from raw data to predictions.</p>
+<p>No-Code Machine Learning is a one- or two-day course on how machine learning works, taught without programming. You’ll use Orange, a free visual tool, to prepare data, then build, train, and evaluate models by connecting blocks on screen, all the way from raw data to predictions.</p>
 
 ## Lesson outcomes
 

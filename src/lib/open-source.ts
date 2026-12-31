@@ -29,7 +29,7 @@ export const openSourceTools: OpenSourceTool[] = [
 		name: 'micro:bit MakeCode extensions',
 		tagline: 'A decade of open-source blocks for the BBC micro:bit.',
 		description:
-			"We've maintained MakeCode extensions for the micro:bit community since 2017. Our flagship, the Tinker Kit, is featured on microbit.org; pxt-oled-ssd1306 is one of the most-used OLED drivers around; and we co-maintain kits like the IoT Environment Kit with our partners at ElecFreaks. Twenty-odd extensions, all free to drop into any MakeCode project.",
+			"We’ve maintained MakeCode extensions for the micro:bit community since 2017. Our flagship, the Tinker Kit, is featured on microbit.org; pxt-oled-ssd1306 is one of the most-used OLED drivers around; and we co-maintain kits like the IoT Environment Kit with our partners at ElecFreaks. Twenty-odd extensions, all free to drop into any MakeCode project.",
 		handyFor: 'Teachers and makers building micro:bit hardware projects.',
 		image: '/images/open-source/pxt-microbit.jpg',
 		platform: 'MakeCode',
@@ -99,7 +99,7 @@ export const openSourceTools: OpenSourceTool[] = [
 		name: 'Product Pal',
 		tagline: 'A product-thinking clinic for hackathon teams, before anyone writes code.',
 		description:
-			"Teams join with a workshop code and take one idea through five screens: who hurts, why, one success metric, the riskiest assumption, and what the user sees in their first two minutes. An AI coach asks questions instead of filling in the boxes, then helps turn the answers into a product brief and build prompt for Claude Code, Codex, Cursor or Lovable. Facilitators can follow everyone's progress live. Adapted from Metaskills Institute (metaskills.sg).",
+			"Teams join with a workshop code and take one idea through five screens: who hurts, why, one success metric, the riskiest assumption, and what the user sees in their first two minutes. An AI coach asks questions instead of filling in the boxes, then helps turn the answers into a product brief and build prompt for Claude Code, Codex, Cursor or Lovable. Facilitators can follow everyone’s progress live. Adapted from Metaskills Institute (metaskills.sg).",
 		handyFor: 'Hackathon facilitators and the teams they mentor.',
 		image: '/images/open-source/product-pal.jpg',
 		platform: 'Web',

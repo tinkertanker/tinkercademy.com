@@ -110,7 +110,7 @@ print(indexes)
 
 <p>Something interesting I noticed as well is that each row is filled with NaN values. I also noticed that for each row, among the NaN values in the Teaching Group columns, one of these columns will contain the teaching group.</p>
 
-<p>Let&#39;s test this theory out!</p>
+<p>Let’s test this theory out!</p>
 
 <p>Since I already have the list of indexes of the duplicate teaching groups, I can use iloc to select only those rows and count the number of non-NaN values in each row</p>
 
@@ -165,7 +165,7 @@ df = df.drop(df.columns[indexes[1:]], axis=1)
 
 <p>I do some extra checks on the dataset as well:</p>
 
-<p>The rubric columns shouldn&#39;t be empty, as well as the teacher names, so I do a simple check to see if there are any NaN values in those columns.</p>
+<p>The rubric columns shouldn’t be empty, as well as the teacher names, so I do a simple check to see if there are any NaN values in those columns.</p>
 
 ```python
 rubric_columns = [
